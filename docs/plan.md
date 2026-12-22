@@ -115,10 +115,14 @@ Native Icarus + cocotb, `run.py --mode scan`:
 ### Stage 10 (stretch): SDF GLS (~5h)
 - OpenSTA in WSL (the only option) reads the netlist + liberty and writes the SDF to `sta/`; Icarus on Windows
   annotates it with `$sdf_annotate` for a reduced test. Document what Icarus honoured. Skip if time is short.
+- **Status (2026-12-22): done as part of E5** ([e5_second_library.md](e5_second_library.md)): OpenSTA in
+  Docker on WSL; Icarus honours IOPATH delays and the models' timing checks after four SDF adaptations.
 
 ### Stage 11: Wrap-up
 - `README.md`: results table first (spec section 12), then how to run on Windows.
 - Fill in the resume numbers; check the honesty guardrails (open-source, stuck-at, zero-delay).
+- **Status (2026-12-22): done.** `README.md` has the spec section 12 table (every number linked to its
+  report), the extensions, the findings and how to run it on Windows; `requirements.txt` pins cocotb and pytest.
 
 ## Master's-level extensions (approved 2026-12-21: E1-E5)
 
