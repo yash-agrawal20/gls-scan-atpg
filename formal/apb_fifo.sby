@@ -1,0 +1,40 @@
+# SymbiYosys tasks for apb_fifo (properties: sva/apb_fifo_props.svh).
+# Run from the repo root (junction path):  sby -d build/formal/<task> -f formal/apb_fifo.sby <task>
+#   bmc         : bounded model check, 30 cycles (bug hunting)
+#   prove       : k-induction (unbounded if the induction step closes)
+#   pdr         : ABC IC3/PDR (unbounded, finds its own strengthening invariants)
+#   cover       : every cover reachable within 40 cycles
+#   bmc_abort   : as bmc, master may abandon a transfer after SETUP (F_ALLOW_ABORT)
+#   prove_abort : as prove, same robustness environment
+[tasks]
+bmc bmcm
+prove indm
+pdr
+cover
+bmc_abort bmcm abort
+prove_abort indm abort
+
+[options]
+bmcm: mode bmc
+bmcm: depth 30
+indm: mode prove
+indm: depth 24
+pdr: mode prove
+cover: mode cover
+cover: depth 40
+multiclock off
+
+[engines]
+bmcm: smtbmc yices
+indm: smtbmc yices
+pdr: abc pdr
+cover: smtbmc yices
+
+[script]
+~abort: read_verilog -formal -sv -I sva apb_fifo.v
+abort: read_verilog -formal -sv -I sva -DF_ALLOW_ABORT apb_fifo.v
+prep -top apb_fifo
+
+[files]
+rtl/apb_fifo.v
+sva/apb_fifo_props.svh

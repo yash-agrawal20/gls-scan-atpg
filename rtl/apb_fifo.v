@@ -280,6 +280,14 @@ module apb_fifo (
     // =========================================================================
     assign irq = |(status & irq_en_q);
 
+    // =========================================================================
+    // 6. Formal properties (SymbiYosys only; FORMAL is never defined for
+    //    simulation, lint or synthesis). See sva/apb_fifo_props.svh.
+    // =========================================================================
+`ifdef FORMAL
+    `include "apb_fifo_props.svh"
+`endif
+
 endmodule
 
 `default_nettype wire

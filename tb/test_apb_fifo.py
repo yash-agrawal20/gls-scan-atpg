@@ -30,8 +30,10 @@ async def make_env(dut, **kw) -> Env:
 
 
 def tie_off_test_inputs(dut):
-    """Scan / test-mode ports exist only on the DFT netlists; hold them inactive."""
-    for name in ("scan_en", "test_mode", "scan_in", "test_se", "shift"):
+    """Scan / test-mode ports exist only on the DFT netlists; hold them inactive.
+    Fault's chained netlist adds sin, shift, test (core clock = pclk when 0) and tck
+    (boundary-cell clock, held low so the boundary cells stay idle)."""
+    for name in ("scan_en", "test_mode", "scan_in", "test_se", "shift", "sin", "test", "tck"):
         if hasattr(dut, name):
             getattr(dut, name).value = 0
 

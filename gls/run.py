@@ -77,7 +77,9 @@ def main():
     ap.add_argument("--cov-dir")
     a = ap.parse_args()
     runner, bdir = build(a.mode, a.define, a.waves)
-    res = run(runner, bdir, a.mode, a.seed, a.test, a.module, a.waves, a.cov_dir)
+    # test knobs the simulator process must see (it does not inherit this environment)
+    knobs = {k: v for k, v in os.environ.items() if k.startswith("SCAN_") or k == "RANDOM_TXNS"}
+    res = run(runner, bdir, a.mode, a.seed, a.test, a.module, a.waves, a.cov_dir, knobs)
     for name, ok, msg in res:
         print(f"{'PASS' if ok else 'FAIL'}  {name}  {msg[:200]}")
     print(f"{sum(ok for _, ok, _ in res)}/{len(res)} passed ({a.mode})")
