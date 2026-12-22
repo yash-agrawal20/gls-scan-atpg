@@ -104,6 +104,7 @@ def scoap(c):
 class Podem:
     def __init__(self, c):
         self.c = c
+        self.constraints = []
         self.cc0, self.cc1, self.co = scoap(c)
         self.is_pi = [op == "PI" for op in c.op]
         self.pi_pos = {n: i for i, n in enumerate(c.pis)}
@@ -195,8 +196,18 @@ class Podem:
                     front.append(g)
         return front
 
+    def _constraints_met(self):
+        return all(self.gv[n] == v for n, v in self.constraints)
+
     def _objective(self):
         """-> (net, value) or None when this branch cannot detect the fault."""
+        # side constraints first (e.g. a transition fault's frame-1 initial value)
+        for n, v in self.constraints:
+            g = self.gv[n]
+            if g == 1 - v:
+                return None
+            if g == X:
+                return (n, v)
         f, s = self.fnet, self.stuck
         g = self.gv[f]
         if g == s:
@@ -255,10 +266,14 @@ class Podem:
         return (n, v)
 
     # ------------------------------------------------------------ driver
-    def run(self, fnet, stuck, limit=10000):
-        """-> (verdict, cube, stats); cube = {pi index: value} for 'detected'."""
+    def run(self, fnet, stuck, limit=10000, constraints=()):
+        """-> (verdict, cube, stats); cube = {pi index: value} for 'detected'.
+        constraints: [(net, value)] the good machine must also satisfy (all of them), e.g. the
+        frame-1 initial value of a transition fault. "redundant" then means: no input
+        assignment detects the fault while meeting the constraints."""
         c = self.c
         self.fnet, self.stuck = fnet, stuck
+        self.constraints = list(constraints)
         self.gv = list(self.base)
         self.fv = list(self.base)
         self.trail, self.implications = [], 0
@@ -281,7 +296,7 @@ class Podem:
         self.trail = []
         stack, backtracks = [], 0
         while True:
-            if self._detected():
+            if self._detected() and self._constraints_met():
                 cube = {self.pi_pos[p]: self.gv[p] for p in c.pis if self.gv[p] != X}
                 return "detected", cube, dict(backtracks=backtracks, decisions=len(stack),
                                               implications=self.implications)

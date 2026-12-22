@@ -357,4 +357,7 @@ def parse_cut(path, lib_path, bypass=("pclk", "presetn"), consts=None):
         lhs, rhs = _blast(m.group(1), widths), _blast(m.group(2), widths)
         assert len(lhs) == len(rhs), m.group(0)
         assigns += list(zip(lhs, rhs))
-    return build(lib, ports, insts, assigns, bypass=bypass, consts=consts)
+    c = build(lib, ports, insts, assigns, bypass=bypass, consts=consts)
+    c.ports = ports                 # [(name, dir, width)] in declaration order
+    c.source = path
+    return c

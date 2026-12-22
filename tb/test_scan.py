@@ -23,6 +23,13 @@ Tests:
   test_scan_04_fault_inject  negative control: force a stuck-at fault that Fault
                              says a vector detects (gate outputs only), replay that
                              vector through the chain, and require a mismatch
+  test_scan_05_tdf_vectors   E2 transition-delay vectors (SCAN_TDF_JSON, default
+                             build/e2/loc.tdf.json): load, launch, capture, unload.
+                             LOC: two capture pulses (launch = first functional clock);
+                             LOS: one extra shift pulse (launch), then one capture pulse
+  test_scan_06_tdf_inject    transition faults on gate outputs, gross-delay model: the
+                             output is held at its initial value (the vector's frame-1
+                             value) through launch and capture; the vector must fail
 """
 import json
 import os
@@ -41,6 +48,7 @@ INJECT_N = int(os.environ.get("SCAN_INJECT_N", "40"))            # faults for te
 # test 04 only picks faults credited to vectors from this index on (e.g. the PODEM top-off
 # vectors appended after Fault's own set), and only faults no earlier vector detects
 INJECT_FROM = int(os.environ.get("SCAN_INJECT_FROM", "0"))
+TDF_JSON = os.environ.get("SCAN_TDF_JSON") or os.path.join(HERE, "..", "build", "e2", "loc.tdf.json")
 PERIOD_NS = 10
 
 FUNC_INPUTS = ("psel", "penable", "pwrite", "paddr", "pwdata", "in_valid", "in_data", "out_ready")
@@ -274,3 +282,96 @@ async def test_scan_04_fault_inject(dut):
     assert not missed, f"{len(missed)}/{len(picks)} injected faults escaped: {missed[:8]}"
     n = len(picks) - len(unmapped)
     dut._log.info(f"{n}/{n} injected stuck-at faults detected through the scan chain")
+
+
+async def apply_tdf(dut, load, scheme, sin_launch):
+    """Load, launch, capture, unload one two-pattern test; -> captured bits in chain order."""
+    L = len(load)
+    dut.shift.value = 1
+    for t in range(L):
+        dut.sin.value = load[L - 1 - t]
+        await FallingEdge(dut.tck)
+    if scheme == "LOS":
+        dut.sin.value = sin_launch          # launch: the last shift edge
+        await FallingEdge(dut.tck)
+        dut.shift.value = 0                 # capture
+        await FallingEdge(dut.tck)
+    else:
+        dut.shift.value = 0
+        await FallingEdge(dut.tck)          # launch: first functional clock
+        await FallingEdge(dut.tck)          # capture
+    dut.shift.value = 1
+    got = [None] * L
+    for t in range(L):
+        dut.sin.value = 0
+        await ReadOnly()
+        v = dut.sout.value
+        got[L - 1 - t] = int(v) if v.is_resolvable else None
+        await FallingEdge(dut.tck)
+    return got
+
+
+def load_tdf():
+    with open(TDF_JSON) as f:
+        return json.load(f)
+
+
+@cocotb.test(timeout_time=400000, timeout_unit="us", skip=not os.path.exists(TDF_JSON))
+async def test_scan_05_tdf_vectors(dut):
+    """Every E2 transition vector, replayed with its launch scheme: all captured bits match."""
+    chain = load_chain()
+    js = load_tdf()
+    assert js["chain_length"] == len(chain)
+    vecs = js["vectors"][:MAX_VECTORS] if MAX_VECTORS else js["vectors"]
+    await enter_test_mode(dut)
+    fails = []
+    for k, vec in enumerate(vecs):
+        got = await apply_tdf(dut, vec["load"], js["scheme"], vec["sin_launch"])
+        bad = [p for p in range(len(chain)) if got[p] != vec["expect"][p]]
+        if bad:
+            fails.append((k, [(chain[p]["label"], vec["expect"][p], got[p]) for p in bad[:6]], len(bad)))
+    for idx, sample, n in fails[:10]:
+        dut._log.error(f"vector {idx}: {n} bits differ, e.g. (bit, expected, got) {sample}")
+    assert not fails, f"{len(fails)}/{len(vecs)} {js['scheme']} vectors failed"
+    dut._log.info(f"{len(vecs)} {js['scheme']} transition vectors x {len(chain)} captured bits matched "
+                  f"({len(vecs) * len(chain)} bit compares; {os.path.basename(TDF_JSON)})")
+
+
+@cocotb.test(timeout_time=400000, timeout_unit="us", skip=not os.path.exists(TDF_JSON))
+async def test_scan_06_tdf_inject(dut):
+    """Gross-delay transition faults on gate outputs: hold Y at the initial value through
+    launch and capture (the vector's frame-1 value of Y is that value by construction, so the
+    force changes only frame 2); the detecting vector must see a wrong bit."""
+    chain = load_chain()
+    js = load_tdf()
+    cands = js["inject"]
+    step = max(1, len(cands) // INJECT_N)
+    picks = cands[::step][:INJECT_N]
+    assert picks
+    await enter_test_mode(dut)
+    for _ in dut:
+        pass
+    missed, unmapped = [], []
+    for pk in picks:
+        cell, v, i = pk["cell"], pk["v"], pk["vector"]
+        try:
+            ch = dut._id(f"__uuf__.{cell}", extended=False)
+            for _ in ch:
+                pass
+            y = ch._id("Y", extended=False)
+        except (AttributeError, KeyError):
+            unmapped.append(cell)
+            continue
+        vec = js["vectors"][i]
+        y.value = Force(v)
+        got = await apply_tdf(dut, vec["load"], js["scheme"], vec["sin_launch"])
+        y.value = Release()
+        if got == vec["expect"]:
+            missed.append(f"{cell}.Y slow-to-{'fall' if v else 'rise'} (vector {i})")
+    vec = js["vectors"][picks[-1]["vector"]]
+    got = await apply_tdf(dut, vec["load"], js["scheme"], vec["sin_launch"])
+    assert got == vec["expect"], "fault-free replay after Release() does not match"
+    assert len(unmapped) < len(picks) // 2, f"fault sites not found: {unmapped[:10]}"
+    assert not missed, f"{len(missed)}/{len(picks)} transition faults escaped: {missed[:8]}"
+    n = len(picks) - len(unmapped)
+    dut._log.info(f"{n}/{n} injected {js['scheme']} transition faults detected through the scan chain")

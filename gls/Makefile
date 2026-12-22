@@ -9,7 +9,7 @@ SEED     ?= 1
 SEEDS    ?= 20
 PY       ?= python
 
-.PHONY: sim regress mutants synth lec lint formal formal-mutants scan-test dft-report e1 e1-test e1-scan
+.PHONY: sim regress mutants synth lec lint formal formal-mutants scan-test dft-report e1 e1-test e1-scan e2 e2-test e2-scan
 sim:
 	$(PY) run.py --mode $(SIM_MODE) --seed $(SEED)
 regress:
@@ -40,3 +40,12 @@ e1:
 E1_TV ?= e1
 e1-scan:
 	$(PY) run.py --mode scan --module test_scan --tv ../build/e1/$(E1_TV).tv.json
+# E2: transition-delay faults (needs Yosys on PATH for the SAT re-checks)
+e2-test:
+	cd .. && $(PY) -m pytest atpg/test_tdf.py -q
+e2:
+	cd .. && $(PY) atpg/run_e2.py
+# replay the E2 vectors on the scan netlist: E2_TDF=loc (launch-on-capture) or los
+E2_TDF ?= loc
+e2-scan:
+	$(PY) run.py --mode scan --module test_scan --tdf ../build/e2/$(E2_TDF).tdf.json --test test_scan_05_tdf_vectors --test test_scan_06_tdf_inject

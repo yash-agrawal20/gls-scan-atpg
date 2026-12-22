@@ -144,6 +144,10 @@ and defended here, with Fault and the commercial-flow concepts as the reference.
   the scan flops' D->Q mapping): V1 initializes, V2 launches, PODEM on frame 2 with an initialization constraint on frame 1.
 - Report TDF coverage vs stuck-at coverage on the same design; show which faults stuck-at patterns miss.
 - Gate-level simulation of a few LOC patterns on the scan netlist (Icarus, two capture pulses).
+- **Status (2026-12-22): done**, see [tdf.md](tdf.md). Beyond the plan: LOS and a LOC-free reference
+  alongside LOC; every untestable verdict proven by an independent Yosys SAT miter, with SAT as the
+  fallback test generator for PODEM aborts; all LOC and LOS vectors (not a few) replayed in Icarus
+  with transition-fault injection.
 
 ### E3: DFT rule checks + test-mode fixes (`dft/drc.py`)
 - Checker on the synthesized netlist: async set/reset reachable from non-PI logic, flops not on a chain,
