@@ -16,6 +16,7 @@ per-vector coverage lists in the test-vector JSON.
     python dft/atpg_report.py [tv.json] [raw_tv.json] [cut.v] [out.md]
 """
 import collections
+import glob
 import json
 import os
 import re
@@ -126,15 +127,21 @@ def reach(net, drv, loads, gates_by_name, label, ports, fwd=True, limit=4):
 
 def main():
     tvp = sys.argv[1] if len(sys.argv) > 1 else os.path.join(OUT, "apb_fifo.tv.json")
-    rawp = sys.argv[2] if len(sys.argv) > 2 else tvp.replace(".tv.json", ".raw_tv.json")
+    rawp = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "build", "atpg", "chunk*.raw_tv.json")
     cutp = sys.argv[3] if len(sys.argv) > 3 else os.path.join(OUT, "apb_fifo.cut.v")
     outp = sys.argv[4] if len(sys.argv) > 4 else os.path.join(ROOT, "build", "atpg_report.md")
     ports, gates = parse_cut(cutp)
     gates_by_name = {g[1]: g for g in gates}
     sites = universe(ports, gates)
-    tvj, raw = json.load(open(tvp)), json.load(open(rawp))
+    tvj = json.load(open(tvp))
     c0, c1 = covered(tvj)
-    r0, r1 = covered(raw)
+    # raw = union of every pre-compaction set (one file per ATPG chunk, or a single file)
+    r0, r1 = set(), set()
+    raw_files = sorted(glob.glob(rawp))
+    for p in raw_files:
+        a, b = covered(json.load(open(p)))
+        r0 |= a
+        r1 |= b
     U = set(sites)
     stray = (c0 | c1) - U
     n = len(U)
@@ -164,15 +171,48 @@ def main():
         for o in obs or ["(none)"]:
             by_obs[re.sub(r"\[\d+\]", "[*]", o)] += 1
 
+    # per-chunk progress from dft/run_fault.sh's log (coverage as printed by Fault)
+    curve = []
+    logp = os.path.join(os.path.dirname(tvp), "apb_fifo.atpg.log")
+    if os.path.exists(logp):
+        chunk, tries = None, collections.Counter()
+        for line in open(logp, encoding="utf-8", errors="replace"):
+            m = re.search(r"atpg chunk (\d+)/(\d+) seed (\w+) try (\d+)", line)
+            if m:
+                chunk = int(m.group(1))
+                tries[chunk] = int(m.group(4))
+            m = re.search(r"Simulations concluded: Coverage ([\d.]+)%", line)
+            if m and chunk:
+                curve.append([chunk, float(m.group(1)), None])
+            m = re.search(r"Initial TV Count: (\d+)\. Compacted TV Count: (\d+)", line)
+            if m and curve:
+                prev = curve[-2][2] if len(curve) > 1 else 0
+                curve[-1][2] = int(m.group(2))
+                curve[-1].append(int(m.group(1)) - prev)      # new vectors in this chunk
+            m = re.search(r"^real\s+(\d+)m([\d.]+)s", line)
+            if m and curve and len(curve[-1]) == 4:
+                curve[-1].append(int(m.group(1)) * 60 + float(m.group(2)))
+
     L = ["# Stage 8: ATPG analysis (recomputed from the vector JSON)", "",
          f"- fault sites: **{n}** (gate pins + port bits of the cut netlist, clock/reset bypassed), {2*n} stuck-at faults",
-         f"- raw vectors: {len(raw['coverageList'])}, coverage {rcov*100:.2f} %",
+         f"- raw (pre-compaction) vectors: union of {len(raw_files)} file(s), coverage {rcov*100:.2f} %",
          f"- compacted vectors: {len(tvj['coverageList'])}, coverage **{cov*100:.2f} %** "
          f"(sa0 {len(c0 & U)}/{n}, sa1 {len(c1 & U)}/{n})",
          f"- faults lost by compaction: {len(lost)}" + (f" {sorted(lost)[:5]}" if lost else ""),
          f"- coverage entries not in the rebuilt universe: {len(stray)}" + (f" {sorted(stray)[:5]}" if stray else ""),
          f"- undetected faults: **{len(und)}**", "",
-         "## Undetected faults by where they would be observed", "",
+    ]
+    if curve:
+        L += ["## Coverage vs. pseudo-random vectors (Fault, per chunk)", "",
+              "| Chunk | New vectors | Total generated | Coverage | Compacted set | Runtime (successful try) | Tries |",
+              "|---|---|---|---|---|---|---|"]
+        tot = 0
+        for c in curve:
+            tot += c[3]
+            rt = f"{c[4]:.0f} s" if len(c) > 4 else ""
+            L.append(f"| {c[0]} | {c[3]} | {tot} | {c[1]:.2f} % | {c[2]} | {rt} | {tries[c[0]]} |")
+        L += [""]
+    L += ["## Undetected faults by where they would be observed", "",
          "| Observation point (nearest flop D / PO downstream) | Undetected faults |", "|---|---|"]
     L += [f"| {k} | {v} |" for k, v in by_obs.most_common(25)]
     L += ["", "## All undetected faults", "",

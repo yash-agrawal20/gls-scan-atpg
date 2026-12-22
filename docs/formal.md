@@ -4,7 +4,7 @@ Tools: SymbiYosys + Yosys 0.71 (open source, no Verific front end), solvers yice
 BMC, cover) and ABC PDR. Properties: `sva/apb_fifo_props.svh`. Tasks: `formal/apb_fifo.sby`.
 
 ```powershell
-sby -f -d build/formal/prove formal/apb_fifo.sby prove   # also: bmc, pdr, cover, bmc_abort, prove_abort
+python formal/run_all.py          # bmc cover prove bmc_abort prove_abort (add: pdr)
 python formal/mutants.py                                # mutation check of the properties
 ```
 
@@ -38,7 +38,7 @@ sequences, not sampled as in simulation.
 | Task | Engine | Result | Time |
 |---|---|---|---|
 | bmc (depth 30) | smtbmc yices | PASS | 34 s |
-| cover (depth 40) | smtbmc yices | 9/9 covers reached (deepest: step 21) | 7 s |
+| cover (depth 40) | smtbmc yices | 9/9 covers reached | 7 s |
 | prove | smtbmc yices, k-induction | **PASS (unbounded)**: induction closed within depth 24 | 13 s |
 | pdr | ABC IC3/PDR | **PASS (unbounded)**, second independent engine | 179 s (before `R_RESET_VALUES` was added) |
 | bmc_abort (depth 30) | smtbmc yices | PASS | 34 s |

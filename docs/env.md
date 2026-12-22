@@ -46,6 +46,13 @@ as the C linker, since WSL has no gcc and no sudo) gets as far as `rustsat-kissa
 fetches the Kissat source through libgit2, which needs OpenSSL headers that are not installed. It is
 deferred: Fault's built-in PRNG/LFSR generators cover the flow. Revisit in Stage 8 only if
 random-resistant faults remain (options: vendored Kissat source for rustsat, or Atalanta built with `zig c++`).
+Stage 8 outcome: 58 random-resistant faults remain (docs/dft.md); they are the input to E1 (own PODEM),
+so Quaigh stays deferred.
+
+**`fault atpg` trap (SIGILL, exit 132):** a race in swift-corelibs-foundation `Process`
+(`terminationStatus` getter precondition) when Fault shells out from its worker threads. It hits
+after a few hundred vectors. `dft/run_fault.sh` therefore runs ATPG in seeded chunks with
+`--iterating-upon` and retries a trapped chunk; details in docs/dft.md.
 
 `source dft/fault_env.sh` (inside WSL) activates it all. Fault needs its venv **activated**; calling
 `~/tools/fault-venv/bin/fault` directly picks up the system Python and fails with
