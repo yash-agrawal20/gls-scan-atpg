@@ -38,6 +38,9 @@ CHAIN_JSON = os.path.join(OUT, "apb_fifo.chain.json")
 TV_JSON = os.environ.get("SCAN_TV_JSON") or os.path.join(OUT, "apb_fifo.tv.json")
 MAX_VECTORS = int(os.environ.get("SCAN_MAX_VECTORS", "0"))       # 0 = all
 INJECT_N = int(os.environ.get("SCAN_INJECT_N", "40"))            # faults for test 04
+# test 04 only picks faults credited to vectors from this index on (e.g. the PODEM top-off
+# vectors appended after Fault's own set), and only faults no earlier vector detects
+INJECT_FROM = int(os.environ.get("SCAN_INJECT_FROM", "0"))
 PERIOD_NS = 10
 
 FUNC_INPUTS = ("psel", "penable", "pwrite", "paddr", "pwdata", "in_valid", "in_data", "out_ready")
@@ -191,7 +194,7 @@ async def test_scan_03_atpg_vectors(dut):
     for idx, sample, n in fails[:10]:
         dut._log.error(f"vector {idx}: {n} bits differ, e.g. (bit, expected, got) {sample}")
     assert not fails, (f"{len(fails)}/{len(vecs)} vectors failed; mismatching bits by cell kind {kinds}")
-    dut._log.info(f"{len(vecs)} ATPG vectors x {L} captured bits matched Fault's golden responses "
+    dut._log.info(f"{len(vecs)} ATPG vectors x {L} captured bits matched the golden responses "
                   f"({len(vecs) * L} bit compares; tv file {os.path.basename(TV_JSON)})")
 
 
@@ -223,11 +226,14 @@ async def test_scan_04_fault_inject(dut):
         tvj = json.load(f)
     vecs = decode_tv(tvj, chain)
     # (vector index, cell, stuck value) for gate-output faults, spread over the vector set
-    cands = []
+    cands, before = [], set()
     for i, tv in enumerate(tvj["coverageList"]):
         for sa, val in (("sa0", 0), ("sa1", 1)):
             for site in tv["coverage"].get(sa, []):
-                if site.endswith(".Y"):
+                if i < INJECT_FROM:
+                    before.add((site, val))
+                elif site.endswith(".Y") and (site, val) not in before:
+                    before.add((site, val))          # each fault once, first vector credited
                     cands.append((i, site[:-2].lstrip("\\"), val))
     step = max(1, len(cands) // INJECT_N)
     picks = cands[::step][:INJECT_N]

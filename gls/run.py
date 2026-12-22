@@ -75,10 +75,13 @@ def main():
     ap.add_argument("--define", action="append", default=[])
     ap.add_argument("--waves", action="store_true")
     ap.add_argument("--cov-dir")
+    ap.add_argument("--tv", help="scan tests: test-vector JSON to replay (sets SCAN_TV_JSON)")
     a = ap.parse_args()
     runner, bdir = build(a.mode, a.define, a.waves)
     # test knobs the simulator process must see (it does not inherit this environment)
     knobs = {k: v for k, v in os.environ.items() if k.startswith("SCAN_") or k == "RANDOM_TXNS"}
+    if a.tv:
+        knobs["SCAN_TV_JSON"] = os.path.abspath(a.tv)
     res = run(runner, bdir, a.mode, a.seed, a.test, a.module, a.waves, a.cov_dir, knobs)
     for name, ok, msg in res:
         print(f"{'PASS' if ok else 'FAIL'}  {name}  {msg[:200]}")

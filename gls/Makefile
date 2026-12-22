@@ -9,7 +9,7 @@ SEED     ?= 1
 SEEDS    ?= 20
 PY       ?= python
 
-.PHONY: sim regress mutants synth lec lint formal formal-mutants scan-test dft-report
+.PHONY: sim regress mutants synth lec lint formal formal-mutants scan-test dft-report e1 e1-test e1-scan
 sim:
 	$(PY) run.py --mode $(SIM_MODE) --seed $(SEED)
 regress:
@@ -31,3 +31,12 @@ scan-test:
 	$(PY) run.py --mode scan --module test_scan
 dft-report:
 	cd .. && $(PY) dft/chain_map.py && $(PY) dft/atpg_report.py && $(PY) dft/check_asm.py
+# E1: own PODEM ATPG + fault simulator (native Python, reads dft/out/apb_fifo.cut.v)
+e1-test:
+	cd .. && $(PY) -m pytest atpg/test_atpg.py -q
+e1:
+	cd .. && $(PY) atpg/run_e1.py
+# replay the E1 vectors (default: the E1 flow's own set) on the scan-inserted netlist
+E1_TV ?= e1
+e1-scan:
+	$(PY) run.py --mode scan --module test_scan --tv ../build/e1/$(E1_TV).tv.json

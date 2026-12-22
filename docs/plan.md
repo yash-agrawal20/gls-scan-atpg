@@ -134,6 +134,10 @@ and defended here, with Fault and the commercial-flow concepts as the reference.
 - Static compaction (reverse-order fault simulation) + don't-care fill.
 - **Cross-validation:** coverage and per-fault detection compared with Fault on the same netlist; each disagreement explained.
 - Unit tests on ISCAS-85 c17 and ISCAS-89 s27 (known results) before `apb_fifo`.
+- **Status (2026-12-22): done**, see [atpg_engine.md](atpg_engine.md). Departures from this plan:
+  reads Fault's cut netlist instead of the Yosys JSON (identical fault universe, so the comparison
+  is one-to-one), and uses two 3-valued machines instead of a 5-valued algebra (equivalent).
+  Greedy set-cover compaction was added to reverse-order compaction.
 
 ### E2: Transition-delay faults (`atpg/tdf.py`)
 - Slow-to-rise / slow-to-fall faults with **launch-on-capture** (two-frame unrolling of the cut netlist via

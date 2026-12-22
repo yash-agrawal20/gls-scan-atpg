@@ -62,12 +62,18 @@ patterns hit that conjunction rarely: these are **random-pattern-resistant** fau
 case for deterministic ATPG. Whether any of them is *redundant* (untestable by any vector) cannot be
 decided by random simulation. That is what extension E1 (own PODEM) answers.
 
+**Answered by E1 ([atpg_engine.md](atpg_engine.md)):** none of the 58 is redundant. PODEM finds a
+test for every one with 0 backtracks, and each cube is exactly the conjunction above, e.g.
+`paddr=0x10, pwrite=0, st_wait=1, scratch_q[31]=1` for `_0886_.A` sa0. Fault's 90 vectors + 12 PODEM
+vectors reach 100 %, and the 102 vectors replay correctly through the scan chain.
+
 ### Fault tool problems found (and how the flow deals with them)
 
 | Problem | Evidence | Handling |
 |---|---|---|
 | `fault atpg` dies with SIGILL (exit 132) after a few hundred vectors | Kernel log: `thpool-N ... trap invalid opcode ... in fault.exe`, always at offset `0x5678c1`, which `addr2line` maps to `Foundation.Process.terminationStatus.getter`. Fault shells out from worker threads with `run(); waitUntilExit(); terminationStatus`; the getter's precondition (process no longer running) fails. 5 of 6 long runs trapped, at different vector counts; the same seed ran clean once, so it is a race, not a bad vector. | `dft/run_fault.sh` runs ATPG in chunks of 256 vectors with fixed per-chunk seeds, each continuing from the previous chunk's set (`--iterating-upon`); a trapped chunk is rerun with the same seed (identical vectors). The final run needed 2 retries. |
 | Fault's coverage metadata lists the wrong stuck-at-1 undetected faults | `Simulation.swift`: `sa1Uncovered: faultPoints.filter { !sa0Covered.contains($0) }` (filters on the sa0 set) | Not used; `dft/atpg_report.py` recomputes everything from the per-vector lists. |
+| A cell input-pin fault is a stem fault on some nets and a pin fault on others (found in E1) | Fault injects `force uut.<cell>.<pin>`; Icarus merges a scalar net into the cell port (the force hits the whole net) but not a vector bit. E1's simulator reproduces Fault's 180 per-vector lists exactly only with this rule; in the standard pin model the same 90 vectors give 98.32 %, not 99.15 %. | Both numbers reported; E1 uses the pin model. See [atpg_engine.md](atpg_engine.md). |
 | Docs vs. tool | The documentation's chained-netlist file name and the `compact` subcommand do not exist in 0.10.0 (`<name>.chained.v`; compaction is built into `atpg`) | Scripts use the real names (docs/env.md). |
 
 `fault asm` (serialises vectors for Fault's JTAG testbench) was cross-checked with
