@@ -1,0 +1,22 @@
+# E5: synthesize apb_fifo to SkyWater sky130_fd_sc_hd (typical corner, tt 25 C 1.80 V).
+# Same flow as syn/synth.ys (osu035) so the two libraries can be compared.
+#   yosys -l syn/sky130/synth.log -s syn/synth_sky130.ys     (lib/sky130: scripts/fetch_sky130.sh)
+read_verilog rtl/apb_fifo.v
+read_liberty -lib lib/sky130/sky130_fd_sc_hd__tt_025C_1v80.lib
+hierarchy -check -top apb_fifo
+synth -top apb_fifo -flatten -nofsm
+tee -o syn/sky130/pre_map_stat.txt stat
+
+# Low-power (lpflow), probe and clock-gating cells are not general-purpose logic; OpenLane
+# excludes them too. Flops: dfrtp/dfstp (async reset/set), dfxtp (plain). Enable flops (edfxtp)
+# are excluded: their internal hold mux would block scan shift (Fault muxes only the D pin).
+dfflibmap -liberty lib/sky130/sky130_fd_sc_hd__tt_025C_1v80.lib -dont_use *lpflow* -dont_use *probe* -dont_use *dlclkp* -dont_use *sdlclkp* -dont_use *edf* -dont_use *sdf* -dont_use *dfbb* -dont_use *dfsbp* -dont_use *dfrbp*
+abc -liberty lib/sky130/sky130_fd_sc_hd__tt_025C_1v80.lib -dont_use *lpflow* -dont_use *probe* -dont_use *dlclkp* -dont_use *sdlclkp* -dont_use *clkbuf* -dont_use *clkinv*
+opt_clean -purge
+setundef -zero
+opt_clean -purge
+
+tee -o syn/sky130/stat.txt stat -liberty lib/sky130/sky130_fd_sc_hd__tt_025C_1v80.lib
+tee -o syn/sky130/check.txt check -assert
+write_verilog -noattr syn/sky130/apb_fifo_netlist.v
+write_json syn/sky130/apb_fifo_netlist.json

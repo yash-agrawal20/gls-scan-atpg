@@ -15,9 +15,18 @@ cd "$W"
 # E3: NETLIST / OUTDIR (repo-relative) select another netlist, e.g. a test-mode variant
 NETLIST="${NETLIST:-syn/apb_fifo_netlist.v}"; OUTDIR="${OUTDIR:-dft/out}"
 cp "$REPO/$NETLIST"                         apb_fifo.nl.v
-cp "$REPO/lib/osu035/osu035_stdcells.lib"   cells.lib
-cp "$REPO/lib/osu035/osu035_stdcells.v"     cells.v
-cp "$REPO/lib/osu035/config.yml"            scl.yml
+# E5: LIB=sky130 selects the second library (default osu035)
+if [ "${LIB:-osu035}" = sky130 ]; then
+  cp "$REPO/lib/sky130/sky130_fd_sc_hd__tt_025C_1v80.lib" cells.lib
+  # sky130 models need FUNCTIONAL (no specify/power pins) and a UNIT_DELAY value
+  { echo '`define FUNCTIONAL'; echo '`define UNIT_DELAY #1'
+    cat "$REPO/lib/sky130/primitives.v" "$REPO/lib/sky130/sky130_fd_sc_hd.v"; } > cells.v
+  cp "$REPO/dft/sky130/config.yml"          scl.yml
+else
+  cp "$REPO/lib/osu035/osu035_stdcells.lib"   cells.lib
+  cp "$REPO/lib/osu035/osu035_stdcells.v"     cells.v
+  cp "$REPO/lib/osu035/config.yml"            scl.yml
+fi
 
 # Bypass options shared by every step: the clock, and the async reset
 # (active-low: held inactive, i.e. high, during Fault's simulations).

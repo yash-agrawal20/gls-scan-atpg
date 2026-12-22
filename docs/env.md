@@ -64,6 +64,19 @@ OSU 0.35 um (`lib/osu035/`), copied from the Fault repo (`Tech/osu035`, commit d
 Fault flow runs unchanged. The flops are `DFFPOSX1`, `DFFNEGX1` and `DFFSR` (async **active-low** `R` and `S`).
 The Verilog models use UDPs (`udp_dff`) and `specify` blocks; Icarus ignores the `specify` delays by
 default, so simulation is zero-delay unless SDF is annotated.
+With `-gspecify` (E5, `gls/run.py --sdf`) Icarus applies the delays **and checks** `$setup`, `$hold`,
+`$recovery`, `$removal` and `$width`, printing "Timing violation". It does not, however, drive
+the flop to X when a violation toggles `NOTIFIER`. Icarus also rejects negative check limits, so the
+SDF run uses a copy of the models with those clamped to 0 (see docs/e5_second_library.md).
+
+## E5 additions (2026-12-22)
+
+- **sky130_fd_sc_hd**: `scripts/fetch_sky130.sh` runs volare in WSL (volare on Windows fails
+  with WinError 32 while cleaning its temp files). It copies three liberty corners and the
+  Verilog models into `lib/sky130/` (gitignored; the PDK version is in `lib/sky130/VERSION`).
+- **OpenSTA**: no Windows build exists, so it is built from source in a Docker image inside
+  WSL (`sta/build_sta.sh`, image `gls-opensta`; the build took over an hour on this laptop). It runs
+  through `sta/run_sta.sh`; the repo is mounted at `/work`.
 
 ## Stage 1 gate results (2026-12-21)
 

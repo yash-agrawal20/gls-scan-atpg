@@ -9,7 +9,7 @@ SEED     ?= 1
 SEEDS    ?= 20
 PY       ?= python
 
-.PHONY: sim regress mutants synth lec lint formal formal-mutants scan-test dft-report e1 e1-test e1-scan e2 e2-test e2-scan e3 e3-test e3-vectors e3-scan e4 e4-xsafe-pdr
+.PHONY: sim regress mutants synth lec lint formal formal-mutants scan-test dft-report e1 e1-test e1-scan e2 e2-test e2-scan e3 e3-test e3-vectors e3-scan e4 e4-xsafe-pdr e5-synth e5-gls e5-cov e5-dft e5-sta e5-sweep e5-reset
 sim:
 	$(PY) run.py --mode $(SIM_MODE) --seed $(SEED)
 regress:
@@ -72,3 +72,22 @@ e4:
 # unbounded X-safety (ABC PDR, ~7 min)
 e4-xsafe-pdr:
 	cd .. && $(PY) formal/run_all.py xsafe_pdr
+
+# E5: second library (sky130_fd_sc_hd; lib/sky130 from scripts/fetch_sky130.sh in WSL) and timing
+e5-synth:
+	cd .. && yosys -q -s syn/synth_sky130.ys && yosys -q -s lec/equiv_sky130.ys
+e5-gls:
+	$(PY) regress.py --mode sky130 --seeds $(SEEDS)
+e5-cov:
+	cd .. && $(PY) dft/e5_coverage.py
+# Fault cut + chain on sky130 runs in WSL (see docs/e5_second_library.md), then:
+e5-dft:
+	cd .. && $(PY) dft/chain_map.py dft/out_sky130/apb_fifo.chained.v dft/out_sky130/apb_fifo.chain.json
+	cd .. && $(PY) formal/scan_equiv.py --lib sky130 --gold syn/sky130/apb_fifo_netlist.v --gate dft/out_sky130/apb_fifo.chained.v --chain dft/out_sky130/apb_fifo.chain.json --out build/e5/scan_equiv --json build/e5/scan_equiv.json
+# OpenSTA (docker image from sta/build_sta.sh) for osu035 and sky130 tt/ss/ff, then the SDF GLS sweep
+e5-sta:
+	cd .. && $(PY) sta/e5_timing.py sta
+e5-sweep:
+	cd .. && $(PY) sta/e5_timing.py sweep
+e5-reset:
+	$(PY) run.py --mode gate --module test_timing --sdf ../build/e5/sta/osu035.sdf --tag e5-rst-sdf

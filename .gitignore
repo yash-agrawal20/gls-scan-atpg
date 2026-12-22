@@ -11,3 +11,4 @@ dft/out/**/*.raw_tv.json
 syn/*.json
 syn/reports/*.log
 lec/reports/*.log
+lib/sky130/

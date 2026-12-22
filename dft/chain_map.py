@@ -28,6 +28,7 @@ import sys
 ROOT = os.environ.get("GLS_ROOT", os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 NET = r"(\\\S+ |[\w\[\]\.\$']+)"
 CELL_RE = re.compile(r"^\s*(\w+)\s+(\\\S+ |\w+)\s*\((.*?)\);", re.S | re.M)
+SKY = "sky130_fd_sc_hd__"
 PIN_RE = re.compile(r"\.(\w+)\(\s*" + NET + r"\s*\)")
 
 
@@ -56,24 +57,29 @@ def parse(path):
 
 
 def walk(meta, cells, alias):
-    out_pin = {"DFFSR": "Q", "DFFPOSX1": "Q", "DFFNEGX1": "Q"}
+    # osu035 flops are DFF*, sky130 flops sky130_fd_sc_hd__df*; sky130 outputs are X or Y
+    def is_flop(typ):
+        return typ.startswith("DFF") or typ.startswith(SKY + "df")
+    out_names = {o["name"] for o in meta["order"] if o["kind"] == "output"}
     driver = {}                 # net -> (type, name, pins)
     users = {}                  # net -> [(type, name, pins, pin)]
     flops = []
     for typ, name, pins in cells:
-        y = pins.get(out_pin.get(typ, "Y"))
+        y = pins.get("Q") if is_flop(typ) else (pins.get("Y") or pins.get("X"))
         if y:
             driver[y] = (typ, name, pins)
         for p, n in pins.items():
-            if p not in ("Y", "Q"):
+            if p not in ("Y", "Q", "X"):
                 users.setdefault(n, []).append((typ, name, pins, p))
-        if typ.startswith("DFF"):
+        if is_flop(typ):
             flops.append((typ, name, pins))
 
     def prev_and_func(fl):
         """Return (previous chain net, functional net, functional is inverted)."""
         d = fl[2]["D"]
         typ, _, p = driver[d]
+        if typ == SKY + "mux2_1" and p["S"] == "shift":      # sky130: X = S ? A1 : A0
+            return p["A1"], p["A0"], False
         if typ == "INVX1":
             mt, _, mp = driver[p["A"]]
             if mt == "MUX2X1" and mp["S"] == "shift":
@@ -112,10 +118,16 @@ def walk(meta, cells, alias):
             for ut, _, up, upin in users.get(q, []):
                 if ut == "MUX2X1" and up.get("S") == "test" and upin == "A":
                     port = ("input", up["B"])
+                if ut == SKY + "mux2_1" and up.get("S") == "test" and upin == "A1":
+                    port = ("input", up["A0"])
             if port is None and inv:
                 dt, _, dp = driver.get(func, (None, None, None))
                 if dt == "INVX1":
                     port = ("output", alias.get(dp["A"], dp["A"]))
+            if port is None and not inv:                     # sky130: functional leg = PO net
+                pn = alias.get(func, func)
+                if re.match(r"(\w+)", pn).group(1) in out_names:
+                    port = ("output", pn)
             if port is None:
                 raise SystemExit(f"cannot classify boundary flop {name} (Q={q}, func={func})")
             kind, pnet = port

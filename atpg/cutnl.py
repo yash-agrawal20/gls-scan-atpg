@@ -13,6 +13,10 @@ import re
 from atpg import netlist as N
 
 FLOPS = {"DFFSR": ("D", "Q"), "DFFPOSX1": ("D", "Q"), "DFFNEGX1": ("D", "Q")}
+# E5: sky130_fd_sc_hd scannable flops (async reset / async set / plain), every drive strength
+for _k in ("dfrtp", "dfstp", "dfxtp"):
+    for _x in (1, 2, 4):
+        FLOPS[f"sky130_fd_sc_hd__{_k}_{_x}"] = ("D", "Q")
 
 
 def parse_yosys(path, lib_path, bypass=("pclk", "presetn"), consts=None):

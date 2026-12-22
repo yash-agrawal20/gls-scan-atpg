@@ -187,6 +187,17 @@ and defended here, with Fault and the commercial-flow concepts as the reference.
   coverage (Fault and E1) with osu035.
 - OpenSTA (WSL) timing report + SDF; Icarus `$sdf_annotate` GLS of a reduced regression; provoke and explain a
   setup or recovery/removal violation (e.g. reset release near the clock edge).
+- **Status (2026-12-22): done**, see [e5_second_library.md](e5_second_library.md).
+  - **sky130.** Synthesis gives 713 cells, 9,214 µm². LEC is 275/275, the 20-seed GLS
+    regression passes 180/180, Fault's chain is verified, and the E4 proofs pass. Stuck-at
+    coverage is 99.98 % (one fault, redundant by hand analysis) and LOC TDF 76.15 %, against
+    osu035's 100 % and 78.22 %.
+  - **STA** (OpenSTA in Docker on WSL, testbench constraints). The minimum period is
+    10.29 ns on osu035, so the 10 ns testbench clock is too fast for the output path. On
+    sky130 it is 4.93 ns (tt), 9.52 ns (ss) and 3.19 ns (ff).
+  - **SDF GLS on osu035.** The failure boundary is 10.27–10.29 ns, against STA's
+    10.292 ns. Reset released inside the 0.28 ns removal window gives `$removal`
+    violations on the APB state flops, at the same boundary STA reports.
 
 ## Order and estimates
 

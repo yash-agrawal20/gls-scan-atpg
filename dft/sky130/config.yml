@@ -1,0 +1,15 @@
+# E5: Fault cell config for sky130_fd_sc_hd (patterns are fnmatch wildcards, comma-separated).
+# The synthesis script (syn/synth_sky130.ys) maps only to these three flop families.
+dffMatches:
+  # Default match should be the last element
+  - name: sky130_fd_sc_hd__dfrtp_*,sky130_fd_sc_hd__dfstp_*,sky130_fd_sc_hd__dfxtp_*
+    d: D
+    q: Q
+    clk: CLK
+muxInfo:
+  name: sky130_fd_sc_hd__mux2_1
+  a: A1 # selected when S=1
+  b: A0 # selected when S=0
+  s: S
+  "y": "X"
+  invertedOutput: false

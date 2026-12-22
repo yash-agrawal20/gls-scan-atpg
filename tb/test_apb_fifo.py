@@ -5,6 +5,7 @@ Every test runs with the always-on checkers in env.Monitor (cycle-accurate model
 spec-level scoreboard). The explicit asserts below are spec-level expectations that
 do not depend on the model.
 """
+import math
 import os
 import random
 
@@ -19,7 +20,8 @@ RANDOM_TXNS = int(os.environ.get("RANDOM_TXNS", "2000"))   # push+pop beats in t
 UNMAPPED = [a for a in range(0x14, 0x100, 4)]
 # Simulated-time limit per test: the longest test needs ~50 us; a broken DUT
 # (e.g. a mutant that never completes an APB write) must fail, not hang.
-TEST_TIMEOUT_US = 400
+# whole microseconds (a fractional limit may not be representable at the 1 ps precision)
+TEST_TIMEOUT_US = math.ceil(400 * max(1.0, float(os.environ.get("CLK_NS", "10")) / 10))
 
 
 async def make_env(dut, **kw) -> Env:

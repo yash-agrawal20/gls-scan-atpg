@@ -25,32 +25,50 @@ PRIMS = ("BUF", "NOT", "AND", "OR", "NAND", "NOR", "XOR", "XNOR", "CONST0", "CON
 
 
 # ---------------------------------------------------------------- liberty functions
+def _group_end(text, i, braces):
+    """Index just past the `}` closing the group whose body starts at i (after its `{`)."""
+    depth = 1
+    for m in braces.finditer(text, i):
+        depth += 1 if m.group() == "{" else -1
+        if depth == 0:
+            return m.end()
+    return len(text)
+
+
+def _top_level(body, braces):
+    """The group body with every nested group removed (its own attributes only)."""
+    out, pos = [], 0
+    for m in re.finditer(r"\{", body):
+        if m.start() < pos:
+            continue
+        out.append(body[pos:m.start()])
+        pos = _group_end(body, m.end(), braces)
+    out.append(body[pos:])
+    return "".join(out)
+
+
 def parse_liberty_functions(path):
-    """-> {cell: {out_pin: ast}}, ast = ('VAR', pin) | ('NOT', a) | ('AND'|'OR'|'XOR', [..])."""
+    """-> {cell: {out_pin: ast}}, ast = ('VAR', pin) | ('NOT', a) | ('AND'|'OR'|'XOR', [..]).
+    Handles both plain (osu035: `cell (AND2X1)`) and quoted (sky130: `cell ("...")`) names, and
+    pins whose `function` follows nested timing/power groups."""
     text = open(path).read()
+    braces = re.compile(r"[{}]")
     cells = {}
-    for m in re.finditer(r"\bcell\s*\(\s*(\w+)\s*\)\s*\{", text):
-        name, i, depth = m.group(1), m.end(), 1
-        j = i
-        while depth and j < len(text):
-            c = text[j]
-            depth += (c == "{") - (c == "}")
-            j += 1
-        body = text[i:j]
+    for m in re.finditer(r'\bcell\s*\(\s*"?(\w+)"?\s*\)\s*\{', text):
+        name = m.group(1)
+        body = text[m.end():_group_end(text, m.end(), braces) - 1]
+        # sequential cells (ff/latch groups) are cut by the scan flow, never expanded here
+        if re.search(r"\b(ff|latch|statetable)\s*\(", body):
+            continue
         outs = {}
-        pms = list(re.finditer(r"\bpin\s*\(\s*(\w+)\s*\)\s*\{", body))
-        for k, pm in enumerate(pms):
-            # a pin's attributes run up to its first nested group or the next pin
-            end = pms[k + 1].start() if k + 1 < len(pms) else len(body)
-            seg = body[pm.end():end]
-            nest = re.search(r"\w+\s*\([^)]*\)\s*\{", seg)
-            seg = seg[:nest.start()] if nest else seg
-            if re.search(r"direction\s*:\s*output", seg):
+        for pm in re.finditer(r'\bpin\s*\(\s*"?(\w+)"?\s*\)\s*\{', body):
+            pbody = body[pm.end():_group_end(body, pm.end(), braces) - 1]
+            seg = _top_level(pbody, braces)
+            if re.search(r'direction\s*:\s*"?output"?', seg):
                 fm = re.search(r'function\s*:\s*"([^"]*)"', seg)
                 if fm:
                     outs[pm.group(1)] = parse_bool(fm.group(1))
-        # sequential cells (ff/latch groups) are cut by the scan flow, never expanded here
-        if outs and not re.search(r"\b(ff|latch|statetable)\s*\(", body):
+        if outs:
             cells[name] = outs
     return cells
 
@@ -302,7 +320,9 @@ def build(cells_lib, ports, instances, assigns, bypass=(), consts=None):
 
 
 # ---------------------------------------------------------------- Fault cut netlist
-CELL_RE = re.compile(r"^\s*([A-Z]\w*)\s+(\\\S+|\w+)\s*\((.*?)\);", re.S | re.M)
+# a cell instance: `TYPE name ( .pin(net), ... );` (osu035 NAND2X1, sky130_fd_sc_hd__nand2_1)
+CELL_RE = re.compile(r"^\s*(?!(?:module|input|output|inout|wire|reg|assign)\b)([A-Za-z]\w*)\s+(\\\S+|\w+)\s*\((.*?)\);",
+                     re.S | re.M)
 PIN_RE = re.compile(r"\.(\w+)\(\s*(\\\S+ (?:\[\d+\])?|[^\s()]+(?: \[\d+\])?)\s*\)")
 
 

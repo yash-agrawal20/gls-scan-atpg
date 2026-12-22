@@ -16,13 +16,13 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.abspath(Path(__file__).parent))
 sys.path.insert(0, os.path.abspath(Path(__file__).parent / ".." / "tb"))
-from run import ROOT, build, run  # noqa: E402
+from run import ROOT, SOURCES, build, run  # noqa: E402
 from coverage import Coverage  # noqa: E402
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", default="rtl", choices=["rtl", "gate", "scan"])
+    ap.add_argument("--mode", default="rtl", choices=list(SOURCES))
     ap.add_argument("--seeds", type=int, default=20)
     ap.add_argument("--first-seed", type=int, default=1)
     a = ap.parse_args()

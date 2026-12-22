@@ -31,7 +31,8 @@ from coverage import Coverage
 from model import (A_CTRL, A_COUNT, A_IRQ_EN, A_SCRATCH, A_STATUS, DEPTH,
                    ApbFifoModel, Inputs, REG_NAMES)
 
-CLK_NS = 10
+# clock period; E5 sweeps it (CLK_NS env var) for the SDF-annotated timing runs
+CLK_NS = float(os.environ.get("CLK_NS", "10"))
 MAX_ERRORS = 20
 
 

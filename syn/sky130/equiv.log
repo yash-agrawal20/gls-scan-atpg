@@ -1,0 +1,3500 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71+140 (git sha1 0aea618d4, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+
+-- Executing script file `lec/equiv_sky130.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/apb_fifo.v
+Parsing Verilog input from `rtl/apb_fifo.v' to AST representation.
+Generating RTLIL representation for module `\apb_fifo'.
+Successfully finished Verilog frontend.
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \apb_fifo
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \apb_fifo
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $rtl/apb_fifo.v:331$proc$69 in module apb_fifo.
+Marked 1 switch rules as full_case in process $rtl/apb_fifo.v:307$proc$60 in module apb_fifo.
+Marked 1 switch rules as full_case in process $rtl/apb_fifo.v:271$proc$48 in module apb_fifo.
+Marked 1 switch rules as full_case in process $rtl/apb_fifo.v:245$proc$37 in module apb_fifo.
+Marked 1 switch rules as full_case in process $rtl/apb_fifo.v:218$proc$27 in module apb_fifo.
+Marked 2 switch rules as full_case in process $rtl/apb_fifo.v:154$proc$10 in module apb_fifo.
+Marked 1 switch rules as full_case in process $rtl/apb_fifo.v:134$proc$8 in module apb_fifo.
+Marked 1 switch rules as full_case in process $rtl/apb_fifo.v:121$proc$2 in module apb_fifo.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 4 redundant assignments.
+Promoted 6 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \ptr_rst_n in `\apb_fifo.$rtl/apb_fifo.v:331$proc$69'.
+Found async reset \presetn in `\apb_fifo.$rtl/apb_fifo.v:271$proc$48'.
+Found async reset \presetn in `\apb_fifo.$rtl/apb_fifo.v:245$proc$37'.
+Found async reset \presetn in `\apb_fifo.$rtl/apb_fifo.v:218$proc$27'.
+Found async reset \presetn in `\apb_fifo.$rtl/apb_fifo.v:134$proc$8'.
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~11 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\apb_fifo.$rtl/apb_fifo.v:331$proc$69'.
+     1/3: $0\count[4:0]
+     2/3: $0\rd_ptr[3:0]
+     3/3: $0\wr_ptr[3:0]
+Creating decoders for process `\apb_fifo.$rtl/apb_fifo.v:307$proc$60'.
+     1/3: $1$memwr$\mem$rtl/apb_fifo.v:308$1_EN[7:0]$66
+     2/3: $1$memwr$\mem$rtl/apb_fifo.v:308$1_DATA[7:0]$65
+     3/3: $1$memwr$\mem$rtl/apb_fifo.v:308$1_ADDR[3:0]$64
+Creating decoders for process `\apb_fifo.$rtl/apb_fifo.v:271$proc$48'.
+     1/3: $0\rdata_q[31:0]
+     2/3: $0\err_q[0:0]
+     3/3: $0\sel_q[4:0]
+Creating decoders for process `\apb_fifo.$rtl/apb_fifo.v:245$proc$37'.
+     1/1: $0\scratch_q[31:0]
+Creating decoders for process `\apb_fifo.$rtl/apb_fifo.v:218$proc$27'.
+     1/5: $0\udf_q[0:0]
+     2/5: $0\ovf_q[0:0]
+     3/5: $0\irq_en_q[4:0]
+     4/5: $0\thr_q[3:0]
+     5/5: $0\enable_q[0:0]
+Creating decoders for process `\apb_fifo.$rtl/apb_fifo.v:154$proc$10'.
+     1/8: $2\sel[4:0] [4]
+     2/8: $2\sel[4:0] [1]
+     3/8: $2\sel[4:0] [2]
+     4/8: $2\sel[4:0] [0]
+     5/8: $2\addr_err[0:0]
+     6/8: $2\sel[4:0] [3]
+     7/8: $1\addr_err[0:0]
+     8/8: $1\sel[4:0]
+Creating decoders for process `\apb_fifo.$rtl/apb_fifo.v:134$proc$8'.
+     1/1: $0\state[2:0]
+Creating decoders for process `\apb_fifo.$rtl/apb_fifo.v:121$proc$2'.
+     1/1: $1\state_nxt[2:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\apb_fifo.\sel' from process `\apb_fifo.$rtl/apb_fifo.v:154$proc$10'.
+No latch inferred for signal `\apb_fifo.\addr_err' from process `\apb_fifo.$rtl/apb_fifo.v:154$proc$10'.
+No latch inferred for signal `\apb_fifo.\state_nxt' from process `\apb_fifo.$rtl/apb_fifo.v:121$proc$2'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\apb_fifo.\wr_ptr' using process `\apb_fifo.$rtl/apb_fifo.v:331$proc$69'.
+  created $adff cell `$procdff$194' with positive edge clock and positive level reset.
+Creating register for signal `\apb_fifo.\rd_ptr' using process `\apb_fifo.$rtl/apb_fifo.v:331$proc$69'.
+  created $adff cell `$procdff$199' with positive edge clock and positive level reset.
+Creating register for signal `\apb_fifo.\count' using process `\apb_fifo.$rtl/apb_fifo.v:331$proc$69'.
+  created $adff cell `$procdff$204' with positive edge clock and positive level reset.
+Creating register for signal `\apb_fifo.$memwr$\mem$rtl/apb_fifo.v:308$1_ADDR' using process `\apb_fifo.$rtl/apb_fifo.v:307$proc$60'.
+  created $dff cell `$procdff$205' with positive edge clock.
+Creating register for signal `\apb_fifo.$memwr$\mem$rtl/apb_fifo.v:308$1_DATA' using process `\apb_fifo.$rtl/apb_fifo.v:307$proc$60'.
+  created $dff cell `$procdff$206' with positive edge clock.
+Creating register for signal `\apb_fifo.$memwr$\mem$rtl/apb_fifo.v:308$1_EN' using process `\apb_fifo.$rtl/apb_fifo.v:307$proc$60'.
+  created $dff cell `$procdff$207' with positive edge clock.
+Creating register for signal `\apb_fifo.\sel_q' using process `\apb_fifo.$rtl/apb_fifo.v:271$proc$48'.
+  created $adff cell `$procdff$212' with positive edge clock and positive level reset.
+Creating register for signal `\apb_fifo.\err_q' using process `\apb_fifo.$rtl/apb_fifo.v:271$proc$48'.
+  created $adff cell `$procdff$217' with positive edge clock and positive level reset.
+Creating register for signal `\apb_fifo.\rdata_q' using process `\apb_fifo.$rtl/apb_fifo.v:271$proc$48'.
+  created $adff cell `$procdff$222' with positive edge clock and positive level reset.
+Creating register for signal `\apb_fifo.\scratch_q' using process `\apb_fifo.$rtl/apb_fifo.v:245$proc$37'.
+  created $adff cell `$procdff$227' with positive edge clock and positive level reset.
+Creating register for signal `\apb_fifo.\enable_q' using process `\apb_fifo.$rtl/apb_fifo.v:218$proc$27'.
+  created $adff cell `$procdff$232' with positive edge clock and positive level reset.
+Creating register for signal `\apb_fifo.\thr_q' using process `\apb_fifo.$rtl/apb_fifo.v:218$proc$27'.
+  created $adff cell `$procdff$237' with positive edge clock and positive level reset.
+Creating register for signal `\apb_fifo.\ovf_q' using process `\apb_fifo.$rtl/apb_fifo.v:218$proc$27'.
+  created $adff cell `$procdff$242' with positive edge clock and positive level reset.
+Creating register for signal `\apb_fifo.\udf_q' using process `\apb_fifo.$rtl/apb_fifo.v:218$proc$27'.
+  created $adff cell `$procdff$247' with positive edge clock and positive level reset.
+Creating register for signal `\apb_fifo.\irq_en_q' using process `\apb_fifo.$rtl/apb_fifo.v:218$proc$27'.
+  created $adff cell `$procdff$252' with positive edge clock and positive level reset.
+Creating register for signal `\apb_fifo.\state' using process `\apb_fifo.$rtl/apb_fifo.v:134$proc$8'.
+  created $adff cell `$procdff$257' with positive edge clock and positive level reset.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `\apb_fifo.$rtl/apb_fifo.v:331$proc$69'.
+Removing empty process `apb_fifo.$rtl/apb_fifo.v:331$proc$69'.
+Found and cleaned up 1 empty switch in `\apb_fifo.$rtl/apb_fifo.v:307$proc$60'.
+Removing empty process `apb_fifo.$rtl/apb_fifo.v:307$proc$60'.
+Found and cleaned up 1 empty switch in `\apb_fifo.$rtl/apb_fifo.v:271$proc$48'.
+Removing empty process `apb_fifo.$rtl/apb_fifo.v:271$proc$48'.
+Found and cleaned up 1 empty switch in `\apb_fifo.$rtl/apb_fifo.v:245$proc$37'.
+Removing empty process `apb_fifo.$rtl/apb_fifo.v:245$proc$37'.
+Found and cleaned up 2 empty switches in `\apb_fifo.$rtl/apb_fifo.v:218$proc$27'.
+Removing empty process `apb_fifo.$rtl/apb_fifo.v:218$proc$27'.
+Found and cleaned up 2 empty switches in `\apb_fifo.$rtl/apb_fifo.v:154$proc$10'.
+Removing empty process `apb_fifo.$rtl/apb_fifo.v:154$proc$10'.
+Removing empty process `apb_fifo.$rtl/apb_fifo.v:134$proc$8'.
+Found and cleaned up 1 empty switch in `\apb_fifo.$rtl/apb_fifo.v:121$proc$2'.
+Removing empty process `apb_fifo.$rtl/apb_fifo.v:121$proc$2'.
+Cleaned up 11 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_fifo.
+<suppressed ~37 debug messages>
+
+2.3. Executing CHECK pass (checking for obvious problems).
+Checking module apb_fifo...
+Found and reported 0 problems.
+
+2.4. Executing FLATTEN pass (flatten design).
+
+2.5. Executing FUTURE pass.
+
+2.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_fifo.
+
+2.7. Executing CHECK pass (checking for obvious problems).
+Checking module apb_fifo...
+Found and reported 0 problems.
+
+2.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_fifo..
+Removed 21 unused cells and 110 unused wires.
+<suppressed ~22 debug messages>
+
+2.9. Executing OPT pass (performing simple optimizations).
+
+2.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_fifo.
+
+2.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_fifo'.
+Computing hashes of 136 cells of `\apb_fifo'.
+Finding duplicate cells in `\apb_fifo'.
+Computing hashes of 116 cells of `\apb_fifo'.
+Finding duplicate cells in `\apb_fifo'.
+<suppressed ~60 debug messages>
+Removed a total of 20 cells.
+
+2.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \apb_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$173.
+    dead port 2/2 on $mux $procmux$171.
+    dead port 1/2 on $mux $procmux$164.
+    dead port 2/2 on $mux $procmux$162.
+    dead port 1/2 on $mux $procmux$152.
+    dead port 2/2 on $mux $procmux$150.
+    dead port 1/2 on $mux $procmux$140.
+    dead port 2/2 on $mux $procmux$138.
+    dead port 1/2 on $mux $procmux$130.
+    dead port 2/2 on $mux $procmux$128.
+    dead port 1/2 on $mux $procmux$119.
+    dead port 2/2 on $mux $procmux$117.
+Removed 12 multiplexer ports.
+<suppressed ~58 debug messages>
+
+2.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \apb_fifo.
+    New ctrl vector for $pmux cell $procmux$156: $auto$opt_reduce.cc:137:opt_pmux$260
+    Consolidated identical input bits for $mux cell $procmux$91:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\mem$rtl/apb_fifo.v:308$1_EN[7:0]$63
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem$rtl/apb_fifo.v:308$1_EN[7:0]$63 [0]
+      New connections: $0$memwr$\mem$rtl/apb_fifo.v:308$1_EN[7:0]$63 [7:1] = { $0$memwr$\mem$rtl/apb_fifo.v:308$1_EN[7:0]$63 [0] $0$memwr$\mem$rtl/apb_fifo.v:308$1_EN[7:0]$63 [0] $0$memwr$\mem$rtl/apb_fifo.v:308$1_EN[7:0]$63 [0] $0$memwr$\mem$rtl/apb_fifo.v:308$1_EN[7:0]$63 [0] $0$memwr$\mem$rtl/apb_fifo.v:308$1_EN[7:0]$63 [0] $0$memwr$\mem$rtl/apb_fifo.v:308$1_EN[7:0]$63 [0] $0$memwr$\mem$rtl/apb_fifo.v:308$1_EN[7:0]$63 [0] }
+  Optimizing cells in module \apb_fifo.
+Performed a total of 2 changes.
+
+2.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_fifo'.
+Computing hashes of 105 cells of `\apb_fifo'.
+Finding duplicate cells in `\apb_fifo'.
+Removed a total of 0 cells.
+
+2.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_fifo..
+Removed 0 unused cells and 32 unused wires.
+<suppressed ~1 debug messages>
+
+2.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_fifo.
+
+2.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \apb_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~46 debug messages>
+
+2.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \apb_fifo.
+Performed a total of 0 changes.
+
+2.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_fifo'.
+Computing hashes of 105 cells of `\apb_fifo'.
+Finding duplicate cells in `\apb_fifo'.
+Removed a total of 0 cells.
+
+2.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_fifo..
+
+2.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_fifo.
+
+2.9.14. Finished fast OPT passes. (There is nothing left to do.)
+
+2.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 3) from mux cell apb_fifo.$rtl/apb_fifo.v:123$ternary$5 ($mux).
+Removed top 1 bits (of 5) from port B of cell apb_fifo.$rtl/apb_fifo.v:208$ge$22 ($ge).
+Removed top 24 bits (of 32) from port B of cell apb_fifo.$rtl/apb_fifo.v:253$and$39 ($and).
+Removed top 27 bits (of 32) from port B of cell apb_fifo.$rtl/apb_fifo.v:254$and$40 ($and).
+Removed top 27 bits (of 32) from port B of cell apb_fifo.$rtl/apb_fifo.v:255$and$42 ($and).
+Removed top 27 bits (of 32) from port B of cell apb_fifo.$rtl/apb_fifo.v:256$and$44 ($and).
+Removed top 3 bits (of 4) from port B of cell apb_fifo.$rtl/apb_fifo.v:342$add$71 ($add).
+Removed top 3 bits (of 4) from port B of cell apb_fifo.$rtl/apb_fifo.v:343$add$72 ($add).
+Removed top 4 bits (of 5) from port B of cell apb_fifo.$rtl/apb_fifo.v:344$add$73 ($add).
+Removed top 4 bits (of 5) from port B of cell apb_fifo.$rtl/apb_fifo.v:344$sub$74 ($sub).
+Removed top 1 bits (of 3) from port B of cell apb_fifo.$procmux$159_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell apb_fifo.$procmux$160_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell apb_fifo.$procmux$170_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell apb_fifo.$procmux$188_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell apb_fifo.$procmux$189_CMP0 ($eq).
+Removed top 1 bits (of 3) from wire apb_fifo.$rtl/apb_fifo.v:123$ternary$5_Y.
+
+2.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_fifo..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.13. Executing OPT pass (performing simple optimizations).
+
+2.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_fifo.
+
+2.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_fifo'.
+Computing hashes of 104 cells of `\apb_fifo'.
+Finding duplicate cells in `\apb_fifo'.
+Removed a total of 0 cells.
+
+2.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_fifo..
+
+2.13.4. Finished fast OPT passes.
+
+2.14. Executing SORT pass.
+
+2.15. Printing statistics.
+
+=== apb_fifo ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      128 wires
+      847 wire bits
+       63 public wires
+      360 public wire bits
+       17 ports
+      100 port bits
+      104 cells
+        3   $add
+       13   $adff
+       28   $and
+        6   $eq
+        1   $ge
+        2   $logic_and
+        4   $logic_not
+        1   $mem_v2
+       29   $mux
+        6   $not
+        6   $or
+        1   $pmux
+        3   $reduce_or
+        1   $sub
+
+2.16. Executing CHECK pass (checking for obvious problems).
+Checking module apb_fifo...
+Found and reported 0 problems.
+
+3. Executing MEMORY pass.
+
+3.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+3.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+3.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing apb_fifo.mem write port 0.
+
+3.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+3.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\mem'[0] in module `\apb_fifo':
+    no output FF found.
+Checking read port address `\mem'[0] in module `\apb_fifo':
+    address FF has async set and/or reset, not supported.
+
+3.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_fifo..
+
+3.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+3.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+3.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_fifo..
+
+3.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \mem in module \apb_fifo:
+  created 16 $dff cells and 0 static cells of width 8.
+  read interface: 0 $dff and 15 $mux cells.
+  write interface: 16 write mux blocks.
+
+5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_fifo..
+Removed 0 unused cells and 32 unused wires.
+<suppressed ~1 debug messages>
+
+6. Executing ASYNC2SYNC pass.
+Replacing apb_fifo.$procdff$194 ($adff): ARST=\presetn, D=$0\wr_ptr[3:0], Q=\wr_ptr
+Replacing apb_fifo.$procdff$199 ($adff): ARST=\presetn, D=$0\rd_ptr[3:0], Q=\rd_ptr
+Replacing apb_fifo.$procdff$204 ($adff): ARST=\presetn, D=$0\count[4:0], Q=\count
+Replacing apb_fifo.$procdff$212 ($adff): ARST=\presetn, D=$0\sel_q[4:0], Q=\sel_q
+Replacing apb_fifo.$procdff$217 ($adff): ARST=\presetn, D=$0\err_q[0:0], Q=\err_q
+Replacing apb_fifo.$procdff$222 ($adff): ARST=\presetn, D=$0\rdata_q[31:0], Q=\rdata_q
+Replacing apb_fifo.$procdff$227 ($adff): ARST=\presetn, D=$0\scratch_q[31:0], Q=\scratch_q
+Replacing apb_fifo.$procdff$232 ($adff): ARST=\presetn, D=$0\enable_q[0:0], Q=\enable_q
+Replacing apb_fifo.$procdff$237 ($adff): ARST=\presetn, D=$0\thr_q[3:0], Q=\thr_q
+Replacing apb_fifo.$procdff$242 ($adff): ARST=\presetn, D=$0\ovf_q[0:0], Q=\ovf_q
+Replacing apb_fifo.$procdff$247 ($adff): ARST=\presetn, D=$0\udf_q[0:0], Q=\udf_q
+Replacing apb_fifo.$procdff$252 ($adff): ARST=\presetn, D=$0\irq_en_q[4:0], Q=\irq_en_q
+Replacing apb_fifo.$procdff$257 ($adff): ARST=\presetn, D=\state_nxt, Q=\state
+Renaming module \apb_fifo to \gold.
+
+7. Executing Liberty frontend: lib/sky130/sky130_fd_sc_hd__tt_025C_1v80.lib
+Ignoring cell sky130_fd_sc_hd__dlclkp_1 with missing function on output GCLK.
+Ignoring cell sky130_fd_sc_hd__dlclkp_2 with missing function on output GCLK.
+Ignoring cell sky130_fd_sc_hd__dlclkp_4 with missing function on output GCLK.
+Ignoring cell sky130_fd_sc_hd__sdlclkp_1 with missing function on output GCLK.
+Ignoring cell sky130_fd_sc_hd__sdlclkp_2 with missing function on output GCLK.
+Ignoring cell sky130_fd_sc_hd__sdlclkp_4 with missing function on output GCLK.
+Imported 422 cell types from liberty file.
+<suppressed ~12 debug messages>
+
+8. Executing Verilog-2005 frontend: syn/sky130/apb_fifo_netlist.v
+Parsing Verilog input from `syn/sky130/apb_fifo_netlist.v' to AST representation.
+Generating RTLIL representation for module `\apb_fifo'.
+Successfully finished Verilog frontend.
+
+9. Executing HIERARCHY pass (managing design hierarchy).
+
+9.1. Analyzing design hierarchy..
+Top module:  \apb_fifo
+Used module:     \sky130_fd_sc_hd__dfrtp_1
+Used module:     \sky130_fd_sc_hd__dfstp_1
+Used module:     \sky130_fd_sc_hd__dfxtp_1
+Used module:     \sky130_fd_sc_hd__nor2_1
+Used module:     \sky130_fd_sc_hd__mux2_1
+Used module:     \sky130_fd_sc_hd__nand2b_1
+Used module:     \sky130_fd_sc_hd__o21ai_0
+Used module:     \sky130_fd_sc_hd__nand2_1
+Used module:     \sky130_fd_sc_hd__nand3_1
+Used module:     \sky130_fd_sc_hd__nor3_1
+Used module:     \sky130_fd_sc_hd__nand3b_1
+Used module:     \sky130_fd_sc_hd__inv_1
+Used module:     \sky130_fd_sc_hd__xnor2_1
+Used module:     \sky130_fd_sc_hd__and3_1
+Used module:     \sky130_fd_sc_hd__a21oi_1
+Used module:     \sky130_fd_sc_hd__a221oi_1
+Used module:     \sky130_fd_sc_hd__mux2i_1
+Used module:     \sky130_fd_sc_hd__mux4_2
+Used module:     \sky130_fd_sc_hd__a22o_1
+Used module:     \sky130_fd_sc_hd__a22oi_1
+Used module:     \sky130_fd_sc_hd__nor2b_1
+Used module:     \sky130_fd_sc_hd__or2_0
+Used module:     \sky130_fd_sc_hd__a32o_1
+Used module:     \sky130_fd_sc_hd__o21a_1
+Used module:     \sky130_fd_sc_hd__and2_0
+Used module:     \sky130_fd_sc_hd__a311oi_1
+Used module:     \sky130_fd_sc_hd__o2111ai_1
+Used module:     \sky130_fd_sc_hd__or3_1
+Used module:     \sky130_fd_sc_hd__o31ai_1
+Used module:     \sky130_fd_sc_hd__nor4b_1
+Used module:     \sky130_fd_sc_hd__a211oi_1
+Used module:     \sky130_fd_sc_hd__o22ai_1
+Used module:     \sky130_fd_sc_hd__o41ai_1
+Used module:     \sky130_fd_sc_hd__o221ai_1
+Used module:     \sky130_fd_sc_hd__nor4_1
+Used module:     \sky130_fd_sc_hd__or3b_1
+Used module:     \sky130_fd_sc_hd__a222oi_1
+Used module:     \sky130_fd_sc_hd__a31oi_1
+Used module:     \sky130_fd_sc_hd__a221o_1
+Used module:     \sky130_fd_sc_hd__a21o_1
+Used module:     \sky130_fd_sc_hd__xor2_1
+Used module:     \sky130_fd_sc_hd__maj3_1
+Used module:     \sky130_fd_sc_hd__and3b_1
+Used module:     \sky130_fd_sc_hd__nor3b_1
+
+9.2. Analyzing design hierarchy..
+Top module:  \apb_fifo
+Used module:     \sky130_fd_sc_hd__dfrtp_1
+Used module:     \sky130_fd_sc_hd__dfstp_1
+Used module:     \sky130_fd_sc_hd__dfxtp_1
+Used module:     \sky130_fd_sc_hd__nor2_1
+Used module:     \sky130_fd_sc_hd__mux2_1
+Used module:     \sky130_fd_sc_hd__nand2b_1
+Used module:     \sky130_fd_sc_hd__o21ai_0
+Used module:     \sky130_fd_sc_hd__nand2_1
+Used module:     \sky130_fd_sc_hd__nand3_1
+Used module:     \sky130_fd_sc_hd__nor3_1
+Used module:     \sky130_fd_sc_hd__nand3b_1
+Used module:     \sky130_fd_sc_hd__inv_1
+Used module:     \sky130_fd_sc_hd__xnor2_1
+Used module:     \sky130_fd_sc_hd__and3_1
+Used module:     \sky130_fd_sc_hd__a21oi_1
+Used module:     \sky130_fd_sc_hd__a221oi_1
+Used module:     \sky130_fd_sc_hd__mux2i_1
+Used module:     \sky130_fd_sc_hd__mux4_2
+Used module:     \sky130_fd_sc_hd__a22o_1
+Used module:     \sky130_fd_sc_hd__a22oi_1
+Used module:     \sky130_fd_sc_hd__nor2b_1
+Used module:     \sky130_fd_sc_hd__or2_0
+Used module:     \sky130_fd_sc_hd__a32o_1
+Used module:     \sky130_fd_sc_hd__o21a_1
+Used module:     \sky130_fd_sc_hd__and2_0
+Used module:     \sky130_fd_sc_hd__a311oi_1
+Used module:     \sky130_fd_sc_hd__o2111ai_1
+Used module:     \sky130_fd_sc_hd__or3_1
+Used module:     \sky130_fd_sc_hd__o31ai_1
+Used module:     \sky130_fd_sc_hd__nor4b_1
+Used module:     \sky130_fd_sc_hd__a211oi_1
+Used module:     \sky130_fd_sc_hd__o22ai_1
+Used module:     \sky130_fd_sc_hd__o41ai_1
+Used module:     \sky130_fd_sc_hd__o221ai_1
+Used module:     \sky130_fd_sc_hd__nor4_1
+Used module:     \sky130_fd_sc_hd__or3b_1
+Used module:     \sky130_fd_sc_hd__a222oi_1
+Used module:     \sky130_fd_sc_hd__a31oi_1
+Used module:     \sky130_fd_sc_hd__a221o_1
+Used module:     \sky130_fd_sc_hd__a21o_1
+Used module:     \sky130_fd_sc_hd__xor2_1
+Used module:     \sky130_fd_sc_hd__maj3_1
+Used module:     \sky130_fd_sc_hd__and3b_1
+Used module:     \sky130_fd_sc_hd__nor3b_1
+Removing unused module `\sky130_fd_sc_hd__xor3_4'.
+Removing unused module `\sky130_fd_sc_hd__xor3_2'.
+Removing unused module `\sky130_fd_sc_hd__xor3_1'.
+Removing unused module `\sky130_fd_sc_hd__xor2_4'.
+Removing unused module `\sky130_fd_sc_hd__xor2_2'.
+Removing unused module `\sky130_fd_sc_hd__xnor3_4'.
+Removing unused module `\sky130_fd_sc_hd__xnor3_2'.
+Removing unused module `\sky130_fd_sc_hd__xnor3_1'.
+Removing unused module `\sky130_fd_sc_hd__xnor2_4'.
+Removing unused module `\sky130_fd_sc_hd__xnor2_2'.
+Removing unused module `\sky130_fd_sc_hd__sedfxtp_4'.
+Removing unused module `\sky130_fd_sc_hd__sedfxtp_2'.
+Removing unused module `\sky130_fd_sc_hd__sedfxtp_1'.
+Removing unused module `\sky130_fd_sc_hd__sedfxbp_2'.
+Removing unused module `\sky130_fd_sc_hd__sedfxbp_1'.
+Removing unused module `\sky130_fd_sc_hd__sdfxtp_4'.
+Removing unused module `\sky130_fd_sc_hd__sdfxtp_2'.
+Removing unused module `\sky130_fd_sc_hd__sdfxtp_1'.
+Removing unused module `\sky130_fd_sc_hd__sdfxbp_2'.
+Removing unused module `\sky130_fd_sc_hd__sdfxbp_1'.
+Removing unused module `\sky130_fd_sc_hd__sdfstp_4'.
+Removing unused module `\sky130_fd_sc_hd__sdfstp_2'.
+Removing unused module `\sky130_fd_sc_hd__sdfstp_1'.
+Removing unused module `\sky130_fd_sc_hd__sdfsbp_2'.
+Removing unused module `\sky130_fd_sc_hd__sdfsbp_1'.
+Removing unused module `\sky130_fd_sc_hd__sdfrtp_4'.
+Removing unused module `\sky130_fd_sc_hd__sdfrtp_2'.
+Removing unused module `\sky130_fd_sc_hd__sdfrtp_1'.
+Removing unused module `\sky130_fd_sc_hd__sdfrtn_1'.
+Removing unused module `\sky130_fd_sc_hd__sdfrbp_2'.
+Removing unused module `\sky130_fd_sc_hd__sdfrbp_1'.
+Removing unused module `\sky130_fd_sc_hd__sdfbbp_1'.
+Removing unused module `\sky130_fd_sc_hd__sdfbbn_2'.
+Removing unused module `\sky130_fd_sc_hd__sdfbbn_1'.
+Removing unused module `\sky130_fd_sc_hd__probec_p_8'.
+Removing unused module `\sky130_fd_sc_hd__probe_p_8'.
+Removing unused module `\sky130_fd_sc_hd__or4bb_4'.
+Removing unused module `\sky130_fd_sc_hd__or4bb_2'.
+Removing unused module `\sky130_fd_sc_hd__or4bb_1'.
+Removing unused module `\sky130_fd_sc_hd__or4b_4'.
+Removing unused module `\sky130_fd_sc_hd__or4b_2'.
+Removing unused module `\sky130_fd_sc_hd__or4b_1'.
+Removing unused module `\sky130_fd_sc_hd__or4_4'.
+Removing unused module `\sky130_fd_sc_hd__or4_2'.
+Removing unused module `\sky130_fd_sc_hd__or4_1'.
+Removing unused module `\sky130_fd_sc_hd__or3b_4'.
+Removing unused module `\sky130_fd_sc_hd__or3b_2'.
+Removing unused module `\sky130_fd_sc_hd__or3_4'.
+Removing unused module `\sky130_fd_sc_hd__or3_2'.
+Removing unused module `\sky130_fd_sc_hd__or2b_4'.
+Removing unused module `\sky130_fd_sc_hd__or2b_2'.
+Removing unused module `\sky130_fd_sc_hd__or2b_1'.
+Removing unused module `\sky130_fd_sc_hd__or2_4'.
+Removing unused module `\sky130_fd_sc_hd__or2_2'.
+Removing unused module `\sky130_fd_sc_hd__or2_1'.
+Removing unused module `\sky130_fd_sc_hd__o41ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o41ai_2'.
+Removing unused module `\sky130_fd_sc_hd__o41a_4'.
+Removing unused module `\sky130_fd_sc_hd__o41a_2'.
+Removing unused module `\sky130_fd_sc_hd__o41a_1'.
+Removing unused module `\sky130_fd_sc_hd__o32ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o32ai_2'.
+Removing unused module `\sky130_fd_sc_hd__o32ai_1'.
+Removing unused module `\sky130_fd_sc_hd__o32a_4'.
+Removing unused module `\sky130_fd_sc_hd__o32a_2'.
+Removing unused module `\sky130_fd_sc_hd__o32a_1'.
+Removing unused module `\sky130_fd_sc_hd__o31ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o31ai_2'.
+Removing unused module `\sky130_fd_sc_hd__o31a_4'.
+Removing unused module `\sky130_fd_sc_hd__o31a_2'.
+Removing unused module `\sky130_fd_sc_hd__o31a_1'.
+Removing unused module `\sky130_fd_sc_hd__o311ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o311ai_2'.
+Removing unused module `\sky130_fd_sc_hd__o311ai_1'.
+Removing unused module `\sky130_fd_sc_hd__o311ai_0'.
+Removing unused module `\sky130_fd_sc_hd__o311a_4'.
+Removing unused module `\sky130_fd_sc_hd__o311a_2'.
+Removing unused module `\sky130_fd_sc_hd__o311a_1'.
+Removing unused module `\sky130_fd_sc_hd__o2bb2ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o2bb2ai_2'.
+Removing unused module `\sky130_fd_sc_hd__o2bb2ai_1'.
+Removing unused module `\sky130_fd_sc_hd__o2bb2a_4'.
+Removing unused module `\sky130_fd_sc_hd__o2bb2a_2'.
+Removing unused module `\sky130_fd_sc_hd__o2bb2a_1'.
+Removing unused module `\sky130_fd_sc_hd__o22ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o22ai_2'.
+Removing unused module `\sky130_fd_sc_hd__o22a_4'.
+Removing unused module `\sky130_fd_sc_hd__o22a_2'.
+Removing unused module `\sky130_fd_sc_hd__o22a_1'.
+Removing unused module `\sky130_fd_sc_hd__o221ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o221ai_2'.
+Removing unused module `\sky130_fd_sc_hd__o221a_4'.
+Removing unused module `\sky130_fd_sc_hd__o221a_2'.
+Removing unused module `\sky130_fd_sc_hd__o221a_1'.
+Removing unused module `\sky130_fd_sc_hd__o21bai_4'.
+Removing unused module `\sky130_fd_sc_hd__o21bai_2'.
+Removing unused module `\sky130_fd_sc_hd__o21bai_1'.
+Removing unused module `\sky130_fd_sc_hd__o21ba_4'.
+Removing unused module `\sky130_fd_sc_hd__o21ba_2'.
+Removing unused module `\sky130_fd_sc_hd__o21ba_1'.
+Removing unused module `\sky130_fd_sc_hd__o21ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o21ai_2'.
+Removing unused module `\sky130_fd_sc_hd__o21ai_1'.
+Removing unused module `\sky130_fd_sc_hd__o21a_4'.
+Removing unused module `\sky130_fd_sc_hd__o21a_2'.
+Removing unused module `\sky130_fd_sc_hd__o211ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o211ai_2'.
+Removing unused module `\sky130_fd_sc_hd__o211ai_1'.
+Removing unused module `\sky130_fd_sc_hd__o211a_4'.
+Removing unused module `\sky130_fd_sc_hd__o211a_2'.
+Removing unused module `\sky130_fd_sc_hd__o211a_1'.
+Removing unused module `\sky130_fd_sc_hd__o2111ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o2111ai_2'.
+Removing unused module `\sky130_fd_sc_hd__o2111a_4'.
+Removing unused module `\sky130_fd_sc_hd__o2111a_2'.
+Removing unused module `\sky130_fd_sc_hd__o2111a_1'.
+Removing unused module `\sky130_fd_sc_hd__nor4bb_4'.
+Removing unused module `\sky130_fd_sc_hd__nor4bb_2'.
+Removing unused module `\sky130_fd_sc_hd__nor4bb_1'.
+Removing unused module `\sky130_fd_sc_hd__nor4b_4'.
+Removing unused module `\sky130_fd_sc_hd__nor4b_2'.
+Removing unused module `\sky130_fd_sc_hd__nor4_4'.
+Removing unused module `\sky130_fd_sc_hd__nor4_2'.
+Removing unused module `\sky130_fd_sc_hd__nor3b_4'.
+Removing unused module `\sky130_fd_sc_hd__nor3b_2'.
+Removing unused module `\sky130_fd_sc_hd__nor3_4'.
+Removing unused module `\sky130_fd_sc_hd__nor3_2'.
+Removing unused module `\sky130_fd_sc_hd__nor2b_4'.
+Removing unused module `\sky130_fd_sc_hd__nor2b_2'.
+Removing unused module `\sky130_fd_sc_hd__nor2_8'.
+Removing unused module `\sky130_fd_sc_hd__nor2_4'.
+Removing unused module `\sky130_fd_sc_hd__nor2_2'.
+Removing unused module `\sky130_fd_sc_hd__nand4bb_4'.
+Removing unused module `\sky130_fd_sc_hd__nand4bb_2'.
+Removing unused module `\sky130_fd_sc_hd__nand4bb_1'.
+Removing unused module `\sky130_fd_sc_hd__nand4b_4'.
+Removing unused module `\sky130_fd_sc_hd__nand4b_2'.
+Removing unused module `\sky130_fd_sc_hd__nand4b_1'.
+Removing unused module `\sky130_fd_sc_hd__nand4_4'.
+Removing unused module `\sky130_fd_sc_hd__nand4_2'.
+Removing unused module `\sky130_fd_sc_hd__nand4_1'.
+Removing unused module `\sky130_fd_sc_hd__nand3b_4'.
+Removing unused module `\sky130_fd_sc_hd__nand3b_2'.
+Removing unused module `\sky130_fd_sc_hd__nand3_4'.
+Removing unused module `\sky130_fd_sc_hd__nand3_2'.
+Removing unused module `\sky130_fd_sc_hd__nand2b_4'.
+Removing unused module `\sky130_fd_sc_hd__nand2b_2'.
+Removing unused module `\sky130_fd_sc_hd__nand2_8'.
+Removing unused module `\sky130_fd_sc_hd__nand2_4'.
+Removing unused module `\sky130_fd_sc_hd__nand2_2'.
+Removing unused module `\sky130_fd_sc_hd__mux4_4'.
+Removing unused module `\sky130_fd_sc_hd__mux4_1'.
+Removing unused module `\sky130_fd_sc_hd__mux2i_4'.
+Removing unused module `\sky130_fd_sc_hd__mux2i_2'.
+Removing unused module `\sky130_fd_sc_hd__mux2_8'.
+Removing unused module `\sky130_fd_sc_hd__mux2_4'.
+Removing unused module `\sky130_fd_sc_hd__mux2_2'.
+Removing unused module `\sky130_fd_sc_hd__maj3_4'.
+Removing unused module `\sky130_fd_sc_hd__maj3_2'.
+Removing unused module `\sky130_fd_sc_hd__macro_sparecell'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_4'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_2'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_4'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_4'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_2'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_isobufsrckapwr_16'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_isobufsrc_8'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_isobufsrc_4'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_isobufsrc_2'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_isobufsrc_16'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_isobufsrc_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_inputisolatch_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_inputiso1p_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_inputiso1n_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_inputiso0p_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_inputiso0n_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_decapkapwr_8'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_decapkapwr_6'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_decapkapwr_4'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_decapkapwr_3'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_decapkapwr_12'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkinvkapwr_8'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkinvkapwr_4'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkinvkapwr_2'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkinvkapwr_16'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkinvkapwr_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkbufkapwr_8'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkbufkapwr_4'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkbufkapwr_2'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkbufkapwr_16'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkbufkapwr_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_bleeder_1'.
+Removing unused module `\sky130_fd_sc_hd__inv_8'.
+Removing unused module `\sky130_fd_sc_hd__inv_6'.
+Removing unused module `\sky130_fd_sc_hd__inv_4'.
+Removing unused module `\sky130_fd_sc_hd__inv_2'.
+Removing unused module `\sky130_fd_sc_hd__inv_16'.
+Removing unused module `\sky130_fd_sc_hd__inv_12'.
+Removing unused module `\sky130_fd_sc_hd__ha_4'.
+Removing unused module `\sky130_fd_sc_hd__ha_2'.
+Removing unused module `\sky130_fd_sc_hd__ha_1'.
+Removing unused module `\sky130_fd_sc_hd__fahcon_1'.
+Removing unused module `\sky130_fd_sc_hd__fahcin_1'.
+Removing unused module `\sky130_fd_sc_hd__fah_1'.
+Removing unused module `\sky130_fd_sc_hd__fa_4'.
+Removing unused module `\sky130_fd_sc_hd__fa_2'.
+Removing unused module `\sky130_fd_sc_hd__fa_1'.
+Removing unused module `\sky130_fd_sc_hd__einvp_8'.
+Removing unused module `\sky130_fd_sc_hd__einvp_4'.
+Removing unused module `\sky130_fd_sc_hd__einvp_2'.
+Removing unused module `\sky130_fd_sc_hd__einvp_1'.
+Removing unused module `\sky130_fd_sc_hd__einvn_8'.
+Removing unused module `\sky130_fd_sc_hd__einvn_4'.
+Removing unused module `\sky130_fd_sc_hd__einvn_2'.
+Removing unused module `\sky130_fd_sc_hd__einvn_1'.
+Removing unused module `\sky130_fd_sc_hd__einvn_0'.
+Removing unused module `\sky130_fd_sc_hd__edfxtp_1'.
+Removing unused module `\sky130_fd_sc_hd__edfxbp_1'.
+Removing unused module `\sky130_fd_sc_hd__ebufn_8'.
+Removing unused module `\sky130_fd_sc_hd__ebufn_4'.
+Removing unused module `\sky130_fd_sc_hd__ebufn_2'.
+Removing unused module `\sky130_fd_sc_hd__ebufn_1'.
+Removing unused module `\sky130_fd_sc_hd__dlymetal6s6s_1'.
+Removing unused module `\sky130_fd_sc_hd__dlymetal6s4s_1'.
+Removing unused module `\sky130_fd_sc_hd__dlymetal6s2s_1'.
+Removing unused module `\sky130_fd_sc_hd__dlygate4sd3_1'.
+Removing unused module `\sky130_fd_sc_hd__dlygate4sd2_1'.
+Removing unused module `\sky130_fd_sc_hd__dlygate4sd1_1'.
+Removing unused module `\sky130_fd_sc_hd__dlxtp_1'.
+Removing unused module `\sky130_fd_sc_hd__dlxtn_4'.
+Removing unused module `\sky130_fd_sc_hd__dlxtn_2'.
+Removing unused module `\sky130_fd_sc_hd__dlxtn_1'.
+Removing unused module `\sky130_fd_sc_hd__dlxbp_1'.
+Removing unused module `\sky130_fd_sc_hd__dlxbn_2'.
+Removing unused module `\sky130_fd_sc_hd__dlxbn_1'.
+Removing unused module `\sky130_fd_sc_hd__dlrtp_4'.
+Removing unused module `\sky130_fd_sc_hd__dlrtp_2'.
+Removing unused module `\sky130_fd_sc_hd__dlrtp_1'.
+Removing unused module `\sky130_fd_sc_hd__dlrtn_4'.
+Removing unused module `\sky130_fd_sc_hd__dlrtn_2'.
+Removing unused module `\sky130_fd_sc_hd__dlrtn_1'.
+Removing unused module `\sky130_fd_sc_hd__dlrbp_2'.
+Removing unused module `\sky130_fd_sc_hd__dlrbp_1'.
+Removing unused module `\sky130_fd_sc_hd__dlrbn_2'.
+Removing unused module `\sky130_fd_sc_hd__dlrbn_1'.
+Removing unused module `\sky130_fd_sc_hd__diode_2'.
+Removing unused module `\sky130_fd_sc_hd__dfxtp_4'.
+Removing unused module `\sky130_fd_sc_hd__dfxtp_2'.
+Removing unused module `\sky130_fd_sc_hd__dfxbp_2'.
+Removing unused module `\sky130_fd_sc_hd__dfxbp_1'.
+Removing unused module `\sky130_fd_sc_hd__dfstp_4'.
+Removing unused module `\sky130_fd_sc_hd__dfstp_2'.
+Removing unused module `\sky130_fd_sc_hd__dfsbp_2'.
+Removing unused module `\sky130_fd_sc_hd__dfsbp_1'.
+Removing unused module `\sky130_fd_sc_hd__dfrtp_4'.
+Removing unused module `\sky130_fd_sc_hd__dfrtp_2'.
+Removing unused module `\sky130_fd_sc_hd__dfrtn_1'.
+Removing unused module `\sky130_fd_sc_hd__dfrbp_2'.
+Removing unused module `\sky130_fd_sc_hd__dfrbp_1'.
+Removing unused module `\sky130_fd_sc_hd__dfbbp_1'.
+Removing unused module `\sky130_fd_sc_hd__dfbbn_2'.
+Removing unused module `\sky130_fd_sc_hd__dfbbn_1'.
+Removing unused module `\sky130_fd_sc_hd__decap_8'.
+Removing unused module `\sky130_fd_sc_hd__decap_6'.
+Removing unused module `\sky130_fd_sc_hd__decap_4'.
+Removing unused module `\sky130_fd_sc_hd__decap_3'.
+Removing unused module `\sky130_fd_sc_hd__decap_12'.
+Removing unused module `\sky130_fd_sc_hd__conb_1'.
+Removing unused module `\sky130_fd_sc_hd__clkinvlp_4'.
+Removing unused module `\sky130_fd_sc_hd__clkinvlp_2'.
+Removing unused module `\sky130_fd_sc_hd__clkinv_8'.
+Removing unused module `\sky130_fd_sc_hd__clkinv_4'.
+Removing unused module `\sky130_fd_sc_hd__clkinv_2'.
+Removing unused module `\sky130_fd_sc_hd__clkinv_16'.
+Removing unused module `\sky130_fd_sc_hd__clkinv_1'.
+Removing unused module `\sky130_fd_sc_hd__clkdlybuf4s50_2'.
+Removing unused module `\sky130_fd_sc_hd__clkdlybuf4s50_1'.
+Removing unused module `\sky130_fd_sc_hd__clkdlybuf4s25_2'.
+Removing unused module `\sky130_fd_sc_hd__clkdlybuf4s25_1'.
+Removing unused module `\sky130_fd_sc_hd__clkdlybuf4s18_2'.
+Removing unused module `\sky130_fd_sc_hd__clkdlybuf4s18_1'.
+Removing unused module `\sky130_fd_sc_hd__clkdlybuf4s15_2'.
+Removing unused module `\sky130_fd_sc_hd__clkdlybuf4s15_1'.
+Removing unused module `\sky130_fd_sc_hd__clkbuf_8'.
+Removing unused module `\sky130_fd_sc_hd__clkbuf_4'.
+Removing unused module `\sky130_fd_sc_hd__clkbuf_2'.
+Removing unused module `\sky130_fd_sc_hd__clkbuf_16'.
+Removing unused module `\sky130_fd_sc_hd__clkbuf_1'.
+Removing unused module `\sky130_fd_sc_hd__bufinv_8'.
+Removing unused module `\sky130_fd_sc_hd__bufinv_16'.
+Removing unused module `\sky130_fd_sc_hd__bufbuf_8'.
+Removing unused module `\sky130_fd_sc_hd__bufbuf_16'.
+Removing unused module `\sky130_fd_sc_hd__buf_8'.
+Removing unused module `\sky130_fd_sc_hd__buf_6'.
+Removing unused module `\sky130_fd_sc_hd__buf_4'.
+Removing unused module `\sky130_fd_sc_hd__buf_2'.
+Removing unused module `\sky130_fd_sc_hd__buf_16'.
+Removing unused module `\sky130_fd_sc_hd__buf_12'.
+Removing unused module `\sky130_fd_sc_hd__buf_1'.
+Removing unused module `\sky130_fd_sc_hd__and4bb_4'.
+Removing unused module `\sky130_fd_sc_hd__and4bb_2'.
+Removing unused module `\sky130_fd_sc_hd__and4bb_1'.
+Removing unused module `\sky130_fd_sc_hd__and4b_4'.
+Removing unused module `\sky130_fd_sc_hd__and4b_2'.
+Removing unused module `\sky130_fd_sc_hd__and4b_1'.
+Removing unused module `\sky130_fd_sc_hd__and4_4'.
+Removing unused module `\sky130_fd_sc_hd__and4_2'.
+Removing unused module `\sky130_fd_sc_hd__and4_1'.
+Removing unused module `\sky130_fd_sc_hd__and3b_4'.
+Removing unused module `\sky130_fd_sc_hd__and3b_2'.
+Removing unused module `\sky130_fd_sc_hd__and3_4'.
+Removing unused module `\sky130_fd_sc_hd__and3_2'.
+Removing unused module `\sky130_fd_sc_hd__and2b_4'.
+Removing unused module `\sky130_fd_sc_hd__and2b_2'.
+Removing unused module `\sky130_fd_sc_hd__and2b_1'.
+Removing unused module `\sky130_fd_sc_hd__and2_4'.
+Removing unused module `\sky130_fd_sc_hd__and2_2'.
+Removing unused module `\sky130_fd_sc_hd__and2_1'.
+Removing unused module `\sky130_fd_sc_hd__a41oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a41oi_2'.
+Removing unused module `\sky130_fd_sc_hd__a41oi_1'.
+Removing unused module `\sky130_fd_sc_hd__a41o_4'.
+Removing unused module `\sky130_fd_sc_hd__a41o_2'.
+Removing unused module `\sky130_fd_sc_hd__a41o_1'.
+Removing unused module `\sky130_fd_sc_hd__a32oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a32oi_2'.
+Removing unused module `\sky130_fd_sc_hd__a32oi_1'.
+Removing unused module `\sky130_fd_sc_hd__a32o_4'.
+Removing unused module `\sky130_fd_sc_hd__a32o_2'.
+Removing unused module `\sky130_fd_sc_hd__a31oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a31oi_2'.
+Removing unused module `\sky130_fd_sc_hd__a31o_4'.
+Removing unused module `\sky130_fd_sc_hd__a31o_2'.
+Removing unused module `\sky130_fd_sc_hd__a31o_1'.
+Removing unused module `\sky130_fd_sc_hd__a311oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a311oi_2'.
+Removing unused module `\sky130_fd_sc_hd__a311o_4'.
+Removing unused module `\sky130_fd_sc_hd__a311o_2'.
+Removing unused module `\sky130_fd_sc_hd__a311o_1'.
+Removing unused module `\sky130_fd_sc_hd__a2bb2oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a2bb2oi_2'.
+Removing unused module `\sky130_fd_sc_hd__a2bb2oi_1'.
+Removing unused module `\sky130_fd_sc_hd__a2bb2o_4'.
+Removing unused module `\sky130_fd_sc_hd__a2bb2o_2'.
+Removing unused module `\sky130_fd_sc_hd__a2bb2o_1'.
+Removing unused module `\sky130_fd_sc_hd__a22oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a22oi_2'.
+Removing unused module `\sky130_fd_sc_hd__a22o_4'.
+Removing unused module `\sky130_fd_sc_hd__a22o_2'.
+Removing unused module `\sky130_fd_sc_hd__a221oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a221oi_2'.
+Removing unused module `\sky130_fd_sc_hd__a221o_4'.
+Removing unused module `\sky130_fd_sc_hd__a221o_2'.
+Removing unused module `\sky130_fd_sc_hd__a21oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a21oi_2'.
+Removing unused module `\sky130_fd_sc_hd__a21o_4'.
+Removing unused module `\sky130_fd_sc_hd__a21o_2'.
+Removing unused module `\sky130_fd_sc_hd__a21boi_4'.
+Removing unused module `\sky130_fd_sc_hd__a21boi_2'.
+Removing unused module `\sky130_fd_sc_hd__a21boi_1'.
+Removing unused module `\sky130_fd_sc_hd__a21boi_0'.
+Removing unused module `\sky130_fd_sc_hd__a21bo_4'.
+Removing unused module `\sky130_fd_sc_hd__a21bo_2'.
+Removing unused module `\sky130_fd_sc_hd__a21bo_1'.
+Removing unused module `\sky130_fd_sc_hd__a211oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a211oi_2'.
+Removing unused module `\sky130_fd_sc_hd__a211o_4'.
+Removing unused module `\sky130_fd_sc_hd__a211o_2'.
+Removing unused module `\sky130_fd_sc_hd__a211o_1'.
+Removing unused module `\sky130_fd_sc_hd__a2111oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a2111oi_2'.
+Removing unused module `\sky130_fd_sc_hd__a2111oi_1'.
+Removing unused module `\sky130_fd_sc_hd__a2111oi_0'.
+Removing unused module `\sky130_fd_sc_hd__a2111o_4'.
+Removing unused module `\sky130_fd_sc_hd__a2111o_2'.
+Removing unused module `\sky130_fd_sc_hd__a2111o_1'.
+Removed 378 unused modules.
+
+10. Executing FLATTEN pass (flatten design).
+Deleting now unused module sky130_fd_sc_hd__nand2b_1.
+Deleting now unused module sky130_fd_sc_hd__o21a_1.
+Deleting now unused module sky130_fd_sc_hd__and3b_1.
+Deleting now unused module sky130_fd_sc_hd__o41ai_1.
+Deleting now unused module sky130_fd_sc_hd__xnor2_1.
+Deleting now unused module sky130_fd_sc_hd__and3_1.
+Deleting now unused module sky130_fd_sc_hd__dfstp_1.
+Deleting now unused module sky130_fd_sc_hd__nand2_1.
+Deleting now unused module sky130_fd_sc_hd__a22oi_1.
+Deleting now unused module sky130_fd_sc_hd__inv_1.
+Deleting now unused module sky130_fd_sc_hd__nor2_1.
+Deleting now unused module sky130_fd_sc_hd__a22o_1.
+Deleting now unused module sky130_fd_sc_hd__a222oi_1.
+Deleting now unused module sky130_fd_sc_hd__mux4_2.
+Deleting now unused module sky130_fd_sc_hd__dfrtp_1.
+Deleting now unused module sky130_fd_sc_hd__a221oi_1.
+Deleting now unused module sky130_fd_sc_hd__and2_0.
+Deleting now unused module sky130_fd_sc_hd__or3_1.
+Deleting now unused module sky130_fd_sc_hd__a221o_1.
+Deleting now unused module sky130_fd_sc_hd__xor2_1.
+Deleting now unused module sky130_fd_sc_hd__nor4b_1.
+Deleting now unused module sky130_fd_sc_hd__a21oi_1.
+Deleting now unused module sky130_fd_sc_hd__mux2i_1.
+Deleting now unused module sky130_fd_sc_hd__or2_0.
+Deleting now unused module sky130_fd_sc_hd__a21o_1.
+Deleting now unused module sky130_fd_sc_hd__o221ai_1.
+Deleting now unused module sky130_fd_sc_hd__nor4_1.
+Deleting now unused module sky130_fd_sc_hd__mux2_1.
+Deleting now unused module sky130_fd_sc_hd__o31ai_1.
+Deleting now unused module sky130_fd_sc_hd__or3b_1.
+Deleting now unused module sky130_fd_sc_hd__maj3_1.
+Deleting now unused module sky130_fd_sc_hd__a32o_1.
+Deleting now unused module sky130_fd_sc_hd__nor3b_1.
+Deleting now unused module sky130_fd_sc_hd__o2111ai_1.
+Deleting now unused module sky130_fd_sc_hd__a211oi_1.
+Deleting now unused module sky130_fd_sc_hd__a31oi_1.
+Deleting now unused module sky130_fd_sc_hd__o21ai_0.
+Deleting now unused module sky130_fd_sc_hd__nand3b_1.
+Deleting now unused module sky130_fd_sc_hd__nor3_1.
+Deleting now unused module sky130_fd_sc_hd__nand3_1.
+Deleting now unused module sky130_fd_sc_hd__a311oi_1.
+Deleting now unused module sky130_fd_sc_hd__o22ai_1.
+Deleting now unused module sky130_fd_sc_hd__nor2b_1.
+Deleting now unused module sky130_fd_sc_hd__dfxtp_1.
+<suppressed ~713 debug messages>
+
+11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_fifo..
+Removed 450 unused cells and 1375 unused wires.
+<suppressed ~676 debug messages>
+
+12. Executing ASYNC2SYNC pass.
+Replacing apb_fifo.$flatten\_1080_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1080_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1080_.D, Q=\_1080_.IQ
+Replacing apb_fifo.$flatten\_1098_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1098_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1098_.D, Q=\_1098_.IQ
+Replacing apb_fifo.$flatten\_1099_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1099_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1099_.D, Q=\_1099_.IQ
+Replacing apb_fifo.$flatten\_1071_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1071_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1071_.D, Q=\_1071_.IQ
+Replacing apb_fifo.$flatten\_1100_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1100_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1100_.D, Q=\_1100_.IQ
+Replacing apb_fifo.$flatten\_1081_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1081_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1081_.D, Q=\_1081_.IQ
+Replacing apb_fifo.$flatten\_1101_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1101_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1101_.D, Q=\_1101_.IQ
+Replacing apb_fifo.$flatten\_1076_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1076_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1076_.D, Q=\_1076_.IQ
+Replacing apb_fifo.$flatten\_1102_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1102_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1102_.D, Q=\_1102_.IQ
+Replacing apb_fifo.$flatten\_1103_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1103_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1103_.D, Q=\_1103_.IQ
+Replacing apb_fifo.$flatten\_1082_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1082_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1082_.D, Q=\_1082_.IQ
+Replacing apb_fifo.$flatten\_1104_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1104_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1104_.D, Q=\_1104_.IQ
+Replacing apb_fifo.$flatten\_1105_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1105_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1105_.D, Q=\_1105_.IQ
+Replacing apb_fifo.$flatten\_1070_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1070_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1070_.D, Q=\_1070_.IQ
+Replacing apb_fifo.$flatten\_1106_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1106_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1106_.D, Q=\_1106_.IQ
+Replacing apb_fifo.$flatten\_1083_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1083_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1083_.D, Q=\_1083_.IQ
+Replacing apb_fifo.$flatten\_1107_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1107_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1107_.D, Q=\_1107_.IQ
+Replacing apb_fifo.$flatten\_1108_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1108_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1108_.D, Q=\_1108_.IQ
+Replacing apb_fifo.$flatten\_1073_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1073_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1073_.D, Q=\_1073_.IQ
+Replacing apb_fifo.$flatten\_1109_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1109_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1109_.D, Q=\_1109_.IQ
+Replacing apb_fifo.$flatten\_1084_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1084_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1084_.D, Q=\_1084_.IQ
+Replacing apb_fifo.$flatten\_1110_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1110_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1110_.D, Q=\_1110_.IQ
+Replacing apb_fifo.$flatten\_1111_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1111_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1111_.D, Q=\_1111_.IQ
+Replacing apb_fifo.$flatten\_1069_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1069_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1069_.D, Q=\_1069_.IQ
+Replacing apb_fifo.$flatten\_1112_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1112_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1112_.D, Q=\_1112_.IQ
+Replacing apb_fifo.$flatten\_1085_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1085_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1085_.D, Q=\_1085_.IQ
+Replacing apb_fifo.$flatten\_1113_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1113_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1113_.D, Q=\_1113_.IQ
+Replacing apb_fifo.$flatten\_1077_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1077_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1077_.D, Q=\_1077_.IQ
+Replacing apb_fifo.$flatten\_1114_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1114_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1114_.D, Q=\_1114_.IQ
+Replacing apb_fifo.$flatten\_1115_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1115_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1115_.D, Q=\_1115_.IQ
+Replacing apb_fifo.$flatten\_1086_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1086_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1086_.D, Q=\_1086_.IQ
+Replacing apb_fifo.$flatten\_1116_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1116_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1116_.D, Q=\_1116_.IQ
+Replacing apb_fifo.$flatten\_1117_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1117_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1117_.D, Q=\_1117_.IQ
+Replacing apb_fifo.$flatten\_1068_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1068_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1068_.D, Q=\_1068_.IQ
+Replacing apb_fifo.$flatten\_1118_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1118_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1118_.D, Q=\_1118_.IQ
+Replacing apb_fifo.$flatten\_1087_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1087_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1087_.D, Q=\_1087_.IQ
+Replacing apb_fifo.$flatten\_1119_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1119_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1119_.D, Q=\_1119_.IQ
+Replacing apb_fifo.$flatten\_1075_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1075_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1075_.D, Q=\_1075_.IQ
+Replacing apb_fifo.$flatten\_1120_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1120_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1120_.D, Q=\_1120_.IQ
+Replacing apb_fifo.$flatten\_1121_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1121_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1121_.D, Q=\_1121_.IQ
+Replacing apb_fifo.$flatten\_1088_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1088_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1088_.D, Q=\_1088_.IQ
+Replacing apb_fifo.$flatten\_1122_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1122_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1122_.D, Q=\_1122_.IQ
+Replacing apb_fifo.$flatten\_1123_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1123_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1123_.D, Q=\_1123_.IQ
+Replacing apb_fifo.$flatten\_1067_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1067_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1067_.D, Q=\_1067_.IQ
+Replacing apb_fifo.$flatten\_1124_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1124_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1124_.D, Q=\_1124_.IQ
+Replacing apb_fifo.$flatten\_1089_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1089_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1089_.D, Q=\_1089_.IQ
+Replacing apb_fifo.$flatten\_1125_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1125_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1125_.D, Q=\_1125_.IQ
+Replacing apb_fifo.$flatten\_1078_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1078_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1078_.D, Q=\_1078_.IQ
+Replacing apb_fifo.$flatten\_1126_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1126_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1126_.D, Q=\_1126_.IQ
+Replacing apb_fifo.$flatten\_1127_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1127_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1127_.D, Q=\_1127_.IQ
+Replacing apb_fifo.$flatten\_1090_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1090_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1090_.D, Q=\_1090_.IQ
+Replacing apb_fifo.$flatten\_1128_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1128_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1128_.D, Q=\_1128_.IQ
+Replacing apb_fifo.$flatten\_0966_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_0966_.$auto$rtlil.cc:3435:NotGate$1488, D=\_0806_.A, Q=\_0966_.IQ
+Replacing apb_fifo.$flatten\_0965_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_0965_.$auto$rtlil.cc:3435:NotGate$1488, D=\_0806_.B, Q=\_0965_.IQ
+Replacing apb_fifo.$flatten\_1129_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1129_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1129_.D, Q=\_1129_.IQ
+Replacing apb_fifo.$flatten\_0964_.$auto$liberty.cc:246:create_ff$1519 ($_DFF_PP1_): ARST=$flatten\_0964_.$auto$rtlil.cc:3435:NotGate$1518, D=\_0964_.D, Q=\_0964_.IQ
+Replacing apb_fifo.$flatten\_1066_.$auto$liberty.cc:246:create_ff$1519 ($_DFF_PP1_): ARST=$flatten\_1066_.$auto$rtlil.cc:3435:NotGate$1518, D=\_1066_.D, Q=\_1066_.IQ
+Replacing apb_fifo.$flatten\_1130_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1130_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1130_.D, Q=\_1130_.IQ
+Replacing apb_fifo.$flatten\_1091_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1091_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1091_.D, Q=\_1091_.IQ
+Replacing apb_fifo.$flatten\_1131_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1131_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1131_.D, Q=\_1131_.IQ
+Replacing apb_fifo.$flatten\_1132_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1132_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1132_.D, Q=\_1132_.IQ
+Replacing apb_fifo.$flatten\_1072_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1072_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1072_.D, Q=\_1072_.IQ
+Replacing apb_fifo.$flatten\_1133_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1133_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1133_.D, Q=\_1133_.IQ
+Replacing apb_fifo.$flatten\_1092_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1092_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1092_.D, Q=\_1092_.IQ
+Replacing apb_fifo.$flatten\_1134_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1134_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1134_.D, Q=\_1134_.IQ
+Replacing apb_fifo.$flatten\_1135_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1135_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1135_.D, Q=\_1135_.IQ
+Replacing apb_fifo.$flatten\_1065_.$auto$liberty.cc:246:create_ff$1519 ($_DFF_PP1_): ARST=$flatten\_1065_.$auto$rtlil.cc:3435:NotGate$1518, D=\_1065_.D, Q=\_1065_.IQ
+Replacing apb_fifo.$flatten\_1136_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1136_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1136_.D, Q=\_1136_.IQ
+Replacing apb_fifo.$flatten\_1093_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1093_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1093_.D, Q=\_1093_.IQ
+Replacing apb_fifo.$flatten\_1137_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1137_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1137_.D, Q=\_1137_.IQ
+Replacing apb_fifo.$flatten\_1079_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1079_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1079_.D, Q=\_1079_.IQ
+Replacing apb_fifo.$flatten\_1138_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1138_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1138_.D, Q=\_1138_.IQ
+Replacing apb_fifo.$flatten\_1139_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1139_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1139_.D, Q=\_1139_.IQ
+Replacing apb_fifo.$flatten\_1094_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1094_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1094_.D, Q=\_1094_.IQ
+Replacing apb_fifo.$flatten\_1140_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1140_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1140_.D, Q=\_1140_.IQ
+Replacing apb_fifo.$flatten\_1141_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1141_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1141_.D, Q=\_1141_.IQ
+Replacing apb_fifo.$flatten\_1064_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1064_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1064_.D, Q=\_1064_.IQ
+Replacing apb_fifo.$flatten\_1142_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1142_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1142_.D, Q=\_1142_.IQ
+Replacing apb_fifo.$flatten\_1095_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1095_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1095_.D, Q=\_1095_.IQ
+Replacing apb_fifo.$flatten\_1143_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1143_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1143_.D, Q=\_1143_.IQ
+Replacing apb_fifo.$flatten\_1144_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1144_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1144_.D, Q=\_1144_.IQ
+Replacing apb_fifo.$flatten\_1074_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1074_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1074_.D, Q=\_1074_.IQ
+Replacing apb_fifo.$flatten\_1145_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1145_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1145_.D, Q=\_1145_.IQ
+Replacing apb_fifo.$flatten\_1096_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1096_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1096_.D, Q=\_1096_.IQ
+Replacing apb_fifo.$flatten\_0931_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_0931_.$auto$rtlil.cc:3435:NotGate$1488, D=\_0931_.D, Q=\_0931_.IQ
+Replacing apb_fifo.$flatten\_1146_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1146_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1146_.D, Q=\_1146_.IQ
+Replacing apb_fifo.$flatten\_0930_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_0930_.$auto$rtlil.cc:3435:NotGate$1488, D=\_0930_.D, Q=\_0930_.IQ
+Replacing apb_fifo.$flatten\_0929_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_0929_.$auto$rtlil.cc:3435:NotGate$1488, D=\_0929_.D, Q=\_0929_.IQ
+Replacing apb_fifo.$flatten\_1147_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1147_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1147_.D, Q=\_1147_.IQ
+Replacing apb_fifo.$flatten\_0928_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_0928_.$auto$rtlil.cc:3435:NotGate$1488, D=\_0928_.D, Q=\_0928_.IQ
+Replacing apb_fifo.$flatten\_1063_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1063_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1063_.D, Q=\_1063_.IQ
+Replacing apb_fifo.$flatten\_0927_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_0927_.$auto$rtlil.cc:3435:NotGate$1488, D=\_0927_.D, Q=\_0927_.IQ
+Replacing apb_fifo.$flatten\_1148_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1148_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1148_.D, Q=\_1148_.IQ
+Replacing apb_fifo.$flatten\_0926_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_0926_.$auto$rtlil.cc:3435:NotGate$1488, D=\_0926_.D, Q=\_0926_.IQ
+Replacing apb_fifo.$flatten\_1097_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1097_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1097_.D, Q=\_1097_.IQ
+Replacing apb_fifo.$flatten\_0925_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_0925_.$auto$rtlil.cc:3435:NotGate$1488, D=\_0925_.D, Q=\_0925_.IQ
+Replacing apb_fifo.$flatten\_1149_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_1149_.$auto$rtlil.cc:3435:NotGate$1488, D=\_1149_.D, Q=\_1149_.IQ
+Renaming module \apb_fifo to \gate.
+
+13. Executing EQUIV_MAKE pass (creating equiv checking module).
+Presumably equivalent wires: wr_ptr_gold (\wr_ptr_gold), wr_ptr_gate ({ \_1149_.IQ_gate \_1148_.IQ_gate \_1147_.IQ_gate \_1146_.IQ_gate }) -> wr_ptr
+Presumably equivalent wires: udf_q_gold (\udf_q_gold), udf_q_gate (\_0931_.IQ_gate) -> udf_q
+Presumably equivalent wires: thr_q_gold (\thr_q_gold), thr_q_gate ({ \_1066_.IQ_gate \_1065_.IQ_gate \_1064_.IQ_gate \_1063_.IQ_gate }) -> thr_q
+Presumably equivalent wires: state_nxt_gold (\state_nxt_gold), state_nxt_gate ({ \_0806_.A_gate \_0806_.B_gate \_0964_.D_gate }) -> state_nxt
+Presumably equivalent wires: state_gold (\state_gold), state_gate ({ \_0966_.IQ_gate \_0965_.IQ_gate \_0964_.IQ_gate }) -> state
+Presumably equivalent wires: st_access_gold (\state_gold [2]), st_access_gate (\_0966_.IQ_gate) -> st_access
+Presumably equivalent wires: sel_q_gold (\sel_q_gold), sel_q_gate ({ \_1145_.IQ_gate \_1144_.IQ_gate \sel_q_gate [2] \_1143_.IQ_gate \_1142_.IQ_gate }) -> sel_q
+  Skipping signal bit sel_q_gate [2]: undriven on gate side.
+Presumably equivalent wires: scratch_q_gold (\scratch_q_gold), scratch_q_gate ({ \_1105_.IQ_gate \_1104_.IQ_gate \_1103_.IQ_gate \_1102_.IQ_gate \_1101_.IQ_gate \_1100_.IQ_gate \_1099_.IQ_gate \_1098_.IQ_gate \_1097_.IQ_gate \_1096_.IQ_gate \_1095_.IQ_gate \_1094_.IQ_gate \_1093_.IQ_gate \_1092_.IQ_gate \_1091_.IQ_gate \_1090_.IQ_gate \_1089_.IQ_gate \_1088_.IQ_gate \_1087_.IQ_gate \_1086_.IQ_gate \_1085_.IQ_gate \_1084_.IQ_gate \_1083_.IQ_gate \_1082_.IQ_gate \_1081_.IQ_gate \_1080_.IQ_gate \_1079_.IQ_gate \_1078_.IQ_gate \_1077_.IQ_gate \_1076_.IQ_gate \_1075_.IQ_gate \_1074_.IQ_gate }) -> scratch_q
+Presumably equivalent wires: rdata_q_gold (\rdata_q_gold), rdata_q_gate ({ \_1141_.IQ_gate \_1140_.IQ_gate \_1139_.IQ_gate \_1138_.IQ_gate \_1137_.IQ_gate \_1136_.IQ_gate \_1135_.IQ_gate \_1134_.IQ_gate \_1133_.IQ_gate \_1132_.IQ_gate \_1131_.IQ_gate \_1130_.IQ_gate \_1129_.IQ_gate \_1128_.IQ_gate \_1127_.IQ_gate \_1126_.IQ_gate \_1125_.IQ_gate \_1124_.IQ_gate \_1123_.IQ_gate \_1122_.IQ_gate \_1121_.IQ_gate \_1120_.IQ_gate \_1119_.IQ_gate \_1118_.IQ_gate \_1117_.IQ_gate \_1116_.IQ_gate \_1115_.IQ_gate \_1114_.IQ_gate \_1113_.IQ_gate \_1112_.IQ_gate \_1111_.IQ_gate \_1110_.IQ_gate }) -> rdata_q
+Presumably equivalent wires: rd_ptr_gold (\rd_ptr_gold), rd_ptr_gate ({ \_1109_.IQ_gate \_1108_.IQ_gate \_1107_.IQ_gate \_1106_.IQ_gate }) -> rd_ptr
+Presumably equivalent wires: rd_cap_gold (\state_gold [1]), rd_cap_gate (\_0965_.IQ_gate) -> rd_cap
+Presumably equivalent wires: pwrite_gold (\pwrite_gold), pwrite_gate (\pwrite_gate) -> pwrite
+Presumably equivalent wires: pwdata_gold (\pwdata_gold), pwdata_gate (\pwdata_gate) -> pwdata
+Presumably equivalent wires: pslverr_gold (\pslverr_gold), pslverr_gate (\pslverr_gate) -> pslverr
+Presumably equivalent wires: psel_gold (\psel_gold), psel_gate (\psel_gate) -> psel
+Presumably equivalent wires: presetn_gold (\presetn_gold), presetn_gate (\presetn_gate) -> presetn
+Presumably equivalent wires: pready_gold (\pready_gold), pready_gate (\_0521_.A1_gate) -> pready
+Presumably equivalent wires: prdata_gold (\prdata_gold), prdata_gate ({ \_0646_.X_gate \_0830_.X_gate \_0831_.X_gate \_0832_.X_gate \_0833_.X_gate \_0834_.X_gate \_0835_.X_gate \_0836_.X_gate \_0837_.X_gate \_0839_.X_gate \_0840_.X_gate \_0841_.X_gate \_0842_.X_gate \_0843_.X_gate \_0844_.X_gate \_0845_.X_gate \_0846_.X_gate \_0847_.X_gate \_0848_.X_gate \_0850_.X_gate \_0851_.X_gate \_0852_.X_gate \_0853_.X_gate \_0854_.X_gate \_0855_.X_gate \_0856_.X_gate \_0857_.X_gate \_0858_.X_gate \_0859_.X_gate \_0861_.X_gate \_0862_.X_gate \_0863_.X_gate }) -> prdata
+Presumably equivalent wires: penable_gold (\penable_gold), penable_gate (\penable_gate) -> penable
+Presumably equivalent wires: pclk_gold (\pclk_gold), pclk_gate (\pclk_gate) -> pclk
+Presumably equivalent wires: paddr_gold (\paddr_gold), paddr_gate (\paddr_gate) -> paddr
+Presumably equivalent wires: ovf_q_gold (\ovf_q_gold), ovf_q_gate (\_0930_.IQ_gate) -> ovf_q
+Presumably equivalent wires: out_valid_gold (\out_valid_gold), out_valid_gate (\_0506_.A2_gate) -> out_valid
+Presumably equivalent wires: out_ready_gold (\out_ready_gold), out_ready_gate (\out_ready_gate) -> out_ready
+Presumably equivalent wires: out_data_gold (\out_data_gold), out_data_gate ({ \_0645_.Y_gate \_0787_.Y_gate \_0800_.Y_gate \_0888_.Y_gate \_0773_.Y_gate \_0602_.Y_gate \_0758_.Y_gate \_0662_.Y_gate }) -> out_data
+Presumably equivalent wires: irq_en_q_gold (\irq_en_q_gold), irq_en_q_gate ({ \_1071_.IQ_gate \_1070_.IQ_gate \_1069_.IQ_gate \_1068_.IQ_gate \_1067_.IQ_gate }) -> irq_en_q
+Presumably equivalent wires: irq_gold (\irq_gold), irq_gate (\irq_gate) -> irq
+Presumably equivalent wires: in_valid_gold (\in_valid_gold), in_valid_gate (\in_valid_gate) -> in_valid
+Presumably equivalent wires: in_ready_gold (\enable_q_gold), in_ready_gate (\_1073_.IQ_gate) -> in_ready
+Presumably equivalent wires: in_data_gold (\in_data_gold), in_data_gate (\in_data_gate) -> in_data
+Presumably equivalent wires: full_gold (\count_gold [4]), full_gate (\_0929_.IQ_gate) -> full
+Presumably equivalent wires: err_q_gold (\err_q_gold), err_q_gate (\_1072_.IQ_gate) -> err_q
+Presumably equivalent wires: count_gold (\count_gold), count_gate ({ \_0929_.IQ_gate \_0928_.IQ_gate \_0927_.IQ_gate \_0926_.IQ_gate \_0925_.IQ_gate }) -> count
+Presumably equivalent wires: mem[0]_gold (\mem[0]_gold), mem[0]_gate ({ \_0939_.IQ_gate \_0938_.IQ_gate \_0937_.IQ_gate \_0936_.IQ_gate \_0935_.IQ_gate \_0934_.IQ_gate \_0933_.IQ_gate \_0932_.IQ_gate }) -> mem[0]
+Presumably equivalent wires: mem[1]_gold (\mem[1]_gold), mem[1]_gate ({ \_0947_.IQ_gate \_0946_.IQ_gate \_0945_.IQ_gate \_0944_.IQ_gate \_0943_.IQ_gate \_0942_.IQ_gate \_0941_.IQ_gate \_0940_.IQ_gate }) -> mem[1]
+Presumably equivalent wires: mem[2]_gold (\mem[2]_gold), mem[2]_gate ({ \_0955_.IQ_gate \_0954_.IQ_gate \_0953_.IQ_gate \_0952_.IQ_gate \_0951_.IQ_gate \_0950_.IQ_gate \_0949_.IQ_gate \_0948_.IQ_gate }) -> mem[2]
+Presumably equivalent wires: mem[3]_gold (\mem[3]_gold), mem[3]_gate ({ \_0963_.IQ_gate \_0962_.IQ_gate \_0961_.IQ_gate \_0960_.IQ_gate \_0959_.IQ_gate \_0958_.IQ_gate \_0957_.IQ_gate \_0956_.IQ_gate }) -> mem[3]
+Presumably equivalent wires: mem[4]_gold (\mem[4]_gold), mem[4]_gate ({ \_0974_.IQ_gate \_0973_.IQ_gate \_0972_.IQ_gate \_0971_.IQ_gate \_0970_.IQ_gate \_0969_.IQ_gate \_0968_.IQ_gate \_0967_.IQ_gate }) -> mem[4]
+Presumably equivalent wires: mem[5]_gold (\mem[5]_gold), mem[5]_gate ({ \_0982_.IQ_gate \_0981_.IQ_gate \_0980_.IQ_gate \_0979_.IQ_gate \_0978_.IQ_gate \_0977_.IQ_gate \_0976_.IQ_gate \_0975_.IQ_gate }) -> mem[5]
+Presumably equivalent wires: mem[6]_gold (\mem[6]_gold), mem[6]_gate ({ \_0990_.IQ_gate \_0989_.IQ_gate \_0988_.IQ_gate \_0987_.IQ_gate \_0986_.IQ_gate \_0985_.IQ_gate \_0984_.IQ_gate \_0983_.IQ_gate }) -> mem[6]
+Presumably equivalent wires: mem[7]_gold (\mem[7]_gold), mem[7]_gate ({ \_0998_.IQ_gate \_0997_.IQ_gate \_0996_.IQ_gate \_0995_.IQ_gate \_0994_.IQ_gate \_0993_.IQ_gate \_0992_.IQ_gate \_0991_.IQ_gate }) -> mem[7]
+Presumably equivalent wires: mem[8]_gold (\mem[8]_gold), mem[8]_gate ({ \_1006_.IQ_gate \_1005_.IQ_gate \_1004_.IQ_gate \_1003_.IQ_gate \_1002_.IQ_gate \_1001_.IQ_gate \_1000_.IQ_gate \_0999_.IQ_gate }) -> mem[8]
+Presumably equivalent wires: mem[9]_gold (\mem[9]_gold), mem[9]_gate ({ \_1014_.IQ_gate \_1013_.IQ_gate \_1012_.IQ_gate \_1011_.IQ_gate \_1010_.IQ_gate \_1009_.IQ_gate \_1008_.IQ_gate \_1007_.IQ_gate }) -> mem[9]
+Presumably equivalent wires: mem[10]_gold (\mem[10]_gold), mem[10]_gate ({ \_1022_.IQ_gate \_1021_.IQ_gate \_1020_.IQ_gate \_1019_.IQ_gate \_1018_.IQ_gate \_1017_.IQ_gate \_1016_.IQ_gate \_1015_.IQ_gate }) -> mem[10]
+Presumably equivalent wires: mem[11]_gold (\mem[11]_gold), mem[11]_gate ({ \_1030_.IQ_gate \_1029_.IQ_gate \_1028_.IQ_gate \_1027_.IQ_gate \_1026_.IQ_gate \_1025_.IQ_gate \_1024_.IQ_gate \_1023_.IQ_gate }) -> mem[11]
+Presumably equivalent wires: mem[12]_gold (\mem[12]_gold), mem[12]_gate ({ \_1038_.IQ_gate \_1037_.IQ_gate \_1036_.IQ_gate \_1035_.IQ_gate \_1034_.IQ_gate \_1033_.IQ_gate \_1032_.IQ_gate \_1031_.IQ_gate }) -> mem[12]
+Presumably equivalent wires: mem[13]_gold (\mem[13]_gold), mem[13]_gate ({ \_1046_.IQ_gate \_1045_.IQ_gate \_1044_.IQ_gate \_1043_.IQ_gate \_1042_.IQ_gate \_1041_.IQ_gate \_1040_.IQ_gate \_1039_.IQ_gate }) -> mem[13]
+Presumably equivalent wires: mem[14]_gold (\mem[14]_gold), mem[14]_gate ({ \_1054_.IQ_gate \_1053_.IQ_gate \_1052_.IQ_gate \_1051_.IQ_gate \_1050_.IQ_gate \_1049_.IQ_gate \_1048_.IQ_gate \_1047_.IQ_gate }) -> mem[14]
+Presumably equivalent wires: mem[15]_gold (\mem[15]_gold), mem[15]_gate ({ \_1062_.IQ_gate \_1061_.IQ_gate \_1060_.IQ_gate \_1059_.IQ_gate \_1058_.IQ_gate \_1057_.IQ_gate \_1056_.IQ_gate \_1055_.IQ_gate }) -> mem[15]
+Changing input B of cell $flatten\_0899_.$auto$liberty.cc:111:parse_func_reduce$1309_gate ($_AND_): \_0506_.A2_gate -> \out_valid
+Changing input A of cell $flatten\_0898_.$auto$liberty.cc:64:parse_func_reduce$2335_gate ($_NOT_): \_1073_.IQ_gate -> \in_ready
+Changing input A of cell $flatten\_0810_.$auto$liberty.cc:64:parse_func_reduce$305_gate ($_NOT_): \_1073_.IQ_gate -> \in_ready
+Changing input A of cell $flatten\_0794_.$auto$liberty.cc:111:parse_func_reduce$2179_gate ($_AND_): \_1073_.IQ_gate -> \in_ready
+Changing input A of cell $flatten\_0783_.$auto$liberty.cc:111:parse_func_reduce$599_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0644_.$auto$liberty.cc:64:parse_func_reduce$2921_gate ($_NOT_): \_0506_.A2_gate -> \out_valid
+Changing input A of cell $flatten\_0582_.$auto$liberty.cc:111:parse_func_reduce$599_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0581_.$auto$liberty.cc:111:parse_func_reduce$599_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0580_.$auto$liberty.cc:111:parse_func_reduce$599_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0579_.$auto$liberty.cc:111:parse_func_reduce$599_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0578_.$auto$liberty.cc:111:parse_func_reduce$599_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0577_.$auto$liberty.cc:111:parse_func_reduce$599_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0576_.$auto$liberty.cc:111:parse_func_reduce$599_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0575_.$auto$liberty.cc:111:parse_func_reduce$599_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0574_.$auto$liberty.cc:111:parse_func_reduce$599_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0573_.$auto$liberty.cc:111:parse_func_reduce$599_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0571_.$auto$liberty.cc:111:parse_func_reduce$599_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0570_.$auto$liberty.cc:111:parse_func_reduce$599_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0569_.$auto$liberty.cc:111:parse_func_reduce$599_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0568_.$auto$liberty.cc:111:parse_func_reduce$599_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0567_.$auto$liberty.cc:111:parse_func_reduce$599_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0566_.$auto$liberty.cc:111:parse_func_reduce$599_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0565_.$auto$liberty.cc:111:parse_func_reduce$599_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0564_.$auto$liberty.cc:111:parse_func_reduce$599_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0563_.$auto$liberty.cc:111:parse_func_reduce$599_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0562_.$auto$liberty.cc:111:parse_func_reduce$599_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0560_.$auto$liberty.cc:111:parse_func_reduce$599_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0559_.$auto$liberty.cc:111:parse_func_reduce$599_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0558_.$auto$liberty.cc:111:parse_func_reduce$599_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0557_.$auto$liberty.cc:111:parse_func_reduce$343_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0554_.$auto$liberty.cc:64:parse_func_reduce$621_gate ($_NOT_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0552_.$auto$liberty.cc:111:parse_func_reduce$343_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0540_.$auto$liberty.cc:111:parse_func_reduce$599_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0519_.$auto$liberty.cc:64:parse_func_reduce$519_gate ($_NOT_): \_1073_.IQ_gate -> \in_ready
+Changing input A of cell $flatten\_0519_.$auto$liberty.cc:64:parse_func_reduce$555_gate ($_NOT_): \_1073_.IQ_gate -> \in_ready
+Changing input A of cell $flatten\_0519_.$auto$liberty.cc:64:parse_func_reduce$567_gate ($_NOT_): \_1073_.IQ_gate -> \in_ready
+Changing input A of cell $flatten\_0519_.$auto$liberty.cc:64:parse_func_reduce$591_gate ($_NOT_): \_1073_.IQ_gate -> \in_ready
+Changing input A of cell $flatten\_0506_.$auto$liberty.cc:64:parse_func_reduce$305_gate ($_NOT_): \_0506_.A2_gate -> \out_valid
+Changing input B of cell $flatten\_0868_.$auto$liberty.cc:111:parse_func_reduce$1011_gate ($_AND_): \_1073_.IQ_gate -> \in_ready
+Changing input A of cell $flatten\_0749_.$auto$liberty.cc:64:parse_func_reduce$2531_gate ($_NOT_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0661_.$auto$liberty.cc:64:parse_func_reduce$2333_gate ($_NOT_): \_1073_.IQ_gate -> \in_ready
+Changing input A of cell $flatten\_0554_.$auto$liberty.cc:64:parse_func_reduce$615_gate ($_NOT_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0548_.$auto$liberty.cc:111:parse_func_reduce$287_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0544_.$auto$liberty.cc:111:parse_func_reduce$287_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0525_.$auto$liberty.cc:111:parse_func_reduce$287_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0521_.$auto$liberty.cc:111:parse_func_reduce$287_gate ($_AND_): \_0521_.A1_gate -> \pready
+Changing input A of cell $flatten\_0516_.$auto$liberty.cc:64:parse_func_reduce$2357_gate ($_NOT_): \_1073_.IQ_gate -> \in_ready
+Changing input A of cell $flatten\_0462_.$auto$liberty.cc:111:parse_func_reduce$1011_gate ($_AND_): \_1073_.IQ_gate -> \in_ready
+Changing input A of cell $memory\mem$wrmux[15][0][0]$467_gold ($mux): \mem[15]_gold -> \mem[15]
+Changing input D of cell $procdff$257_gold ($sdff): \state_nxt_gold -> \state_nxt
+Changing input A of cell $memory\mem$wrmux[14][0][0]$461_gold ($mux): \mem[14]_gold -> \mem[14]
+Changing input A of cell $memory\mem$wrmux[13][0][0]$455_gold ($mux): \mem[13]_gold -> \mem[13]
+Changing input A of cell $memory\mem$wrmux[12][0][0]$449_gold ($mux): \mem[12]_gold -> \mem[12]
+Changing input A of cell $memory\mem$wrmux[11][0][0]$441_gold ($mux): \mem[11]_gold -> \mem[11]
+Changing input A of cell $memory\mem$wrmux[10][0][0]$435_gold ($mux): \mem[10]_gold -> \mem[10]
+Changing input A of cell $memory\mem$wrmux[9][0][0]$429_gold ($mux): \mem[9]_gold -> \mem[9]
+Changing input A of cell $memory\mem$wrmux[8][0][0]$423_gold ($mux): \mem[8]_gold -> \mem[8]
+Changing input A of cell $memory\mem$wrmux[7][0][0]$413_gold ($mux): \mem[7]_gold -> \mem[7]
+Changing input A of cell $memory\mem$wrmux[6][0][0]$407_gold ($mux): \mem[6]_gold -> \mem[6]
+Changing input A of cell $memory\mem$wrmux[5][0][0]$401_gold ($mux): \mem[5]_gold -> \mem[5]
+Changing input A of cell $memory\mem$wrmux[4][0][0]$395_gold ($mux): \mem[4]_gold -> \mem[4]
+Changing input A of cell $memory\mem$wrmux[3][0][0]$385_gold ($mux): \mem[3]_gold -> \mem[3]
+Changing input A of cell $memory\mem$wrmux[2][0][0]$377_gold ($mux): \mem[2]_gold -> \mem[2]
+Changing input A of cell $memory\mem$wrmux[1][0][0]$367_gold ($mux): \mem[1]_gold -> \mem[1]
+Changing input A of cell $memory\mem$wrmux[0][0][0]$357_gold ($mux): \mem[0]_gold -> \mem[0]
+Changing input B of cell $memory\mem$rdmux[0][3][7]$338_gold ($mux): \mem[15]_gold -> \mem[15]
+Changing input A of cell $memory\mem$rdmux[0][3][7]$338_gold ($mux): \mem[14]_gold -> \mem[14]
+Changing input S of cell $memory\mem$rdmux[0][3][7]$338_gold ($mux): \rd_ptr_gold [0] -> \rd_ptr [0]
+Changing input B of cell $memory\mem$rdmux[0][3][6]$335_gold ($mux): \mem[13]_gold -> \mem[13]
+Changing input A of cell $memory\mem$rdmux[0][3][6]$335_gold ($mux): \mem[12]_gold -> \mem[12]
+Changing input S of cell $memory\mem$rdmux[0][3][6]$335_gold ($mux): \rd_ptr_gold [0] -> \rd_ptr [0]
+Changing input B of cell $memory\mem$rdmux[0][3][5]$332_gold ($mux): \mem[11]_gold -> \mem[11]
+Changing input A of cell $memory\mem$rdmux[0][3][5]$332_gold ($mux): \mem[10]_gold -> \mem[10]
+Changing input S of cell $memory\mem$rdmux[0][3][5]$332_gold ($mux): \rd_ptr_gold [0] -> \rd_ptr [0]
+Changing input B of cell $memory\mem$rdmux[0][3][4]$329_gold ($mux): \mem[9]_gold -> \mem[9]
+Changing input A of cell $memory\mem$rdmux[0][3][4]$329_gold ($mux): \mem[8]_gold -> \mem[8]
+Changing input S of cell $memory\mem$rdmux[0][3][4]$329_gold ($mux): \rd_ptr_gold [0] -> \rd_ptr [0]
+Changing input B of cell $memory\mem$rdmux[0][3][3]$326_gold ($mux): \mem[7]_gold -> \mem[7]
+Changing input A of cell $memory\mem$rdmux[0][3][3]$326_gold ($mux): \mem[6]_gold -> \mem[6]
+Changing input S of cell $memory\mem$rdmux[0][3][3]$326_gold ($mux): \rd_ptr_gold [0] -> \rd_ptr [0]
+Changing input B of cell $memory\mem$rdmux[0][3][2]$323_gold ($mux): \mem[5]_gold -> \mem[5]
+Changing input A of cell $memory\mem$rdmux[0][3][2]$323_gold ($mux): \mem[4]_gold -> \mem[4]
+Changing input S of cell $memory\mem$rdmux[0][3][2]$323_gold ($mux): \rd_ptr_gold [0] -> \rd_ptr [0]
+Changing input B of cell $memory\mem$rdmux[0][3][1]$320_gold ($mux): \mem[3]_gold -> \mem[3]
+Changing input A of cell $memory\mem$rdmux[0][3][1]$320_gold ($mux): \mem[2]_gold -> \mem[2]
+Changing input S of cell $memory\mem$rdmux[0][3][1]$320_gold ($mux): \rd_ptr_gold [0] -> \rd_ptr [0]
+Changing input B of cell $memory\mem$rdmux[0][3][0]$317_gold ($mux): \mem[1]_gold -> \mem[1]
+Changing input A of cell $memory\mem$rdmux[0][3][0]$317_gold ($mux): \mem[0]_gold -> \mem[0]
+Changing input S of cell $memory\mem$rdmux[0][3][0]$317_gold ($mux): \rd_ptr_gold [0] -> \rd_ptr [0]
+Changing input S of cell $memory\mem$rdmux[0][2][3]$314_gold ($mux): \rd_ptr_gold [1] -> \rd_ptr [1]
+Changing input S of cell $memory\mem$rdmux[0][2][2]$311_gold ($mux): \rd_ptr_gold [1] -> \rd_ptr [1]
+Changing input S of cell $memory\mem$rdmux[0][2][1]$308_gold ($mux): \rd_ptr_gold [1] -> \rd_ptr [1]
+Changing input S of cell $memory\mem$rdmux[0][2][0]$305_gold ($mux): \rd_ptr_gold [1] -> \rd_ptr [1]
+Changing input S of cell $memory\mem$rdmux[0][1][1]$302_gold ($mux): \rd_ptr_gold [2] -> \rd_ptr [2]
+Changing input S of cell $memory\mem$rdmux[0][1][0]$299_gold ($mux): \rd_ptr_gold [2] -> \rd_ptr [2]
+Changing input S of cell $memory\mem$rdmux[0][0][0]$296_gold ($mux): \rd_ptr_gold [3] -> \rd_ptr [3]
+Changing input A of cell $procmux$101_gold ($mux): \err_q_gold -> \err_q
+Changing input S of cell $procmux$101_gold ($mux): \state_gold [1] -> \state [1]
+Changing input A of cell $procmux$103_gold ($mux): \sel_q_gold -> { \sel_q [4:3] \sel_q_gold [2] \sel_q [1:0] }
+Changing input S of cell $procmux$103_gold ($mux): \state_gold [1] -> \state [1]
+Changing input A of cell $procmux$105_gold ($mux): \scratch_q_gold -> \scratch_q
+Changing input A of cell $procmux$107_gold ($mux): \irq_en_q_gold -> \irq_en_q
+Changing input A of cell $procmux$109_gold ($mux): \thr_q_gold -> \thr_q
+Changing input A of cell $procmux$111_gold ($mux): \enable_q_gold -> \in_ready
+Changing input A of cell $procmux$188_CMP0_gold ($eq): \state_gold -> \state
+Changing input A of cell $procmux$189_CMP0_gold ($eq): \state_gold -> \state
+Changing input A of cell $procmux$80_gold ($mux): \rd_ptr_gold -> \rd_ptr
+Changing input A of cell $procmux$85_gold ($mux): \wr_ptr_gold -> \wr_ptr
+Changing input B of cell $procmux$97_gold ($mux): \wr_ptr_gold -> \wr_ptr
+Changing input A of cell $procmux$99_gold ($mux): \rdata_q_gold -> \rdata_q
+Changing input S of cell $procmux$99_gold ($mux): \state_gold [1] -> \state [1]
+Changing input A of cell $rtl/apb_fifo.v:192$and$11_gold ($and): \state_gold [2] -> \state [2]
+Changing input A of cell $rtl/apb_fifo.v:192$not$14_gold ($not): \err_q_gold -> \err_q
+Changing input B of cell $rtl/apb_fifo.v:193$and$16_gold ($and): \sel_q_gold [0] -> \sel_q [0]
+Changing input B of cell $rtl/apb_fifo.v:194$and$17_gold ($and): \sel_q_gold [1] -> \sel_q [1]
+Changing input B of cell $rtl/apb_fifo.v:195$and$18_gold ($and): \sel_q_gold [3] -> \sel_q [3]
+Changing input B of cell $rtl/apb_fifo.v:196$and$19_gold ($and): \sel_q_gold [4] -> \sel_q [4]
+Changing input A of cell $rtl/apb_fifo.v:206$eq$21_gold ($logic_not): \count_gold -> \count
+Changing input A of cell $rtl/apb_fifo.v:208$ge$22_gold ($ge): \count_gold -> \count
+Changing input B of cell $rtl/apb_fifo.v:208$ge$22_gold ($ge): \thr_q_gold -> \thr_q
+Changing input B of cell $rtl/apb_fifo.v:215$and$24_gold ($and): \count_gold [4] -> \count [4]
+Changing input A of cell $rtl/apb_fifo.v:216$and$25_gold ($and): \enable_q_gold -> \in_ready
+Changing input A of cell $rtl/apb_fifo.v:233$and$31_gold ($and): \ovf_q_gold -> \ovf_q
+Changing input A of cell $rtl/apb_fifo.v:234$and$35_gold ($and): \udf_q_gold -> \udf_q
+Changing input B of cell $rtl/apb_fifo.v:253$and$39_gold ($and): { \thr_q_gold 3'000 \enable_q_gold } -> { \thr_q 3'000 \in_ready }
+Changing input B of cell $rtl/apb_fifo.v:254$and$40_gold ($and): { \udf_q_gold \ovf_q_gold \almost_full_gold \count_gold [4] \empty_gold } -> { \udf_q \ovf_q \almost_full_gold \count [4] \empty_gold }
+Changing input B of cell $rtl/apb_fifo.v:255$and$42_gold ($and): \count_gold -> \count
+Changing input B of cell $rtl/apb_fifo.v:256$and$44_gold ($and): \irq_en_q_gold -> \irq_en_q
+Changing input B of cell $rtl/apb_fifo.v:257$and$46_gold ($and): \scratch_q_gold -> \scratch_q
+Changing input A of cell $rtl/apb_fifo.v:283$not$51_gold ($not): \state_gold [1] -> \state [1]
+Changing input A of cell $rtl/apb_fifo.v:284$and$52_gold ($and): \state_gold [2] -> \state [2]
+Changing input B of cell $rtl/apb_fifo.v:284$and$52_gold ($and): \err_q_gold -> \err_q
+Changing input B of cell $rtl/apb_fifo.v:285$ternary$53_gold ($mux): \rdata_q_gold -> \rdata_q
+Changing input S of cell $rtl/apb_fifo.v:285$ternary$53_gold ($mux): \state_gold [2] -> \state [2]
+Changing input A of cell $rtl/apb_fifo.v:292$and$55_gold ($and): \enable_q_gold -> \in_ready
+Changing input B of cell $rtl/apb_fifo.v:294$and$56_gold ($and): \enable_q_gold -> \in_ready
+Changing input A of cell $rtl/apb_fifo.v:294$not$57_gold ($not): \count_gold [4] -> \count [4]
+Changing input A of cell $rtl/apb_fifo.v:295$and$59_gold ($and): \out_valid_gold -> \out_valid
+Changing input B of cell $rtl/apb_fifo.v:320$and$68_gold ($and): { \out_valid_gold \out_valid_gold \out_valid_gold \out_valid_gold \out_valid_gold \out_valid_gold \out_valid_gold \out_valid_gold } -> { \out_valid \out_valid \out_valid \out_valid \out_valid \out_valid \out_valid \out_valid }
+Changing input A of cell $rtl/apb_fifo.v:342$add$71_gold ($add): \wr_ptr_gold -> \wr_ptr
+Changing input A of cell $rtl/apb_fifo.v:343$add$72_gold ($add): \rd_ptr_gold -> \rd_ptr
+Changing input A of cell $rtl/apb_fifo.v:344$add$73_gold ($add): \count_gold -> \count
+Changing input A of cell $rtl/apb_fifo.v:364$and$75_gold ($and): { \udf_q_gold \ovf_q_gold \almost_full_gold \count_gold [4] \empty_gold } -> { \udf_q \ovf_q \almost_full_gold \count [4] \empty_gold }
+Changing input B of cell $rtl/apb_fifo.v:364$and$75_gold ($and): \irq_en_q_gold -> \irq_en_q
+Setting undriven nets to undef: \sel_q [2]
+Setting undriven nets to undef: \sel_q_gate [2]
+
+14. Executing HIERARCHY pass (managing design hierarchy).
+
+14.1. Analyzing design hierarchy..
+Top module:  \equiv
+
+14.2. Analyzing design hierarchy..
+Top module:  \equiv
+Removing unused module `\gate'.
+Removing unused module `\gold'.
+Removed 2 unused modules.
+
+15. Executing EQUIV_SIMPLE pass.
+Found 275 unproven $equiv cells (39 groups) in equiv:
+ Grouping SAT models for \wr_ptr:
+  Trying to prove $equiv for \wr_ptr [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \wr_ptr [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \wr_ptr [2]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \wr_ptr [3]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \udf_q:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \thr_q:
+  Trying to prove $equiv for \thr_q [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \thr_q [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \thr_q [2]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \thr_q [3]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \state_nxt:
+  Trying to prove $equiv for \state_nxt [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \state_nxt [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \state_nxt [2]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \state:
+  Trying to prove $equiv for \state [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \state [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \state [2]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \st_access:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for { \sel_q [4:3] \sel_q [1:0] }:
+  Trying to prove $equiv for \sel_q [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \sel_q [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \sel_q [3]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \sel_q [4]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \scratch_q:
+  Trying to prove $equiv for \scratch_q [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [2]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [3]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [4]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [5]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [6]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [7]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [8]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [9]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [10]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [11]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [12]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [13]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [14]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [15]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [16]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [17]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [18]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [19]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [20]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [21]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [22]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [23]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [24]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [25]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [26]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [27]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [28]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [29]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [30]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \scratch_q [31]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \rdata_q:
+  Trying to prove $equiv for \rdata_q [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [2]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [3]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [4]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [5]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [6]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [7]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [8]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [9]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [10]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [11]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [12]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [13]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [14]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [15]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [16]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [17]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [18]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [19]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [20]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [21]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [22]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [23]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [24]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [25]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [26]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [27]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [28]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [29]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [30]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rdata_q [31]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \rd_ptr:
+  Trying to prove $equiv for \rd_ptr [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rd_ptr [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rd_ptr [2]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rd_ptr [3]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \rd_cap:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \pslverr:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \pready:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \prdata:
+  Trying to prove $equiv for \prdata [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [2]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [3]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [4]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [5]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [6]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [7]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [8]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [9]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [10]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [11]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [12]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [13]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [14]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [15]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [16]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [17]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [18]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [19]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [20]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [21]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [22]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [23]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [24]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [25]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [26]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [27]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [28]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [29]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [30]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \prdata [31]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \ovf_q:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \out_valid:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \out_data:
+  Trying to prove $equiv for \out_data [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \out_data [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \out_data [2]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \out_data [3]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \out_data [4]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \out_data [5]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \out_data [6]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \out_data [7]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \irq_en_q:
+  Trying to prove $equiv for \irq_en_q [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \irq_en_q [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \irq_en_q [2]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \irq_en_q [3]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \irq_en_q [4]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \irq:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \in_ready:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \full:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \err_q:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \count:
+  Trying to prove $equiv for \count [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \count [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \count [2]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \count [3]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \count [4]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \mem[0]:
+  Trying to prove $equiv for \mem[0] [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[0] [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[0] [2]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[0] [3]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[0] [4]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[0] [5]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[0] [6]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[0] [7]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \mem[1]:
+  Trying to prove $equiv for \mem[1] [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[1] [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[1] [2]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[1] [3]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[1] [4]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[1] [5]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[1] [6]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[1] [7]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \mem[2]:
+  Trying to prove $equiv for \mem[2] [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[2] [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[2] [2]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[2] [3]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[2] [4]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[2] [5]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[2] [6]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[2] [7]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \mem[3]:
+  Trying to prove $equiv for \mem[3] [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[3] [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[3] [2]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[3] [3]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[3] [4]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[3] [5]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[3] [6]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[3] [7]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \mem[4]:
+  Trying to prove $equiv for \mem[4] [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[4] [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[4] [2]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[4] [3]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[4] [4]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[4] [5]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[4] [6]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[4] [7]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \mem[5]:
+  Trying to prove $equiv for \mem[5] [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[5] [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[5] [2]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[5] [3]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[5] [4]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[5] [5]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[5] [6]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[5] [7]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \mem[6]:
+  Trying to prove $equiv for \mem[6] [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[6] [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[6] [2]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[6] [3]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[6] [4]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[6] [5]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[6] [6]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[6] [7]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \mem[7]:
+  Trying to prove $equiv for \mem[7] [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[7] [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[7] [2]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[7] [3]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[7] [4]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[7] [5]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[7] [6]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[7] [7]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \mem[8]:
+  Trying to prove $equiv for \mem[8] [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[8] [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[8] [2]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[8] [3]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[8] [4]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[8] [5]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[8] [6]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[8] [7]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \mem[9]:
+  Trying to prove $equiv for \mem[9] [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[9] [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[9] [2]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[9] [3]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[9] [4]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[9] [5]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[9] [6]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[9] [7]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \mem[10]:
+  Trying to prove $equiv for \mem[10] [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[10] [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[10] [2]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[10] [3]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[10] [4]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[10] [5]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[10] [6]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[10] [7]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \mem[11]:
+  Trying to prove $equiv for \mem[11] [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[11] [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[11] [2]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[11] [3]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[11] [4]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[11] [5]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[11] [6]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[11] [7]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \mem[12]:
+  Trying to prove $equiv for \mem[12] [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[12] [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[12] [2]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[12] [3]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[12] [4]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[12] [5]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[12] [6]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[12] [7]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \mem[13]:
+  Trying to prove $equiv for \mem[13] [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[13] [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[13] [2]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[13] [3]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[13] [4]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[13] [5]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[13] [6]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[13] [7]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \mem[14]:
+  Trying to prove $equiv for \mem[14] [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[14] [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[14] [2]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[14] [3]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[14] [4]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[14] [5]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[14] [6]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[14] [7]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \mem[15]:
+  Trying to prove $equiv for \mem[15] [0]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[15] [1]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[15] [2]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[15] [3]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[15] [4]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[15] [5]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[15] [6]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \mem[15] [7]:
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ezsat
+ failed.
+Proved 0 previously unproven $equiv cells.
+
+16. Executing EQUIV_INDUCT pass.
+Found 275 unproven $equiv cells in module equiv:
+  Proving existence of base case for step 1. (52780 clauses over 20610 variables)
+  Proving induction step 1. (111239 clauses over 42962 variables)
+  Proof for induction step holds. Entire workset of 275 cells proven!
+Proved 275 previously unproven $equiv cells.
+
+17. Executing EQUIV_STATUS pass.
+Found 275 $equiv cells in equiv:
+  Of those cells 275 are proven and 0 are unproven.
+  Equivalence successfully proven!
+
+18. Executing EQUIV_STATUS pass.
+Found 275 $equiv cells in equiv:
+  Of those cells 275 are proven and 0 are unproven.
+  Equivalence successfully proven!
+
+End of script. Logfile hash: 65b403b3b3
+Yosys 0.71+140 (git sha1 0aea618d4, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+Time spent: 2% 9x opt_clean (0 sec), 2% 6x opt_expr (0 sec), ...

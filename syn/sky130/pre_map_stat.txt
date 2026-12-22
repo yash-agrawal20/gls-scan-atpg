@@ -1,0 +1,30 @@
+
+5. Printing statistics.
+
+=== apb_fifo ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      481 wires
+      922 wire bits
+       77 public wires
+      486 public wire bits
+       17 ports
+      100 port bits
+      730 cells
+       44   $_ANDNOT_
+      189   $_AND_
+       85   $_DFFE_PN0P_
+        2   $_DFFE_PN1P_
+      128   $_DFFE_PP_
+        9   $_DFF_PN0_
+        1   $_DFF_PN1_
+       90   $_MUX_
+       69   $_NAND_
+       43   $_NOR_
+       14   $_NOT_
+       20   $_ORNOT_
+       27   $_OR_
+        5   $_XNOR_
+        4   $_XOR_
+
