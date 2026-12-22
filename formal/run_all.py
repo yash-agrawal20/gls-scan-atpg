@@ -2,6 +2,7 @@
 
     python formal/run_all.py                 # bmc cover prove bmc_abort prove_abort
     python formal/run_all.py pdr             # any subset (pdr takes ~3 min)
+    python formal/run_all.py xsafe_pdr xsafe_bug_out xsafe_bug_scr   # E4 X-safety (xsafe.sby)
 """
 import os
 import re
@@ -15,12 +16,18 @@ TASKS = sys.argv[1:] or ["bmc", "cover", "prove", "bmc_abort", "prove_abort"]
 ok = True
 for t in TASKS:
     t0 = time.time()
-    p = subprocess.run(["sby", "-f", "-d", f"build/formal/{t}", "formal/apb_fifo.sby", t],
+    # xsafe_<task>: formal/xsafe.sby (E4 X-safety); its bug_* tasks are negative controls
+    sbyf, task = ("formal/xsafe.sby", t[6:]) if t.startswith("xsafe_") else ("formal/apb_fifo.sby", t)
+    p = subprocess.run(["sby", "-f", "-d", f"build/formal/{t}", sbyf, task],
                        cwd=ROOT, capture_output=True, text=True)
     out = p.stdout + p.stderr
     m = re.search(r"DONE \((\w+), rc=(\d+)\)", out)
     status = m.group(1) if m else "ERROR"
-    ok &= status == "PASS"
+    want = "FAIL" if task.startswith("bug_") else "PASS"
+    ok &= status == want
+    if want == "FAIL":
+        m2 = re.search(r"failed assertion .*? at (\S+) step (\d+)", out)
+        status += f" (expected: counterexample at step {m2.group(2)}, {m2.group(1)})" if m2 else " (expected)"
     extra = ""
     if t == "cover":
         # sby lists a few traces and summarises the rest as "and N further traces";

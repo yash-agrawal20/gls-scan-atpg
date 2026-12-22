@@ -9,7 +9,7 @@ SEED     ?= 1
 SEEDS    ?= 20
 PY       ?= python
 
-.PHONY: sim regress mutants synth lec lint formal formal-mutants scan-test dft-report e1 e1-test e1-scan e2 e2-test e2-scan e3 e3-test e3-vectors e3-scan
+.PHONY: sim regress mutants synth lec lint formal formal-mutants scan-test dft-report e1 e1-test e1-scan e2 e2-test e2-scan e3 e3-test e3-vectors e3-scan e4 e4-xsafe-pdr
 sim:
 	$(PY) run.py --mode $(SIM_MODE) --seed $(SEED)
 regress:
@@ -62,3 +62,13 @@ e3-vectors:
 E3_SET ?= loc_tm1
 e3-scan:
 	$(PY) run.py --mode scan --netlist ../build/e3/$(E3_VAR)/apb_fifo.chained.v --module test_scan --tag e3-$(E3_VAR)-$(E3_SET) --tdf ../build/e3/$(E3_VAR)/$(E3_SET).json --test test_scan_01_chain_length --test test_scan_05_tdf_vectors --test test_scan_06_tdf_inject
+
+# E4: scan-mode equivalence / chain integrity / capture proofs (baseline and the E3 `full`
+# variant), plus the X-safety miter (bounded check and both negative controls)
+e4:
+	cd .. && $(PY) formal/scan_equiv.py --mutants 16 --json build/e4/scan_equiv.json
+	cd .. && $(PY) formal/scan_equiv.py --gold build/e3/full/netlist.v --gate build/e3/full/apb_fifo.chained.v --chain build/e3/full/chain.json --out build/e4/scan_equiv_full --json build/e4/scan_equiv_full.json
+	cd .. && $(PY) formal/run_all.py xsafe_bmc xsafe_bug_out xsafe_bug_scr
+# unbounded X-safety (ABC PDR, ~7 min)
+e4-xsafe-pdr:
+	cd .. && $(PY) formal/run_all.py xsafe_pdr

@@ -172,6 +172,15 @@ and defended here, with Fault and the commercial-flow concepts as the reference.
   with SymbiYosys k-induction (with strengthening invariants where induction fails); covers reached.
 - Equivalence of the **scan-inserted netlist with `scan_en=0`/`test_mode=0`** against the pre-scan netlist
   (Yosys equiv / eqy, or an sby miter), i.e. proving scan insertion did not change the function.
+- **Status (2026-12-22): done**, see [e4_formal_signoff.md](e4_formal_signoff.md).
+  - **Property set.** Proven unbounded with k-induction and with PDR (see [formal.md](formal.md)).
+  - **Scan equivalence.** Register-correspondence SAT proofs in three modes: functional
+    (test = shift = tck = 0), shift (chain integrity against `chain.json`) and capture. All
+    three are proven for the osu035 baseline, the E3 `full` variant and the sky130 netlist.
+    20/20, 16/16 and 16/16 scan-insertion mutants are caught, and each mode catches some
+    that the other two miss.
+  - **X-safety.** A two-copy miter proves every output independent of power-up state,
+    unbounded with PDR. Both Stage 7 X bugs are caught as negative controls.
 
 ### E5: Second library + timing GLS (`sky130/`, `sta/`)
 - Re-run synthesis -> LEC -> GLS -> DFT on SkyWater `sky130_fd_sc_hd`; compare area, flop count, fault

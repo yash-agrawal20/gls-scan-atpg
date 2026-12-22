@@ -1,0 +1,37 @@
+# E4: formal X-safety (two-copy miter, formal/xsafe_top.v). From the repo root:
+#   sby -f -d build/formal/xsafe_<task> formal/xsafe.sby <task>
+#   bmc      : outputs independent of power-up state for 12 cycles (all inputs; quick check)
+#   prove    : k-induction (unbounded if the induction step closes)
+#   pdr      : ABC IC3/PDR, unbounded
+#   bug_out  : negative control, XPROP_UNGATED_OUT_DATA (Stage 7 bug): must FAIL
+#   bug_scr  : negative control, XPROP_NO_SCRATCH_RST (Stage 7 bug): must FAIL
+[tasks]
+bmc bmcm good
+prove good
+pdr good
+bug_out bmcm
+bug_scr bmcm
+
+[options]
+bmcm: mode bmc
+bmcm: depth 12
+prove: mode prove
+prove: depth 20
+pdr: mode prove
+multiclock off
+
+[engines]
+bmcm: smtbmc yices
+prove: smtbmc yices
+pdr: abc pdr
+
+[script]
+good: read_verilog -sv apb_fifo.v
+bug_out: read_verilog -sv -DXPROP_UNGATED_OUT_DATA apb_fifo.v
+bug_scr: read_verilog -sv -DXPROP_NO_SCRATCH_RST apb_fifo.v
+read_verilog -formal xsafe_top.v
+prep -top xsafe_top
+
+[files]
+rtl/apb_fifo.v
+formal/xsafe_top.v
