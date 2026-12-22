@@ -1,6 +1,6 @@
 # Mutation check of the RTL testbench
 
-Seed 1. 20/20 mutants killed.
+Seed 1. 21/21 mutants killed.
 
 | ID | Injected bug | Result | Failing tests |
 |---|---|---|---|
@@ -23,4 +23,5 @@ Seed 1. 20/20 mutants killed.
 | M17 | out_valid ignores enable | KILLED | test_05_random_traffic |
 | M18 | PSLVERR raised in WAIT as well as ACCESS | KILLED | test_02_register_rw_and_errors, test_05_random_traffic |
 | M19 | STATUS W1C mask uses the wrong bit for underflow | KILLED | test_04_drain_and_underflow, test_05_random_traffic, test_08_irq_and_w1c |
-| M20 | enable not reset | KILLED | test_01_reset_values, test_02_register_rw_and_errors, test_03_fill_and_overflow, test_04_drain_and_underflow, test_05_random_traffic, test_06_flush_mid_traffic, test_07_almost_full_sweep, test_08_irq_and_w1c |
+| M20 | enable not reset | KILLED | test_01_reset_values, test_02_register_rw_and_errors, test_03_fill_and_overflow, test_04_drain_and_underflow, test_05_random_traffic, test_06_flush_mid_traffic, test_07_almost_full_sweep, test_08_irq_and_w1c, test_09_xcheck_selftest |
+| M21 | out_data not valid-qualified (the Stage 7 fix undone) | KILLED | test_01_reset_values, test_02_register_rw_and_errors, test_03_fill_and_overflow, test_04_drain_and_underflow, test_05_random_traffic, test_06_flush_mid_traffic, test_07_almost_full_sweep, test_08_irq_and_w1c |

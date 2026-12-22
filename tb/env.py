@@ -224,8 +224,28 @@ class Monitor:
             self.log.error(f"[cycle {self.cycles}] {msg}")
         self.errors.append(msg)
 
+    def _x_inputs(self):
+        """Names of DUT inputs that are X/Z in a cycle where their value matters.
+        (Stage 7 finding: sampling X as 0 here would be testbench X-optimism and
+        would hide exactly the integration bugs that experiments x4/x5 show.)"""
+        d = self.dut
+        known = lambda n: val(getattr(d, n)) is not None
+        bad = [n for n in ("presetn",) if not known(n)]
+        if val(d.presetn) != 1:
+            return bad
+        bad += [n for n in ("psel", "in_valid", "out_ready") if not known(n)]
+        if val(d.psel) == 1:
+            bad += [n for n in ("penable", "pwrite", "paddr") if not known(n)]
+            if val(d.pwrite) == 1 and not known("pwdata"):
+                bad.append("pwdata")
+        if val(d.in_valid) == 1 and not known("in_data"):
+            bad.append("in_data")
+        return bad
+
     def _sample_inputs(self) -> Inputs:
         d = self.dut
+        # Don't-care inputs (e.g. paddr while psel=0) may be X; they are only
+        # sampled as 0 after _x_inputs() has confirmed they do not matter.
         g = lambda s: val(s) if val(s) is not None else 0
         return Inputs(presetn=g(d.presetn), psel=g(d.psel), penable=g(d.penable),
                       pwrite=g(d.pwrite), paddr=g(d.paddr), pwdata=g(d.pwdata),
@@ -237,6 +257,10 @@ class Monitor:
             await FallingEdge(d.pclk)
             await ReadOnly()
             self.cycles += 1
+            if self.check_enabled:
+                bad = self._x_inputs()
+                if bad:
+                    self.error(f"X/Z on DUT input(s) {', '.join(bad)} in a cycle where they matter")
             i = self._sample_inputs()
             exp = self.m.outputs(i)
             ev = self.m.events(i)
@@ -257,9 +281,8 @@ class Monitor:
         d = self.dut
         self.stats["cycle_checks"] += 1
         checks = [("pready", exp.pready), ("pslverr", exp.pslverr), ("prdata", exp.prdata),
-                  ("in_ready", exp.in_ready), ("out_valid", exp.out_valid), ("irq", exp.irq)]
-        if exp.out_valid:
-            checks.append(("out_data", exp.out_data))
+                  ("in_ready", exp.in_ready), ("out_valid", exp.out_valid), ("irq", exp.irq),
+                  ("out_data", exp.out_data)]   # every cycle: 0 while out_valid is low
         for name, e in checks:
             got = val(getattr(d, name))
             if e is None:
@@ -280,6 +303,8 @@ class Monitor:
             self.error(f"SB: in_ready={_fmt(d.in_ready)} but CTRL.enable={enable}")
         if val(d.out_valid) != int(bool(enable) and pre_len > 0):
             self.error(f"SB: out_valid={_fmt(d.out_valid)} with enable={enable}, occupancy={pre_len}")
+        if val(d.out_valid) == 0 and val(d.out_data) != 0:
+            self.error(f"SB: out_data={_fmt(d.out_data)} while out_valid=0 (must be 0)")
         dut_pop = val(d.out_valid) == 1 and bool(i.out_ready)
         if dut_pop:
             got = val(d.out_data)

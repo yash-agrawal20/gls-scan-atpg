@@ -8,11 +8,11 @@ Outputs: `syn/apb_fifo_netlist.v` (+ `.json` for the ATPG work), reports in `syn
 | Metric | Value |
 |---|---|
 | RTL | 278 lines (161 non-comment) |
-| Cells | 1,098 |
+| Cells | 1,121 (1,098 before the Stage 7 `out_data` fix) |
 | Flops | 225 = 128 `DFFPOSX1` + 97 `DFFSR` |
-| Area (liberty units) | 212,044 |
+| Area (liberty units) | 215,224 (212,044 before the Stage 7 fix: +1.5 %) |
 | Flop area | 117,440 (55 % of total): `DFFPOSX1` 49,152, `DFFSR` 68,288 |
-| Largest comb. cells | 237 `INVX1`, 181 `OAI21X1`, 143 `MUX2X1`, 103 `NAND2X1`, 99 `NOR2X1` |
+| Largest comb. cells | 250 `INVX1`, 178 `OAI21X1`, 164 `MUX2X1`, 112 `NAND2X1`, 94 `NOR2X1` |
 | `check -assert` | 0 problems |
 
 ## How each reset style mapped
@@ -23,7 +23,7 @@ Outputs: `syn/apb_fifo_netlist.v` (+ `.json` for the ATPG work), reports in `syn
 | Same, reset to 1 (3 flops: `state[0]`, `thr_q[3:2]`) | `DFFSR` with `S = presetn`, `R = 1'b1` | IDLE = `3'b001` and `THR_RESET = 12 = 4'b1100` need set-type flops. |
 | `mem` (no reset, 128 flops) | `DFFPOSX1` | Plain D flop: 384 vs 704 area units each (45 % saving on the storage). |
 | Synchronous `flush` | Logic in front of `D` (no special flop) | osu035 has no sync-clear flop, so the clear becomes AND/mux logic on the D input of the pointer and count flops. Contrast: the async reset uses a dedicated pin and costs no logic. |
-| Write enables (`if (push) mem[wr_ptr] <= ...`) | Most of the 143 `MUX2X1` (feedback mux D = en ? new : Q) | osu035 has no enable flop, so every enable becomes a mux in front of a plain flop. |
+| Write enables (`if (push) mem[wr_ptr] <= ...`) | Most of the 164 `MUX2X1` (feedback mux D = en ? new : Q) | osu035 has no enable flop, so every enable becomes a mux in front of a plain flop. |
 
 The async reset needed **no workaround** here because the library has an async set/reset flop.
 (Not tested here, expected behaviour:) in a library without one, `dfflibmap` cannot map the

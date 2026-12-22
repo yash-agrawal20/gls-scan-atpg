@@ -65,6 +65,8 @@ MUTANTS = [
      "udf_q <= udf_set | (udf_q & ~(wr_status & pwdata[3]));"),
     ("M20", "enable not reset",
      "enable_q <= 1'b0;\n            thr_q", "enable_q <= 1'b1;\n            thr_q"),
+    ("M21", "out_data not valid-qualified (the Stage 7 fix undone)",
+     "assign out_data = mem[rd_ptr] & {8{out_valid}};", "assign out_data = mem[rd_ptr];"),
 ]
 
 

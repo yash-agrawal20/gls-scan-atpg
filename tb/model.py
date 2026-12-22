@@ -138,7 +138,8 @@ class ApbFifoModel:
             pslverr=int(st_access and self.err_q),
             in_ready=self.enable,
             out_valid=out_valid,
-            out_data=self.mem[self.rd_ptr],
+            # valid-qualified output (Stage 7 fix): 0 while out_valid is low
+            out_data=self.mem[self.rd_ptr] if out_valid else 0,
             irq=int((self.status & self.irq_en) != 0),
         )
 

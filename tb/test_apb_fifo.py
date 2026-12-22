@@ -347,3 +347,31 @@ async def test_08_irq_and_w1c(dut):
     await env.apb.write(A_IRQ_EN, 0x1F)
     assert await irq() == 1                             # empty
     await env.finish("test_08_irq_and_w1c")
+
+
+# -----------------------------------------------------------------------------
+@cocotb.test(timeout_time=TEST_TIMEOUT_US, timeout_unit="us")
+async def test_09_xcheck_selftest(dut):
+    """Checker self-test: X on in_valid must be reported by the monitor's X-input
+    check (Stage 7). Passes only if the checker fires; the expected errors are
+    then cleared. (Not expect_fail: that would also pass if the checker were dead.)"""
+    from cocotb.handle import Force, Release
+    from cocotb.types import LogicArray
+    env = await make_env(dut)
+    await ctrl(env, enable=1)
+    await FallingEdge(dut.pclk)
+    # Force: the push driver also writes in_valid every falling edge.
+    dut.in_valid.value = Force(LogicArray("x"))
+    await FallingEdge(dut.pclk)
+    dut.in_valid.value = Release()
+    await env.cycles(1)
+    hits = [e for e in env.mon.errors if "X/Z on DUT input(s) in_valid" in e]
+    assert hits, f"X on in_valid not reported (errors: {env.mon.errors[:3]})"
+    env.log.info(f"X-check fired as expected: {hits[0]}")
+    # The X push also corrupts DUT state (count/ptr X); reset before finishing.
+    env.mon.errors.clear()
+    env.mon.check_enabled = False
+    await env.reset()
+    await env.cycles(2)
+    env.mon.check_enabled = True
+    await env.finish("test_09_xcheck_selftest")

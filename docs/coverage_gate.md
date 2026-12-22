@@ -4,7 +4,7 @@
 
 | Bin | Hits |
 |---|---|
-| level.count_0 | 34447 |
+| level.count_0 | 34667 |
 | level.count_1 | 13289 |
 | level.count_2 | 4084 |
 | level.count_3 | 3735 |
@@ -21,7 +21,7 @@
 | level.count_14 | 3429 |
 | level.count_15 | 11469 |
 | level.count_16 | 18173 |
-| level.empty | 34447 |
+| level.empty | 34667 |
 | level.full | 18173 |
 | level.almost_full | 56146 |
 | level.almost_full_not_full | 37973 |
@@ -40,7 +40,7 @@
 | status.underflow.w1c_clear | 209 |
 | status.underflow.set_and_w1c_same_cycle | 104 |
 | apb.read.CTRL | 1682 |
-| apb.write.CTRL | 1916 |
+| apb.write.CTRL | 1936 |
 | apb.read.STATUS | 7625 |
 | apb.write.STATUS | 2137 |
 | apb.read.COUNT | 2145 |

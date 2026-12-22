@@ -246,9 +246,16 @@ module apb_fifo (
         if (push) mem[wr_ptr] <= in_data;
     end
 
-    // First-word fall-through: the head entry is always on out_data.
-    // out_data is only meaningful while out_valid is high.             [D9]
+    // First-word fall-through: the head entry is on out_data while out_valid.
+    // Valid-qualified (Stage 7 fix, docs/xprop_study.md): while out_valid is
+    // low, out_data is 0 instead of a stale or never-written (X) entry. Cost:
+    // 8 AND gates. XPROP_UNGATED_OUT_DATA restores the original output for
+    // the X study only.                                                 [D9]
+`ifdef XPROP_UNGATED_OUT_DATA
     assign out_data = mem[rd_ptr];
+`else
+    assign out_data = mem[rd_ptr] & {8{out_valid}};
+`endif
 
     // Pointers and count: async reset, synchronous flush.               [D4]
     always @(posedge pclk or negedge presetn) begin

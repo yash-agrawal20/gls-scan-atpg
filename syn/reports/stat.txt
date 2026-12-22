@@ -6,30 +6,29 @@
         +----------Local Count, excluding submodules.
         |        +-Local Area, excluding submodules.
         |        | 
-      871        - wires
-     1157        - wire bits
+      894        - wires
+     1180        - wire bits
        49        - public wires
       331        - public wire bits
        17        - ports
       100        - port bits
-     1098   212044 cells
-       15     1920   AND2X1
-       40     5120   AOI21X1
-       31     4960   AOI22X1
+     1121   215224 cells
+       11     1408   AND2X1
+       41     5248   AOI21X1
+       10     1600   AOI22X1
       128    49152   DFFPOSX1
        97    68288   DFFSR
-      237    15168   INVX1
-      143    27456   MUX2X1
-      103     9888   NAND2X1
-        6      864   NAND3X1
-       99     9504   NOR2X1
-        2      512   NOR3X1
-      181    16652   OAI21X1
-        4      640   OAI22X1
-        8     1024   OR2X1
+      250    16000   INVX1
+      164    31488   MUX2X1
+      112    10752   NAND2X1
+       12     1728   NAND3X1
+       94     9024   NOR2X1
+        3      768   NOR3X1
+      178    16376   OAI21X1
+       13     2080   OAI22X1
+        5      640   OR2X1
         3      672   XNOR2X1
-        1      224   XOR2X1
 
-   Chip area for module '\apb_fifo': 212044.000000
-     of which used for sequential elements: 117440.000000 (55.38%)
+   Chip area for module '\apb_fifo': 215224.000000
+     of which used for sequential elements: 117440.000000 (54.57%)
 

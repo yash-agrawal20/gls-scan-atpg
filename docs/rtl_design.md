@@ -118,11 +118,12 @@ uninitialised flop in RTL (X until written) against the gate level. It is used o
 - `mem[0:15]` has no reset (area: in osu035 a `DFFPOSX1` is 384 area units and a `DFFSR` 704, so
   the 128 storage flops cost 49,152 instead of 90,112, a 45 % saving on the storage; see Stage 4). It is safe **functionally** because an entry can only become visible
   (`out_valid`) after it has been written.
-- `out_data = mem[rd_ptr]` is combinational (first-word fall-through: the head is visible without
-  a read request). Consequence: while the FIFO is empty, `out_data` shows a stale or never-written
-  entry, which is **X** after power-up. That is allowed by the valid/ready protocol (data is
-  only meaningful with valid), but it is a classic GLS and X-propagation finding. Stage 7 decides
-  between leaving it (a waiver: protocol-qualified) and gating it (`out_data & {8{out_valid}}`).
+- `out_data` is combinational from `mem[rd_ptr]` (first-word fall-through: the head is visible
+  without a read request). As first written (`out_data = mem[rd_ptr]`), an empty FIFO showed a stale
+  or never-written entry, which is **X** after power-up. The valid/ready protocol allows that (data is
+  only meaningful with valid), but Stage 7 measured it in RTL and GLS and chose to **valid-qualify**
+  the output (`mem[rd_ptr] & {8{out_valid}}`: 0 while `out_valid` is low). Cost +23 cells (+1.5 % area).
+  See `docs/xprop_study.md` (x1). `XPROP_UNGATED_OUT_DATA` restores the original for the study.
 - For DFT, non-reset storage is an X source at scan capture. That is handled in E3 (X-bounding).
 
 ## Verification hooks
@@ -130,4 +131,4 @@ uninitialised flop in RTL (X until written) against the gate level. It is used o
 - The testbench (`tb/`) touches only top-level ports, so it runs unchanged on the netlists.
 - The reference model (`tb/model.py`) implements D1-D9 cycle-accurately; a separate spec-level
   scoreboard (FIFO order, register shadow, handshake rules) does not use the model.
-- Mutation check (`gls/mutants.py`): 20 injected bugs, each required to fail the regression.
+- Mutation check (`gls/mutants.py`): 21 injected bugs, each required to fail the regression.
