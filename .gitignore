@@ -1,0 +1,10 @@
+.venv/
+build/
+__pycache__/
+*.pyc
+results.xml
+*.vcd
+*.fst
+*.fst.hier
+sim_build/
+dft/out/**/*.raw_tv.json
