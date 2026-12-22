@@ -41,7 +41,9 @@ from cocotb.triggers import FallingEdge, ReadOnly, Timer
 
 HERE = os.path.abspath(os.path.dirname(__file__))
 OUT = os.path.join(HERE, "..", "dft", "out")
-CHAIN_JSON = os.path.join(OUT, "apb_fifo.chain.json")
+# SCAN_DIR: an E3 variant's directory (chained netlist + chain.json), see dft/e3_scan.py
+SCAN_DIR = os.environ.get("SCAN_DIR")
+CHAIN_JSON = os.path.join(SCAN_DIR, "chain.json") if SCAN_DIR else os.path.join(OUT, "apb_fifo.chain.json")
 TV_JSON = os.environ.get("SCAN_TV_JSON") or os.path.join(OUT, "apb_fifo.tv.json")
 MAX_VECTORS = int(os.environ.get("SCAN_MAX_VECTORS", "0"))       # 0 = all
 INJECT_N = int(os.environ.get("SCAN_INJECT_N", "40"))            # faults for test 04
@@ -63,6 +65,8 @@ async def enter_test_mode(dut):
     """Reset functionally, then switch to test mode with both clocks low."""
     for n in FUNC_INPUTS:
         getattr(dut, n).value = 0
+    if hasattr(dut, "test_mode"):       # E3 variants: the pin is 0; in test the core sees
+        dut.test_mode.value = 0         # its input boundary cell, which the vector loads
     dut.pclk.value = 0
     dut.tck.value = 0
     dut.test.value = 0
@@ -291,7 +295,10 @@ async def apply_tdf(dut, load, scheme, sin_launch):
     for t in range(L):
         dut.sin.value = load[L - 1 - t]
         await FallingEdge(dut.tck)
-    if scheme == "LOS":
+    if scheme == "SA":                      # stuck-at: one capture clock
+        dut.shift.value = 0
+        await FallingEdge(dut.tck)
+    elif scheme == "LOS":
         dut.sin.value = sin_launch          # launch: the last shift edge
         await FallingEdge(dut.tck)
         dut.shift.value = 0                 # capture
@@ -333,7 +340,8 @@ async def test_scan_05_tdf_vectors(dut):
     for idx, sample, n in fails[:10]:
         dut._log.error(f"vector {idx}: {n} bits differ, e.g. (bit, expected, got) {sample}")
     assert not fails, f"{len(fails)}/{len(vecs)} {js['scheme']} vectors failed"
-    dut._log.info(f"{len(vecs)} {js['scheme']} transition vectors x {len(chain)} captured bits matched "
+    kind = "stuck-at" if js["scheme"] == "SA" else f"{js['scheme']} transition"
+    dut._log.info(f"{len(vecs)} {kind} vectors x {len(chain)} captured bits matched "
                   f"({len(vecs) * len(chain)} bit compares; {os.path.basename(TDF_JSON)})")
 
 
@@ -374,4 +382,5 @@ async def test_scan_06_tdf_inject(dut):
     assert len(unmapped) < len(picks) // 2, f"fault sites not found: {unmapped[:10]}"
     assert not missed, f"{len(missed)}/{len(picks)} transition faults escaped: {missed[:8]}"
     n = len(picks) - len(unmapped)
-    dut._log.info(f"{n}/{n} injected {js['scheme']} transition faults detected through the scan chain")
+    kind = "stuck-at" if js["scheme"] == "SA" else f"{js['scheme']} transition"
+    dut._log.info(f"{n}/{n} injected {kind} faults detected through the scan chain")

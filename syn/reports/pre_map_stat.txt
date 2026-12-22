@@ -5,10 +5,10 @@
 
         +----------Local Count, excluding submodules.
         | 
-      468 wires
-      821 wire bits
-       64 public wires
-      385 public wire bits
+      481 wires
+      922 wire bits
+       77 public wires
+      486 public wire bits
        17 ports
       100 port bits
       730 cells

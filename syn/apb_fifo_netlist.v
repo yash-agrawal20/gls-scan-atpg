@@ -901,12 +901,12 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
   wire [7:0] \mem[8] ;
   wire [7:0] \mem[9] ;
   wire ovf_q;
+  wire rd_cap;
   wire [3:0] rd_ptr;
   wire [31:0] rdata_q;
   wire [31:0] scratch_q;
   wire [4:0] sel_q;
   wire st_access;
-  wire st_wait;
   wire [2:0] state;
   wire [2:0] state_nxt;
   wire [3:0] thr_q;
@@ -1019,12 +1019,12 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
   OAI21X1 _0866_ (
     .A(_0617_),
     .B(_0620_),
-    .C(st_wait),
+    .C(rd_cap),
     .Y(_0621_)
   );
   OAI21X1 _0867_ (
     .A(_0520_),
-    .B(st_wait),
+    .B(rd_cap),
     .C(_0621_),
     .Y(_0215_)
   );
@@ -1043,12 +1043,12 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0623_)
   );
   NAND2X1 _0871_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0623_),
     .Y(_0624_)
   );
   OAI21X1 _0872_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0521_),
     .C(_0624_),
     .Y(_0214_)
@@ -1089,7 +1089,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0631_)
   );
   INVX1 _0880_ (
-    .A(st_wait),
+    .A(rd_cap),
     .Y(pready)
   );
   NAND2X1 _0881_ (
@@ -1123,7 +1123,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0636_)
   );
   OAI21X1 _0887_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0523_),
     .C(_0636_),
     .Y(_0212_)
@@ -2419,7 +2419,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0786_)
   );
   OAI21X1 _1137_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0565_),
     .C(_0786_),
     .Y(_0139_)
@@ -2449,7 +2449,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0790_)
   );
   OAI21X1 _1142_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0566_),
     .C(_0790_),
     .Y(_0138_)
@@ -2529,7 +2529,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0802_)
   );
   OAI21X1 _1156_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0567_),
     .C(_0802_),
     .Y(_0137_)
@@ -2563,7 +2563,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0806_)
   );
   OAI21X1 _1162_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0568_),
     .C(_0806_),
     .Y(_0136_)
@@ -2608,7 +2608,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0812_)
   );
   OAI21X1 _1170_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0569_),
     .C(_0812_),
     .Y(_0135_)
@@ -2681,7 +2681,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0819_)
   );
   OAI21X1 _1183_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0570_),
     .C(_0819_),
     .Y(_0131_)
@@ -2692,7 +2692,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0820_)
   );
   OAI21X1 _1185_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0571_),
     .C(_0820_),
     .Y(_0130_)
@@ -2703,7 +2703,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0821_)
   );
   OAI21X1 _1187_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0572_),
     .C(_0821_),
     .Y(_0129_)
@@ -2714,7 +2714,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0822_)
   );
   OAI21X1 _1189_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0573_),
     .C(_0822_),
     .Y(_0128_)
@@ -2729,7 +2729,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0548_)
   );
   OAI21X1 _1192_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0574_),
     .C(_0823_),
     .Y(_0127_)
@@ -2740,7 +2740,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0824_)
   );
   OAI21X1 _1194_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0575_),
     .C(_0824_),
     .Y(_0126_)
@@ -2751,7 +2751,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0825_)
   );
   OAI21X1 _1196_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0576_),
     .C(_0825_),
     .Y(_0125_)
@@ -2762,7 +2762,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0826_)
   );
   OAI21X1 _1198_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0577_),
     .C(_0826_),
     .Y(_0124_)
@@ -2773,7 +2773,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0827_)
   );
   OAI21X1 _1200_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0578_),
     .C(_0827_),
     .Y(_0123_)
@@ -2788,7 +2788,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0549_)
   );
   OAI21X1 _1203_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0579_),
     .C(_0828_),
     .Y(_0122_)
@@ -2799,7 +2799,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0829_)
   );
   OAI21X1 _1205_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0580_),
     .C(_0829_),
     .Y(_0121_)
@@ -2810,7 +2810,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0830_)
   );
   OAI21X1 _1207_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0581_),
     .C(_0830_),
     .Y(_0120_)
@@ -2821,7 +2821,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0831_)
   );
   OAI21X1 _1209_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0582_),
     .C(_0831_),
     .Y(_0119_)
@@ -2832,7 +2832,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0832_)
   );
   OAI21X1 _1211_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0583_),
     .C(_0832_),
     .Y(_0118_)
@@ -2847,7 +2847,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0550_)
   );
   OAI21X1 _1214_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0584_),
     .C(_0833_),
     .Y(_0117_)
@@ -2858,7 +2858,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0834_)
   );
   OAI21X1 _1216_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0585_),
     .C(_0834_),
     .Y(_0116_)
@@ -2869,7 +2869,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0835_)
   );
   OAI21X1 _1218_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0586_),
     .C(_0835_),
     .Y(_0115_)
@@ -2880,7 +2880,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0836_)
   );
   OAI21X1 _1220_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0587_),
     .C(_0836_),
     .Y(_0114_)
@@ -2891,7 +2891,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0837_)
   );
   OAI21X1 _1222_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0588_),
     .C(_0837_),
     .Y(_0113_)
@@ -2906,7 +2906,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0551_)
   );
   OAI21X1 _1225_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0589_),
     .C(_0838_),
     .Y(_0112_)
@@ -2917,7 +2917,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0839_)
   );
   OAI21X1 _1227_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0590_),
     .C(_0839_),
     .Y(_0111_)
@@ -2928,7 +2928,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0840_)
   );
   OAI21X1 _1229_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0591_),
     .C(_0840_),
     .Y(_0110_)
@@ -2939,7 +2939,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(_0841_)
   );
   OAI21X1 _1231_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(_0592_),
     .C(_0841_),
     .Y(_0109_)
@@ -5153,7 +5153,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .Y(state_nxt[2])
   );
   NOR2X1 _1655_ (
-    .A(st_wait),
+    .A(rd_cap),
     .B(penable),
     .Y(_0479_)
   );
@@ -5805,7 +5805,7 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
   DFFSR _1781_ (
     .CLK(pclk),
     .D(state_nxt[1]),
-    .Q(st_wait),
+    .Q(rd_cap),
     .R(presetn),
     .S(1'h1)
   );
@@ -6906,5 +6906,5 @@ module apb_fifo(pclk, presetn, psel, penable, pwrite, paddr, pwdata, prdata, pre
     .S(1'h1)
   );
   assign count[4] = full;
-  assign state[2:1] = { st_access, st_wait };
+  assign state[2:1] = { st_access, rd_cap };
 endmodule

@@ -12,7 +12,9 @@ source "$REPO/dft/fault_env.sh"
 W="${FAULT_WORK:-$HOME/tools/apb_dft}"   # override to run steps in parallel
 mkdir -p "$W"
 cd "$W"
-cp "$REPO/syn/apb_fifo_netlist.v"           apb_fifo.nl.v
+# E3: NETLIST / OUTDIR (repo-relative) select another netlist, e.g. a test-mode variant
+NETLIST="${NETLIST:-syn/apb_fifo_netlist.v}"; OUTDIR="${OUTDIR:-dft/out}"
+cp "$REPO/$NETLIST"                         apb_fifo.nl.v
 cp "$REPO/lib/osu035/osu035_stdcells.lib"   cells.lib
 cp "$REPO/lib/osu035/osu035_stdcells.v"     cells.v
 cp "$REPO/lib/osu035/config.yml"            scl.yml
@@ -89,10 +91,10 @@ for s in $STEPS; do
   esac
 done
 
-mkdir -p "$REPO/dft/out"
+mkdir -p "$REPO/$OUTDIR"
 for f in apb_fifo.atpg.log apb_fifo.cut.v apb_fifo.tv.json apb_fifo.raw_tv.json apb_fifo.tv.svf apb_fifo.faults.yml \
          apb_fifo.coverage.yml apb_fifo.chained.v apb_fifo.chained.v.tb.sv.log apb_fifo.jtag.v \
          apb_fifo.jtag.v.tb.sv.log apb_fifo.vec.bin apb_fifo.out.bin; do
-  [ -f "$f" ] && cp "$f" "$REPO/dft/out/"
+  [ -f "$f" ] && cp "$f" "$REPO/$OUTDIR/"
 done
-log "results copied to dft/out/"
+log "results copied to $OUTDIR/"

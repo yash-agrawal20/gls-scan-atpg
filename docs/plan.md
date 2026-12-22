@@ -155,6 +155,17 @@ and defended here, with Fault and the commercial-flow concepts as the reference.
 - Fixes in RTL behind a `test_mode` input: async reset controllable in test mode, X-bounding of the
   non-reset storage at observe points, and one or two test points chosen from E1's hard-fault list.
 - Measure: DRC violations before and after, stuck-at and TDF coverage before and after, and the area cost.
+- **Status (2026-12-22): done**, see [dft_rules.md](dft_rules.md).
+  - **DRC.** Seven rules: CLK, RST, SEQ, LOOP, DRV, CONST, and a dynamic three-valued XSAFE
+    check. Each of six seeded violations trips exactly its own rule, and the shipped design
+    is clean. Every async reset already comes from `presetn`, so no reset fix was needed.
+  - **Fixes.** The test points were chosen from E2's untestable-fault classes rather than
+    E1's list (E1 reached 100 % stuck-at): launch registers for the held inputs, plus a
+    read-data observe point.
+  - **Measured.** Six variants, each LEC-proven unchanged in functional mode and measured
+    with two pattern sets (test_mode = 1 and 0). The chosen variant reaches 90.58 % LOC-hold
+    TDF coverage, up from 78.22 %, for +8.8 % area, with stuck-at still at 100 %. It went
+    through Fault chain insertion and Icarus replay.
 
 ### E4: Formal sign-off (`formal/`)
 - SVA property set (protocol, FIFO invariants, register semantics, irq equation) proven **unbounded**

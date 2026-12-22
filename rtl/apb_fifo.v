@@ -42,6 +42,12 @@ module apb_fifo (
     input  wire        out_ready,
 
     output wire        irq
+`ifdef DFT_TM
+    ,
+    // E3 test-mode input: 0 in functional operation; 1 in scan test, where it
+    // switches in the launch registers and the read-data observe point. [D10]
+    input  wire        test_mode
+`endif
 );
 
     // -------------------------------------------------------------------------
@@ -50,8 +56,48 @@ module apb_fifo (
     localparam [3:0] THR_RESET = 4'd12;          // [D6] almost_full at 12 of 16
 
     // Register-select index (one bit per register, one-hot); equals the word
-    // index paddr[4:2] of the register.
+    // index c_paddr[4:2] of the register.
     localparam R_CTRL = 0, R_STATUS = 1, R_COUNT = 2, R_IRQ_EN = 3, R_SCRATCH = 4;
+
+    // =========================================================================
+    // 0. Core inputs                                                    [D10]
+    //    The logic below reads c_<input>. Normally c_<input> IS the pin. In the
+    //    E3 test-mode variants (docs/dft_rules.md) selected groups get a launch
+    //    register: in test mode the core sees the register, which is loaded by
+    //    the scan chain (V1) and then takes the pin value on the launch clock,
+    //    so launch-on-capture can launch transitions from inputs that the scan
+    //    wrapper's boundary cells hold constant. The registers have no reset:
+    //    in functional mode (test_mode=0) the mux blocks them, so their power-up
+    //    X never reaches the core (X-bounding).
+    // =========================================================================
+`ifdef DFT_LAUNCH_CTRL
+    reg  [4:0] lch_ctrl_q;
+    always @(posedge pclk) lch_ctrl_q <= {psel, penable, pwrite, in_valid, out_ready};
+    wire [4:0] c_ctrl = test_mode ? lch_ctrl_q : {psel, penable, pwrite, in_valid, out_ready};
+`else
+    wire [4:0] c_ctrl = {psel, penable, pwrite, in_valid, out_ready};
+`endif
+`ifdef DFT_LAUNCH_ADDR
+    reg  [7:0] lch_addr_q;
+    always @(posedge pclk) lch_addr_q <= paddr;
+    wire [7:0] c_paddr = test_mode ? lch_addr_q : paddr;
+`else
+    wire [7:0] c_paddr = paddr;
+`endif
+`ifdef DFT_LAUNCH_DATA
+    reg  [39:0] lch_data_q;
+    always @(posedge pclk) lch_data_q <= {pwdata, in_data};
+    wire [39:0] c_data = test_mode ? lch_data_q : {pwdata, in_data};
+`else
+    wire [39:0] c_data = {pwdata, in_data};
+`endif
+    wire        c_psel    = c_ctrl[4];
+    wire        c_penable = c_ctrl[3];
+    wire        c_pwrite  = c_ctrl[2];
+    wire        c_in_valid  = c_ctrl[1];
+    wire        c_out_ready = c_ctrl[0];
+    wire [31:0] c_pwdata  = c_data[39:8];
+    wire [7:0]  c_in_data = c_data[7:0];
 
     // =========================================================================
     // 1. APB slave state machine: one-hot, three states        [D1]
@@ -74,10 +120,10 @@ module apb_fifo (
 
     always @(*) begin
         case (state)
-            S_IDLE:   state_nxt = (psel && !penable) ? S_WAIT   : S_IDLE;
+            S_IDLE:   state_nxt = (c_psel && !c_penable) ? S_WAIT   : S_IDLE;
             // A master that drops PSEL/PENABLE mid-transfer (protocol error)
             // aborts the transfer: nothing is written.
-            S_WAIT:   state_nxt = (psel &&  penable) ? S_ACCESS : S_IDLE;
+            S_WAIT:   state_nxt = (c_psel &&  c_penable) ? S_ACCESS : S_IDLE;
             // The cycle after ACCESS is either idle or the SETUP phase of a
             // back-to-back transfer; S_IDLE handles both.
             S_ACCESS: state_nxt = S_IDLE;
@@ -96,8 +142,8 @@ module apb_fifo (
     // =========================================================================
     // 2. Address decode: casez priority encoder                 [D2]
     //    Item order is the priority (casez takes the first match):
-    //      1. unaligned address (paddr[1:0] != 0)  -> error
-    //      2. register window 0x00-0x1F            -> word index paddr[4:2]
+    //      1. unaligned address (c_paddr[1:0] != 0)  -> error
+    //      2. register window 0x00-0x1F            -> word index c_paddr[4:2]
     //      3. anything else                        -> error
     //    The window pattern also matches unaligned addresses (e.g. 0x11 would
     //    select SCRATCH), so item 1 MUST come first: the priority is functional.
@@ -110,11 +156,11 @@ module apb_fifo (
         addr_err = 1'b0;
         // Overlap between items 1 and 2 is the intended priority (see above).
         /* verilator lint_off CASEOVERLAP */
-        casez (paddr)
+        casez (c_paddr)
             8'b????_???1,
             8'b????_??1?: addr_err = 1'b1;              // not word aligned
             8'b000?_????: begin                         // 0x00-0x1F window
-                case (paddr[4:2])
+                case (c_paddr[4:2])
                     3'd0:    sel[R_CTRL]    = 1'b1;     // 0x00
                     3'd1:    sel[R_STATUS]  = 1'b1;     // 0x04
                     3'd2:    sel[R_COUNT]   = 1'b1;     // 0x08
@@ -143,7 +189,7 @@ module apb_fifo (
     reg [31:0] rdata_q;
 
     // A write commits on the clock edge at the end of S_ACCESS.
-    wire wr_fire    = st_access & psel & penable & pwrite & ~err_q;
+    wire wr_fire    = st_access & c_psel & c_penable & c_pwrite & ~err_q;
     wire wr_ctrl    = wr_fire & sel_q[R_CTRL];
     wire wr_status  = wr_fire & sel_q[R_STATUS];
     wire wr_irq_en  = wr_fire & sel_q[R_IRQ_EN];
@@ -151,7 +197,7 @@ module apb_fifo (
     // COUNT is read-only: a write to it is accepted (no PSLVERR) and ignored.
 
     // Self-clearing flush: a pulse in the write cycle itself, no storage. [D4]
-    wire flush = wr_ctrl & pwdata[1];
+    wire flush = wr_ctrl & c_pwdata[1];
 
     // FIFO state (declared here because STATUS reads it)
     reg  [3:0] wr_ptr, rd_ptr;
@@ -164,10 +210,10 @@ module apb_fifo (
     wire [4:0] status = {udf_q, ovf_q, almost_full, full, empty};
 
     // Event detection for the sticky bits                              [D7]
-    //   overflow : a push attempt (in_valid while in_ready) while full: dropped.
-    //   underflow: a pop attempt (out_ready) while enabled and empty.
-    wire ovf_set = enable_q & in_valid & full;
-    wire udf_set = enable_q & out_ready & empty;
+    //   overflow : a push attempt (c_in_valid while in_ready) while full: dropped.
+    //   underflow: a pop attempt (c_out_ready) while enabled and empty.
+    wire ovf_set = enable_q & c_in_valid & full;
+    wire udf_set = enable_q & c_out_ready & empty;
 
     always @(posedge pclk or negedge presetn) begin
         if (!presetn) begin
@@ -178,14 +224,14 @@ module apb_fifo (
             irq_en_q <= 5'd0;
         end else begin
             if (wr_ctrl) begin
-                enable_q <= pwdata[0];
-                thr_q    <= pwdata[7:4];
+                enable_q <= c_pwdata[0];
+                thr_q    <= c_pwdata[7:4];
             end
             if (wr_irq_en)
-                irq_en_q <= pwdata[4:0];
+                irq_en_q <= c_pwdata[4:0];
             // Set wins over a same-cycle W1C clear, so no event is lost.  [D7]
-            ovf_q <= ovf_set | (ovf_q & ~(wr_status & pwdata[3]));
-            udf_q <= udf_set | (udf_q & ~(wr_status & pwdata[4]));
+            ovf_q <= ovf_set | (ovf_q & ~(wr_status & c_pwdata[3]));
+            udf_q <= udf_set | (udf_q & ~(wr_status & c_pwdata[4]));
         end
     end
 
@@ -193,12 +239,12 @@ module apb_fifo (
     // the X-propagation study (Stage 7) only.                          [D8]
 `ifdef XPROP_NO_SCRATCH_RST
     always @(posedge pclk) begin
-        if (wr_scratch) scratch_q <= pwdata;
+        if (wr_scratch) scratch_q <= c_pwdata;
     end
 `else
     always @(posedge pclk or negedge presetn) begin
         if (!presetn)        scratch_q <= 32'd0;
-        else if (wr_scratch) scratch_q <= pwdata;
+        else if (wr_scratch) scratch_q <= c_pwdata;
     end
 `endif
 
@@ -211,15 +257,26 @@ module apb_fifo (
         | ({32{sel[R_SCRATCH]}} & scratch_q);
 
     // Capture decode + read data in S_WAIT.                            [D3]
+    // DFT_OBS_RDATA (E3 observe point, docs/dft_rules.md): in test mode the
+    // read-data register captures the read mux on every clock, for reads and
+    // writes alike, so the register/status logic behind the mux is observable
+    // in the cycle after launch without a full SETUP/WAIT APB sequence.
+`ifdef DFT_OBS_RDATA
+    wire rd_cap  = st_wait | test_mode;
+    wire rd_zero = c_pwrite & ~test_mode;
+`else
+    wire rd_cap  = st_wait;
+    wire rd_zero = c_pwrite;
+`endif
     always @(posedge pclk or negedge presetn) begin
         if (!presetn) begin
             sel_q   <= 5'd0;
             err_q   <= 1'b0;
             rdata_q <= 32'd0;
-        end else if (st_wait) begin
+        end else if (rd_cap) begin
             sel_q   <= sel;
             err_q   <= addr_err;
-            rdata_q <= pwrite ? 32'd0 : rd_mux;   // error reads return 0 (sel=0)
+            rdata_q <= rd_zero ? 32'd0 : rd_mux;    // error reads return 0 (sel=0)
         end
     end
 
@@ -234,17 +291,23 @@ module apb_fifo (
     assign in_ready  = enable_q;                 // does not drop when full
     assign out_valid = enable_q & ~empty;
 
-    wire push = in_valid & in_ready & ~full;     // accepted and stored
-    wire pop  = out_valid & out_ready;
+    wire push = c_in_valid & in_ready & ~full;     // accepted and stored
+    wire pop  = out_valid & c_out_ready;
 
     // Storage: plain flops, deliberately NOT reset (area).              [D9]
     // An entry is only observable after it has been written, but at power-up
     // every entry (and therefore out_data while empty) is X.
     reg [7:0] mem [0:15];
 
+`ifdef DRC_BUG_GATED_CLK
+    // E3 seeded DFT violation (rule CLK): storage clocked by a gated clock.
+    wire mem_clk = pclk & push;
+    always @(posedge mem_clk) mem[wr_ptr] <= c_in_data;
+`else
     always @(posedge pclk) begin
-        if (push) mem[wr_ptr] <= in_data;
+        if (push) mem[wr_ptr] <= c_in_data;
     end
+`endif
 
     // First-word fall-through: the head entry is on out_data while out_valid.
     // Valid-qualified (Stage 7 fix, docs/xprop_study.md): while out_valid is
@@ -258,8 +321,15 @@ module apb_fifo (
 `endif
 
     // Pointers and count: async reset, synchronous flush.               [D4]
-    always @(posedge pclk or negedge presetn) begin
-        if (!presetn) begin
+`ifdef DRC_BUG_LOGIC_RESET
+    // E3 seeded DFT violation (rule RST): flush used as an async reset, so
+    // the reset pin is driven by internal logic and fires during capture.
+    wire ptr_rst_n = presetn & ~flush;
+`else
+    wire ptr_rst_n = presetn;
+`endif
+    always @(posedge pclk or negedge ptr_rst_n) begin
+        if (!ptr_rst_n) begin
             wr_ptr <= 4'd0;
             rd_ptr <= 4'd0;
             count  <= 5'd0;
@@ -278,7 +348,21 @@ module apb_fifo (
     // =========================================================================
     // 5. Interrupt
     // =========================================================================
+`ifdef DRC_BUG_LATCH
+    // E3 seeded DFT violation (rule SEQ): a level-sensitive latch on irq.
+    reg irq_lat;
+    always @(*) if (pclk) irq_lat = |(status & irq_en_q);
+    assign irq = irq_lat;
+`elsif DRC_BUG_COMB_LOOP
+    // E3 seeded DFT violation (rule LOOP): a cross-coupled NAND pair (an
+    // unclocked SR latch) set by overflow, cleared by underflow.
+    wire lp_q, lp_qn;
+    assign lp_q  = ~(~ovf_q & lp_qn);
+    assign lp_qn = ~(~udf_q & lp_q);
+    assign irq = |(status & irq_en_q) | (lp_q & irq_en_q[3]);
+`else
     assign irq = |(status & irq_en_q);
+`endif
 
     // =========================================================================
     // 6. Formal properties (SymbiYosys only; FORMAL is never defined for

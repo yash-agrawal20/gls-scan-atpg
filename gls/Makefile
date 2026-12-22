@@ -9,7 +9,7 @@ SEED     ?= 1
 SEEDS    ?= 20
 PY       ?= python
 
-.PHONY: sim regress mutants synth lec lint formal formal-mutants scan-test dft-report e1 e1-test e1-scan e2 e2-test e2-scan
+.PHONY: sim regress mutants synth lec lint formal formal-mutants scan-test dft-report e1 e1-test e1-scan e2 e2-test e2-scan e3 e3-test e3-vectors e3-scan
 sim:
 	$(PY) run.py --mode $(SIM_MODE) --seed $(SEED)
 regress:
@@ -49,3 +49,16 @@ e2:
 E2_TDF ?= loc
 e2-scan:
 	$(PY) run.py --mode scan --module test_scan --tdf ../build/e2/$(E2_TDF).tdf.json --test test_scan_05_tdf_vectors --test test_scan_06_tdf_inject
+# E3: DRC + test-mode variants (synth, DRC, LEC, coverage) -> docs/e3_dft_results.md
+e3-test:
+	cd .. && $(PY) -m pytest dft/test_drc.py -q
+e3:
+	cd .. && $(PY) dft/e3.py
+# after Fault cut+chain of the variant in WSL and dft/chain_map.py (see docs/dft_rules.md)
+E3_VAR ?= full
+e3-vectors:
+	cd .. && $(PY) dft/e3_scan.py $(E3_VAR)
+# replay one pattern set (E3_SET = sa_tm1 | loc_tm1 | sa_tm0 | loc_tm0) on the variant's chain
+E3_SET ?= loc_tm1
+e3-scan:
+	$(PY) run.py --mode scan --netlist ../build/e3/$(E3_VAR)/apb_fifo.chained.v --module test_scan --tag e3-$(E3_VAR)-$(E3_SET) --tdf ../build/e3/$(E3_VAR)/$(E3_SET).json --test test_scan_01_chain_length --test test_scan_05_tdf_vectors --test test_scan_06_tdf_inject

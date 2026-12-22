@@ -77,10 +77,19 @@ def main():
     ap.add_argument("--cov-dir")
     ap.add_argument("--tv", help="scan tests: test-vector JSON to replay (sets SCAN_TV_JSON)")
     ap.add_argument("--tdf", help="scan tests: E2 transition-vector JSON (sets SCAN_TDF_JSON)")
+    ap.add_argument("--netlist", help="gate/scan: simulate this netlist instead of the default "
+                    "(e.g. an E3 variant); scan mode also reads <dir>/chain.json (SCAN_DIR)")
+    ap.add_argument("--tag", help="build directory name under build/sim")
     a = ap.parse_args()
-    runner, bdir = build(a.mode, a.define, a.waves)
+    srcs, knobs = None, {}
+    if a.netlist:
+        assert a.mode in ("gate", "scan"), "--netlist needs --mode gate or scan"
+        srcs = [Path(a.netlist).resolve(), LIB / "osu035_stdcells.v"]
+        if a.mode == "scan":
+            knobs["SCAN_DIR"] = str(Path(a.netlist).resolve().parent)
+    runner, bdir = build(a.mode, a.define, a.waves, sources=srcs, tag=a.tag)
     # test knobs the simulator process must see (it does not inherit this environment)
-    knobs = {k: v for k, v in os.environ.items() if k.startswith("SCAN_") or k == "RANDOM_TXNS"}
+    knobs.update({k: v for k, v in os.environ.items() if k.startswith("SCAN_") or k == "RANDOM_TXNS"})
     if a.tv:
         knobs["SCAN_TV_JSON"] = os.path.abspath(a.tv)
     if a.tdf:
