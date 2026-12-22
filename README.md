@@ -114,3 +114,10 @@ junction. Override them with `$env:OSS_CAD_SUITE` and `$env:GLS_LINK`.
 - **The equivalence and formal proofs** use open-source engines (Yosys `equiv`/`sat`,
   SymbiYosys with yices and ABC PDR). They stand in for Formality or Conformal; they are not
   claimed to be those tools.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The osu035 cell library in `lib/osu035/` comes from the
+[Fault](https://github.com/AUCOHL/Fault) repository and keeps its Apache 2.0 licence
+([lib/osu035/FAULT_LICENSE.txt](lib/osu035/FAULT_LICENSE.txt)). The sky130 library is not
+included; `scripts/fetch_sky130.sh` downloads it.
