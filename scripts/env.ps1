@@ -19,6 +19,9 @@ if (-not (Test-Path "$Suite\bin\yosys.exe")) { throw "OSS CAD Suite not found at
 $env:OSS_CAD_SUITE = $Suite
 $env:GLS_ROOT = $Link
 if (-not ($env:PATH.StartsWith("$Suite\bin;"))) { $env:PATH = "$Suite\bin;$Suite\lib;$env:PATH" }
+# `verilator` in the suite is a Perl wrapper PowerShell cannot run; verilator_bin needs VERILATOR_ROOT.
+$env:VERILATOR_ROOT = "$Suite\share\verilator"
+function global:verilator { & "$env:OSS_CAD_SUITE\bin\verilator_bin.exe" @args }
 Set-Location $Link
 . "$Link\.venv\Scripts\Activate.ps1"
 Write-Host "gls-scan-atpg env: root=$Link  suite=$Suite"

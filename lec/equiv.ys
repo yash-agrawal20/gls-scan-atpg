@@ -1,0 +1,36 @@
+# Stage 5, option A: RTL (gold) vs osu035 netlist (gate) with Yosys equiv_*.
+#   yosys -l lec/reports/equiv.log -s lec/equiv.ys
+#
+# Cell behaviour comes from the liberty file (read_liberty without -lib), not from
+# lib/osu035/osu035_stdcells.v: the Verilog models use UDPs, which Yosys cannot read.
+# Both sides get the same treatment: flatten, map memories to flops, async2sync.
+
+# ---- gold: RTL
+read_verilog rtl/apb_fifo.v
+prep -top apb_fifo -flatten
+memory -nomap
+memory_map
+opt_clean
+async2sync
+rename apb_fifo gold
+design -stash gold
+
+# ---- gate: synthesized netlist + liberty cell functions
+read_liberty -ignore_miss_func lib/osu035/osu035_stdcells.lib
+read_verilog syn/apb_fifo_netlist.v
+hierarchy -top apb_fifo
+flatten
+opt_clean
+async2sync
+rename apb_fifo gate
+design -stash gate
+
+# ---- compare
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+equiv_make gold gate equiv
+hierarchy -top equiv
+equiv_simple -seq 5
+equiv_induct -seq 5
+tee -o lec/reports/equiv_status.txt equiv_status
+equiv_status -assert

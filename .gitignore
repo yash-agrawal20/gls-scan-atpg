@@ -8,3 +8,6 @@ results.xml
 *.fst.hier
 sim_build/
 dft/out/**/*.raw_tv.json
+syn/*.json
+syn/reports/*.log
+lec/reports/*.log

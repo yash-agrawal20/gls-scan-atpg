@@ -1,0 +1,29 @@
+# Stage 4: synthesize apb_fifo to the osu035 standard-cell library.
+# Run from the repo root (junction path, see docs/env.md):
+#   yosys -l syn/reports/synth.log -s syn/synth.ys
+read_verilog rtl/apb_fifo.v
+# Cell interfaces as blackboxes, so `check` knows the cells' pin directions.
+read_liberty -lib lib/osu035/osu035_stdcells.lib
+hierarchy -check -top apb_fifo
+
+# Keep the RTL's one-hot FSM encoding: Yosys' fsm pass would otherwise be free to
+# re-encode the state register. The X study and LEC both want the netlist state
+# flops to be the RTL's state[2:0].
+synth -top apb_fifo -flatten -nofsm
+
+tee -o syn/reports/pre_map_stat.txt stat
+
+# Map flops (async reset -> DFFSR with S tied off), then combinational logic.
+dfflibmap -liberty lib/osu035/osu035_stdcells.lib
+abc -liberty lib/osu035/osu035_stdcells.lib
+opt_clean -purge
+
+# No undriven nets may remain (they would be X in GLS). Ports keep their bus
+# names so the same cocotb testbench binds to the netlist unchanged.
+setundef -zero
+opt_clean -purge
+
+tee -o syn/reports/stat.txt stat -liberty lib/osu035/osu035_stdcells.lib
+tee -o syn/reports/check.txt check -assert
+write_verilog -noattr syn/apb_fifo_netlist.v
+write_json syn/apb_fifo_netlist.json

@@ -38,13 +38,15 @@ Each stage has deliverables and a "done when" gate. Nothing moves to the next st
 
 ### Stage 2: RTL `rtl/apb_fifo.v` (~4h)
 Single file, ~300 lines, one clock `pclk`, async active-low `presetn`.
-- **APB slave:** a one-hot FSM `IDLE/SETUP/ACCESS` with a `default` branch; `PREADY` is always 1 (no wait states);
-  `PSLVERR` on any address outside 0x00-0x10 or an unaligned one.
+- **APB slave:** a one-hot FSM `IDLE/WAIT/ACCESS` with a `default` branch and one wait state: decode and
+  read data are registered in `WAIT`, `PREADY=1` in `ACCESS` (changed while writing the RTL, see
+  docs/rtl_design.md D1); `PSLVERR` on any address outside 0x00-0x10 or an unaligned one.
 - **Register file:** CTRL (`enable`, self-clearing `flush`, `almost_full_thr[7:4]`), STATUS (RO + W1C sticky
   `overflow`/`underflow`), COUNT, IRQ_EN, SCRATCH (32-bit, reset).
 - **FIFO core:** `reg [7:0] mem [0:15]` with **no reset** (deliberate), 4-bit pointers, 5-bit count;
   synchronous `flush` clears the pointers and count in one cycle.
-- **`casez` priority encoder:** the address decode, written as `casez (paddr[7:2])`, so the X study has a real target.
+- **`casez` priority encoder:** the address decode `casez (paddr)`: unaligned first, then the 0x00-0x1F
+  window by word index; the priority is functional (D2), and the X study has a real target.
 - `irq = |(status[4:0] & irq_en[4:0])`.
 - Lint clean with `verilator --lint-only -Wall` (waivers inline, each with a reason).
 - **Done when:** lint is clean and a short directed test shows push, pop and register access.
@@ -118,14 +120,56 @@ Native Icarus + cocotb, `run.py --mode scan`:
 - `README.md`: results table first (spec section 12), then how to run on Windows.
 - Fill in the resume numbers; check the honesty guardrails (open-source, stuck-at, zero-delay).
 
+## Master's-level extensions (approved 2026-12-21: E1-E5)
+
+The spec's flow (Stages 1-9) is the **baseline**. The extensions add work that is designed, measured
+and defended here, with Fault and the commercial-flow concepts as the reference.
+
+### E1: Own ATPG engine + fault simulator (`atpg/`, Python)
+- Read the Yosys JSON netlist of the cut (combinational) design; levelize; collapse faults by
+  equivalence (checkpoint theorem / gate-level equivalence rules); report total vs collapsed fault counts.
+- Fault simulator: parallel-pattern single-fault propagation (bit-parallel Python ints, 64+ patterns per word).
+- Test generator: random phase, then **PODEM** (D-algebra, 5-valued) for the remaining faults with a
+  backtrack limit; label each fault detected / redundant (proven untestable) / aborted.
+- Static compaction (reverse-order fault simulation) + don't-care fill.
+- **Cross-validation:** coverage and per-fault detection compared with Fault on the same netlist; each disagreement explained.
+- Unit tests on ISCAS-85 c17 and ISCAS-89 s27 (known results) before `apb_fifo`.
+
+### E2: Transition-delay faults (`atpg/tdf.py`)
+- Slow-to-rise / slow-to-fall faults with **launch-on-capture** (two-frame unrolling of the cut netlist via
+  the scan flops' D->Q mapping): V1 initializes, V2 launches, PODEM on frame 2 with an initialization constraint on frame 1.
+- Report TDF coverage vs stuck-at coverage on the same design; show which faults stuck-at patterns miss.
+- Gate-level simulation of a few LOC patterns on the scan netlist (Icarus, two capture pulses).
+
+### E3: DFT rule checks + test-mode fixes (`dft/drc.py`)
+- Checker on the synthesized netlist: async set/reset reachable from non-PI logic, flops not on a chain,
+  X sources (non-reset flops feeding observe points), clock driven by logic, combinational loops.
+- Fixes in RTL behind a `test_mode` input: async reset controllable in test mode, X-bounding of the
+  non-reset storage at observe points, and one or two test points chosen from E1's hard-fault list.
+- Measure: DRC violations before and after, stuck-at and TDF coverage before and after, and the area cost.
+
+### E4: Formal sign-off (`formal/`)
+- SVA property set (protocol, FIFO invariants, register semantics, irq equation) proven **unbounded**
+  with SymbiYosys k-induction (with strengthening invariants where induction fails); covers reached.
+- Equivalence of the **scan-inserted netlist with `scan_en=0`/`test_mode=0`** against the pre-scan netlist
+  (Yosys equiv / eqy, or an sby miter), i.e. proving scan insertion did not change the function.
+
+### E5: Second library + timing GLS (`sky130/`, `sta/`)
+- Re-run synthesis -> LEC -> GLS -> DFT on SkyWater `sky130_fd_sc_hd`; compare area, flop count, fault
+  coverage (Fault and E1) with osu035.
+- OpenSTA (WSL) timing report + SDF; Icarus `$sdf_annotate` GLS of a reduced regression; provoke and explain a
+  setup or recovery/removal violation (e.g. reset release near the clock edge).
+
 ## Order and estimates
 
-| Week | Stages | Hours |
+| Phase | Stages | Hours |
 |---|---|---|
-| 1 | 1-3 | ~10 |
-| 2 | 4-7 | ~10 |
-| 3 | 8-9, 11 | ~8 |
-| opt | 10 | ~5 |
+| 1 | 1-3 (env, RTL, cocotb + SVA) | ~12 |
+| 2 | 4-7 (synth, LEC, GLS, X study) | ~10 |
+| 3 | 8-9 (Fault baseline, scan GLS) | ~8 |
+| 4 | E1, E2 (own ATPG, TDF) | ~20 |
+| 5 | E3, E4 (DRC + test-mode fixes, formal sign-off) | ~11 |
+| 6 | E5, 11 (sky130 + SDF, README) | ~10 |
 
 ## Windows gaps and decisions
 

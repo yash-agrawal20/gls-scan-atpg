@@ -1,0 +1,278 @@
+// =============================================================================
+// apb_fifo: APB3-programmable 16 x 8 FIFO with a valid/ready push and pop port.
+//
+// Single clock (pclk), active-low asynchronous reset (presetn).
+// Design notes (the "why" behind each choice) are in docs/rtl_design.md;
+// the comment tags [Dn] below point to the matching section there.
+//
+// Register map (32-bit, word-aligned; any other address -> PSLVERR, read data 0):
+//   0x00 CTRL     RW   [0] enable  [1] flush (write 1, self-clearing, reads 0)
+//                      [7:4] almost_full_thr
+//   0x04 STATUS   RO/W1C [0] empty [1] full [2] almost_full
+//                        [3] overflow (W1C) [4] underflow (W1C)
+//   0x08 COUNT    RO   [4:0] number of entries (0..16)
+//   0x0C IRQ_EN   RW   [4:0] one enable per STATUS bit
+//   0x10 SCRATCH  RW   [31:0]
+// irq = |(STATUS[4:0] & IRQ_EN[4:0])
+// =============================================================================
+`default_nettype none
+
+module apb_fifo (
+    input  wire        pclk,
+    input  wire        presetn,
+
+    // APB3 slave
+    input  wire        psel,
+    input  wire        penable,
+    input  wire        pwrite,
+    input  wire [7:0]  paddr,
+    input  wire [31:0] pwdata,
+    output wire [31:0] prdata,
+    output wire        pready,
+    output wire        pslverr,
+
+    // Push side (upstream producer)
+    input  wire        in_valid,
+    input  wire [7:0]  in_data,
+    output wire        in_ready,
+
+    // Pop side (downstream consumer)
+    output wire        out_valid,
+    output wire [7:0]  out_data,
+    input  wire        out_ready,
+
+    output wire        irq
+);
+
+    // -------------------------------------------------------------------------
+    // Reset values and register-select indices
+    // -------------------------------------------------------------------------
+    localparam [3:0] THR_RESET = 4'd12;          // [D6] almost_full at 12 of 16
+
+    // Register-select index (one bit per register, one-hot); equals the word
+    // index paddr[4:2] of the register.
+    localparam R_CTRL = 0, R_STATUS = 1, R_COUNT = 2, R_IRQ_EN = 3, R_SCRATCH = 4;
+
+    // =========================================================================
+    // 1. APB slave state machine: one-hot, three states        [D1]
+    //
+    //   S_IDLE   : no transfer, or the bus is in its SETUP phase this cycle.
+    //   S_WAIT   : first cycle of the ACCESS phase. PREADY=0. The address is
+    //              decoded and the read data is captured into a register.
+    //   S_ACCESS : second ACCESS cycle. PREADY=1, registered PRDATA/PSLVERR are
+    //              driven and a write commits on this clock edge.
+    //
+    // Every transfer therefore takes SETUP + 2 ACCESS cycles (one wait state).
+    // The `default` branch sends an illegal (non-one-hot or X) state to IDLE.
+    // =========================================================================
+    localparam [2:0] S_IDLE   = 3'b001;
+    localparam [2:0] S_WAIT   = 3'b010;
+    localparam [2:0] S_ACCESS = 3'b100;
+
+    reg  [2:0] state;
+    reg  [2:0] state_nxt;
+
+    always @(*) begin
+        case (state)
+            S_IDLE:   state_nxt = (psel && !penable) ? S_WAIT   : S_IDLE;
+            // A master that drops PSEL/PENABLE mid-transfer (protocol error)
+            // aborts the transfer: nothing is written.
+            S_WAIT:   state_nxt = (psel &&  penable) ? S_ACCESS : S_IDLE;
+            // The cycle after ACCESS is either idle or the SETUP phase of a
+            // back-to-back transfer; S_IDLE handles both.
+            S_ACCESS: state_nxt = S_IDLE;
+            default:  state_nxt = S_IDLE;
+        endcase
+    end
+
+    always @(posedge pclk or negedge presetn) begin
+        if (!presetn) state <= S_IDLE;
+        else          state <= state_nxt;
+    end
+
+    wire st_wait   = state[1];
+    wire st_access = state[2];
+
+    // =========================================================================
+    // 2. Address decode: casez priority encoder                 [D2]
+    //    Item order is the priority (casez takes the first match):
+    //      1. unaligned address (paddr[1:0] != 0)  -> error
+    //      2. register window 0x00-0x1F            -> word index paddr[4:2]
+    //      3. anything else                        -> error
+    //    The window pattern also matches unaligned addresses (e.g. 0x11 would
+    //    select SCRATCH), so item 1 MUST come first: the priority is functional.
+    // =========================================================================
+    reg  [4:0] sel;        // one-hot register select
+    reg        addr_err;   // -> PSLVERR
+
+    always @(*) begin
+        sel      = 5'b00000;
+        addr_err = 1'b0;
+        // Overlap between items 1 and 2 is the intended priority (see above).
+        /* verilator lint_off CASEOVERLAP */
+        casez (paddr)
+            8'b????_???1,
+            8'b????_??1?: addr_err = 1'b1;              // not word aligned
+            8'b000?_????: begin                         // 0x00-0x1F window
+                case (paddr[4:2])
+                    3'd0:    sel[R_CTRL]    = 1'b1;     // 0x00
+                    3'd1:    sel[R_STATUS]  = 1'b1;     // 0x04
+                    3'd2:    sel[R_COUNT]   = 1'b1;     // 0x08
+                    3'd3:    sel[R_IRQ_EN]  = 1'b1;     // 0x0C
+                    3'd4:    sel[R_SCRATCH] = 1'b1;     // 0x10
+                    default: addr_err       = 1'b1;     // 0x14-0x1C unmapped
+                endcase
+            end
+            default:      addr_err = 1'b1;              // 0x20-0xFC unmapped
+        endcase
+        /* verilator lint_on CASEOVERLAP */
+    end
+
+    // =========================================================================
+    // 3. Control and status registers
+    // =========================================================================
+    reg        enable_q;
+    reg  [3:0] thr_q;
+    reg        ovf_q, udf_q;     // sticky, W1C
+    reg  [4:0] irq_en_q;
+    reg [31:0] scratch_q;
+
+    // Decode captured in S_WAIT and used in S_ACCESS.                  [D3]
+    reg  [4:0] sel_q;
+    reg        err_q;
+    reg [31:0] rdata_q;
+
+    // A write commits on the clock edge at the end of S_ACCESS.
+    wire wr_fire    = st_access & psel & penable & pwrite & ~err_q;
+    wire wr_ctrl    = wr_fire & sel_q[R_CTRL];
+    wire wr_status  = wr_fire & sel_q[R_STATUS];
+    wire wr_irq_en  = wr_fire & sel_q[R_IRQ_EN];
+    wire wr_scratch = wr_fire & sel_q[R_SCRATCH];
+    // COUNT is read-only: a write to it is accepted (no PSLVERR) and ignored.
+
+    // Self-clearing flush: a pulse in the write cycle itself, no storage. [D4]
+    wire flush = wr_ctrl & pwdata[1];
+
+    // FIFO state (declared here because STATUS reads it)
+    reg  [3:0] wr_ptr, rd_ptr;
+    reg  [4:0] count;            // 0..16 needs 5 bits                   [D5]
+
+    wire empty       = (count == 5'd0);
+    wire full        = count[4];                 // count == 16
+    wire almost_full = (count >= {1'b0, thr_q}); // thr 0 -> always set  [D6]
+
+    wire [4:0] status = {udf_q, ovf_q, almost_full, full, empty};
+
+    // Event detection for the sticky bits                              [D7]
+    //   overflow : a push attempt (in_valid while in_ready) while full: dropped.
+    //   underflow: a pop attempt (out_ready) while enabled and empty.
+    wire ovf_set = enable_q & in_valid & full;
+    wire udf_set = enable_q & out_ready & empty;
+
+    always @(posedge pclk or negedge presetn) begin
+        if (!presetn) begin
+            enable_q <= 1'b0;
+            thr_q    <= THR_RESET;
+            ovf_q    <= 1'b0;
+            udf_q    <= 1'b0;
+            irq_en_q <= 5'd0;
+        end else begin
+            if (wr_ctrl) begin
+                enable_q <= pwdata[0];
+                thr_q    <= pwdata[7:4];
+            end
+            if (wr_irq_en)
+                irq_en_q <= pwdata[4:0];
+            // Set wins over a same-cycle W1C clear, so no event is lost.  [D7]
+            ovf_q <= ovf_set | (ovf_q & ~(wr_status & pwdata[3]));
+            udf_q <= udf_set | (udf_q & ~(wr_status & pwdata[4]));
+        end
+    end
+
+    // SCRATCH: reset by default. XPROP_NO_SCRATCH_RST removes the reset for
+    // the X-propagation study (Stage 7) only.                          [D8]
+`ifdef XPROP_NO_SCRATCH_RST
+    always @(posedge pclk) begin
+        if (wr_scratch) scratch_q <= pwdata;
+    end
+`else
+    always @(posedge pclk or negedge presetn) begin
+        if (!presetn)        scratch_q <= 32'd0;
+        else if (wr_scratch) scratch_q <= pwdata;
+    end
+`endif
+
+    // Read mux: AND-OR over the one-hot select (no priority needed).
+    wire [31:0] rd_mux =
+          ({32{sel[R_CTRL]}}    & {24'd0, thr_q, 3'b000, enable_q})
+        | ({32{sel[R_STATUS]}}  & {27'd0, status})
+        | ({32{sel[R_COUNT]}}   & {27'd0, count})
+        | ({32{sel[R_IRQ_EN]}}  & {27'd0, irq_en_q})
+        | ({32{sel[R_SCRATCH]}} & scratch_q);
+
+    // Capture decode + read data in S_WAIT.                            [D3]
+    always @(posedge pclk or negedge presetn) begin
+        if (!presetn) begin
+            sel_q   <= 5'd0;
+            err_q   <= 1'b0;
+            rdata_q <= 32'd0;
+        end else if (st_wait) begin
+            sel_q   <= sel;
+            err_q   <= addr_err;
+            rdata_q <= pwrite ? 32'd0 : rd_mux;   // error reads return 0 (sel=0)
+        end
+    end
+
+    assign pready  = ~st_wait;
+    assign pslverr = st_access & err_q;
+    assign prdata  = st_access ? rdata_q : 32'd0;
+
+    // =========================================================================
+    // 4. FIFO core
+    // =========================================================================
+    // Handshake rules                                                  [D7]
+    assign in_ready  = enable_q;                 // does not drop when full
+    assign out_valid = enable_q & ~empty;
+
+    wire push = in_valid & in_ready & ~full;     // accepted and stored
+    wire pop  = out_valid & out_ready;
+
+    // Storage: plain flops, deliberately NOT reset (area).              [D9]
+    // An entry is only observable after it has been written, but at power-up
+    // every entry (and therefore out_data while empty) is X.
+    reg [7:0] mem [0:15];
+
+    always @(posedge pclk) begin
+        if (push) mem[wr_ptr] <= in_data;
+    end
+
+    // First-word fall-through: the head entry is always on out_data.
+    // out_data is only meaningful while out_valid is high.             [D9]
+    assign out_data = mem[rd_ptr];
+
+    // Pointers and count: async reset, synchronous flush.               [D4]
+    always @(posedge pclk or negedge presetn) begin
+        if (!presetn) begin
+            wr_ptr <= 4'd0;
+            rd_ptr <= 4'd0;
+            count  <= 5'd0;
+        end else if (flush) begin
+            // Flush wins over a same-cycle push or pop.
+            wr_ptr <= 4'd0;
+            rd_ptr <= 4'd0;
+            count  <= 5'd0;
+        end else begin
+            if (push) wr_ptr <= wr_ptr + 4'd1;   // wraps 15 -> 0
+            if (pop)  rd_ptr <= rd_ptr + 4'd1;
+            count <= count + {4'd0, push} - {4'd0, pop};
+        end
+    end
+
+    // =========================================================================
+    // 5. Interrupt
+    // =========================================================================
+    assign irq = |(status & irq_en_q);
+
+endmodule
+
+`default_nettype wire
