@@ -18,7 +18,7 @@ import sys
 import time
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-WSL_ROOT = "<repo>"
+_WSL_ROOT = None
 OUT = os.path.join(ROOT, "build", "e5", "sta")
 P0 = 20.0             # analysis period (ns); every slack is converted to a minimum period
 RUNS = {
@@ -30,12 +30,22 @@ RUNS = {
 HALF = {"in2reg", "reg2out", "reset"}
 
 
+def wsl_root():
+    """Repo path inside WSL: $GLS_WSL_ROOT, else wslpath of the real (not junction) path."""
+    global _WSL_ROOT
+    if _WSL_ROOT is None:
+        _WSL_ROOT = os.environ.get("GLS_WSL_ROOT") or subprocess.run(
+            ["wsl", "-d", "Ubuntu", "-e", "wslpath", "-a", os.path.realpath(ROOT)],
+            capture_output=True, text=True, check=True).stdout.strip()
+    return _WSL_ROOT
+
+
 def run_sta():
     os.makedirs(OUT, exist_ok=True)
     for tag, (lib, net) in RUNS.items():
         t = time.time()
-        r = subprocess.run(["wsl", "-d", "Ubuntu", "-e", "bash", f"{WSL_ROOT}/sta/run_sta.sh",
-                            WSL_ROOT, lib, net, str(P0), tag], capture_output=True, text=True)
+        r = subprocess.run(["wsl", "-d", "Ubuntu", "-e", "bash", f"{wsl_root()}/sta/run_sta.sh",
+                            wsl_root(), lib, net, str(P0), tag], capture_output=True, text=True)
         out = (r.stdout + r.stderr).replace("\0", "")
         open(os.path.join(OUT, f"{tag}_sta.log"), "w").write(out)
         print(f"{tag}: rc {r.returncode}, {time.time() - t:.0f} s")

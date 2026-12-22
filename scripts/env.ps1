@@ -8,13 +8,13 @@
 #    Override its location with $env:OSS_CAD_SUITE.
 # 3. Activates the project venv (cocotb) and cd's into the junction.
 $Real  = Split-Path -Parent $PSScriptRoot
-$Link  = if ($env:GLS_LINK) { $env:GLS_LINK } else { "%USERPROFILE%\dv-tools\gls-scan-atpg" }
+$Link  = if ($env:GLS_LINK) { $env:GLS_LINK } else { "$env:USERPROFILE\dv-tools\gls-scan-atpg" }
 if ($Link.Contains("'")) { throw "GLS_LINK must not contain an apostrophe: $Link" }
 if (-not (Test-Path $Link)) {
     New-Item -ItemType Junction -Path $Link -Target $Real | Out-Null
     Write-Host "created junction $Link -> $Real"
 }
-$Suite = if ($env:OSS_CAD_SUITE) { $env:OSS_CAD_SUITE } else { "%USERPROFILE%\dv-tools\oss-cad-suite" }
+$Suite = if ($env:OSS_CAD_SUITE) { $env:OSS_CAD_SUITE } else { "$env:USERPROFILE\dv-tools\oss-cad-suite" }
 if (-not (Test-Path "$Suite\bin\yosys.exe")) { throw "OSS CAD Suite not found at $Suite (set `$env:OSS_CAD_SUITE)" }
 $env:OSS_CAD_SUITE = $Suite
 $env:GLS_ROOT = $Link

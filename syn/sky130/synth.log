@@ -657,8 +657,8 @@ Optimizing module apb_fifo.
 
 4.21. Executing TECHMAP pass (map to technology primitives).
 
-4.21.1. Executing Verilog-2005 frontend: %USERPROFILE%\dv-tools\oss-cad-suite\bin\../share/yosys/techmap.v
-Parsing Verilog input from `%USERPROFILE%\dv-tools\oss-cad-suite\bin\../share/yosys/techmap.v' to AST representation.
+4.21.1. Executing Verilog-2005 frontend: <oss-cad-suite>\bin\../share/yosys/techmap.v
+Parsing Verilog input from `<oss-cad-suite>\bin\../share/yosys/techmap.v' to AST representation.
 Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
 Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
 Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
@@ -1688,7 +1688,7 @@ Mapping DFF/DLATCH cells in module `\apb_fifo':
 7.2. Extracting gate netlist of module `\apb_fifo' to `<abc-temp-dir>/input.blif'..
 Warning: ABC: merged SCL conversion failed, falling back to liberty format
 ABC: conversion output:
-'%USERPROFILE%\dv-tools\oss-cad-suite\bin\yosys-abc" -c "read_lib' is not recognized as an internal or external command,
+'<oss-cad-suite>\bin\yosys-abc" -c "read_lib' is not recognized as an internal or external command,
 
 operable program or batch file.
 
@@ -1700,7 +1700,7 @@ Extracted 720 gates and 998 wires to a netlist network with 278 inputs and 269 o
 Running ABC script: <abc-temp-dir>/abc.script
 ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
 ABC: + read_blif <abc-temp-dir>/input.blif 
-ABC: + read_lib -X *lpflow* -X *probe* -X *dlclkp* -X *sdlclkp* -X *clkbuf* -X *clkinv* -w %USERPROFILE%\dv-tools\gls-scan-atpg/lib/sky130/sky130_fd_sc_hd__tt_025C_1v80.lib 
+ABC: + read_lib -X *lpflow* -X *probe* -X *dlclkp* -X *sdlclkp* -X *clkbuf* -X *clkinv* -w <repo>/lib/sky130/sky130_fd_sc_hd__tt_025C_1v80.lib 
 ABC: Parsing finished successfully.  Parsing time =     0.11 sec
 ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__clkbuf_1" due to dont_use attribute.
 ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__clkbuf_16" due to dont_use attribute.
@@ -1837,7 +1837,7 @@ ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_2
 ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_1".
 ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_2".
 ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_4".
-ABC: Library "sky130_fd_sc_hd__tt_025C_1v80" from "%USERPROFILE%\dv-tools\gls-scan-atpg/lib/sky130/sky130_fd_sc_hd__tt_025C_1v80.lib" has 293 cells (135 skipped: 63 seq; 13 tri-state; 6 no func; 53 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.57 sec
+ABC: Library "sky130_fd_sc_hd__tt_025C_1v80" from "<repo>/lib/sky130/sky130_fd_sc_hd__tt_025C_1v80.lib" has 293 cells (135 skipped: 63 seq; 13 tri-state; 6 no func; 53 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.57 sec
 ABC: Memory =   16.05 MB. Time =     0.57 sec
 ABC: Warning: Detected 9 multi-output cells (for example, "sky130_fd_sc_hd__fa_1").
 ABC: + strash 

@@ -5,7 +5,7 @@ Ubuntu because Fault has no Windows build), Icarus Verilog for every simulation,
 Fault model: **single stuck-at** only, on the zero-delay netlist. Everything below was produced by
 
 ```powershell
-$r = "<repo>"
+$r = wsl -d Ubuntu -e wslpath -a "<repo path>"                       # the repo as seen from WSL
 wsl -d Ubuntu -e bash "$r/dft/run_fault.sh" $r cut atpg chain asm     # Stage 8 (WSL)
 python dft/chain_map.py                                               # chain map (Windows)
 python dft/atpg_report.py                                             # coverage analysis

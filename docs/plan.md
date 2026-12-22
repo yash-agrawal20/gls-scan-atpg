@@ -235,5 +235,5 @@ latest docs only, a Docker image.
 - `almost_full = count >= almost_full_thr` (threshold 0 means always set; noted as a corner).
 - Unaligned or out-of-range address: `PSLVERR=1`, write ignored, read data 0.
 
-**D3: git.** The current git root is `%USERPROFILE%`, which has a public GitHub Pages remote. Proposed: `git init`
+**D3: git.** The current git root is the home folder, which already has a remote for another project. Proposed: `git init`
 inside `gls-scan-atpg/` so the project is its own repo, with no remote until you add one.
